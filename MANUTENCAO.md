@@ -15,6 +15,31 @@ Se a mudança afetar cadastro ou senha, conferir também:
 - `guias/sei-cadastro-inicial.html`
 - `guias/sei-recuperacao-de-senha.html`
 - `guias/sei-reajuste-matricula.html` (usa as mesmas telas de peticionamento)
+- `guias/sei.html`, bloco `#problemas-de-acesso` (triagem de acesso — ver abaixo)
+
+## Triagem de acesso ao SEI
+
+A fonte única das situações de acesso é o bloco `#problemas-de-acesso` de `guias/sei.html`.
+Cada situação tem uma âncora fixa, usada nos e-mails da CCA, nos guias e na busca:
+
+| Situação | Âncora |
+|---|---|
+| 1. Nunca fiz cadastro | `sei.html#situacao-sem-cadastro` |
+| 2. Fiz o cadastro, mas ainda não consigo entrar | `sei.html#situacao-aguardando` |
+| 3. Já tenho acesso, mas esqueci a senha | `sei.html#situacao-senha` |
+| 4. Consigo entrar no SEI | `sei.html#situacao-com-acesso` |
+| 5. Não sei se já fiz cadastro | `sei.html#situacao-nao-sei` |
+| 6. Nenhuma dessas | `sei.html#situacao-outra` |
+
+- **Não renomeie as âncoras**: links já enviados por e-mail deixariam de abrir a situação certa.
+- Os guias de cadastro e de senha têm só a lista compacta (`.sei-route-list`) apontando para cá.
+- Estilo compartilhado: `guias/assets/css/sei-triagem.css`.
+- Cada problema técnico fica em **um só guia**: mensagens do cadastro no guia de cadastro;
+  senha e e-mail cadastrado no guia de senha. O outro guia apenas aponta.
+- Canal do lado do SEI (liberação, conferência ou troca de e-mail, cadastro duplicado):
+  chamado no SUAP “Solicitar acesso externo para discente”. E-mail no Q-Acadêmico: CCA.
+- Ao mudar uma situação ou mensagem do SEI, revisar também as entradas correspondentes em
+  `guias/assets/busca.json`.
 
 ## Quando o Q-Acadêmico mudar (emissão de documentos)
 

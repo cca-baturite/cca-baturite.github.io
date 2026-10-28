@@ -248,8 +248,78 @@
   "t": "Problemas para entrar no SEI",
   "u": "sei.html#problemas-de-acesso",
   "s": "SEI",
-  "d": "Escolha a solução para cadastro pendente, duplicidade, liberação, senha temporária ou dificuldade de acesso.",
-  "k": "problema problemas erro erros travou deu errado nao consigo funciona entrar acesso acessar ajuda socorro duvida duvidas sei comecar inicio"
+  "d": "Descubra a sua situação de acesso e o próximo passo: sem cadastro, liberação pendente, senha esquecida, não sabe se tem cadastro ou outro caso.",
+  "k": "problema problemas erro erros travou deu errado nao consigo funciona entrar acesso acessar ajuda socorro duvida duvidas sei comecar inicio situacao situacoes triagem liberacao pendente nao sei se tenho cadastro"
+ },
+ {
+  "t": "Cadastro feito, mas o acesso não foi liberado",
+  "u": "sei.html#situacao-aguardando",
+  "s": "SEI",
+  "d": "Situação 2: o cadastro está pendente ou aguarda a liberação pelo chamado no SUAP.",
+  "k": "aguardando liberacao liberar liberado pendente cadastro feito fiz cadastro nao consigo entrar chamado suap meus chamados 36 horas prazo demora esperando acesso externo discente"
+ },
+ {
+  "t": "Não sei se já tenho cadastro no SEI",
+  "u": "sei.html#situacao-nao-sei",
+  "s": "SEI",
+  "d": "Situação 5: faça o teste com o e-mail do Q-Acadêmico e veja o que a mensagem do SEI indica.",
+  "k": "nao sei se tenho cadastro nao lembro se cadastrei ja cadastrei sera tenho conta descobrir verificar conferir teste testar email q academico"
+ },
+ {
+  "t": "Não consigo entrar no SEI: outro caso",
+  "u": "sei.html#situacao-outra",
+  "s": "SEI",
+  "d": "Situação 6: o que informar no chamado do SUAP quando nenhuma outra situação se aplica.",
+  "k": "outro caso outra mensagem erro desconhecido nenhuma situacao chamado suap ajuda nao consigo entrar acessar"
+ },
+ {
+  "t": "“Já existe cadastro pendente relacionado com este e-mail”",
+  "u": "sei-cadastro-inicial.html#pendente",
+  "s": "SEI",
+  "d": "Mensagem do SEI: o cadastro foi enviado e ainda depende da liberação no SUAP.",
+  "k": "mensagem erro aviso ja existe cadastro pendente relacionado email pendencia aguardando liberacao"
+ },
+ {
+  "t": "“Já existe usuário cadastrado com este e-mail”",
+  "u": "sei-cadastro-inicial.html#ja-cadastrado",
+  "s": "SEI",
+  "d": "Mensagem do SEI: você já tem cadastro. Se não lembrar a senha, recupere-a.",
+  "k": "mensagem erro aviso ja existe usuario cadastrado email ja tenho cadastro recuperar senha"
+ },
+ {
+  "t": "“Consulta retornou mais de um registro de USUÁRIO”",
+  "u": "sei-cadastro-inicial.html#duplicado",
+  "s": "SEI",
+  "d": "Mensagem do SEI: há cadastro duplicado. Peça a correção por chamado no SUAP.",
+  "k": "mensagem erro aviso consulta retornou mais de um registro usuario duplicado duplicidade dois cadastros"
+ },
+ {
+  "t": "A senha temporária do SEI não chegou",
+  "u": "sei-recuperacao-de-senha.html#nao-chegou",
+  "s": "SEI",
+  "d": "Confira spam e caixa cheia. Se não chegar, troque o e-mail no Q-Acadêmico e no SEI.",
+  "k": "senha temporaria nao chegou nao recebi email recuperacao spam lixo eletronico caixa cheia gerar nova senha"
+ },
+ {
+  "t": "A senha temporária do SEI não funciona",
+  "u": "sei-recuperacao-de-senha.html#senha-nao-funciona",
+  "s": "SEI",
+  "d": "Use o código do e-mail mais recente, sem espaços, e troque a senha antes de sair.",
+  "k": "senha temporaria nao funciona invalida incorreta errada codigo expirou nao aceita"
+ },
+ {
+  "t": "Não lembro qual e-mail usei no SEI",
+  "u": "sei-recuperacao-de-senha.html#nao-lembra-email",
+  "s": "SEI",
+  "d": "Peça a identificação do e-mail por chamado no SUAP.",
+  "k": "nao lembro esqueci qual email usei cadastrado sei descobrir identificar endereco"
+ },
+ {
+  "t": "Alterar o e-mail cadastrado no SEI",
+  "u": "sei-recuperacao-de-senha.html#quer-alterar-email",
+  "s": "SEI",
+  "d": "Peça a troca nos dois sistemas: à CCA (Q-Acadêmico) e por chamado no SUAP (SEI).",
+  "k": "alterar trocar mudar atualizar email cadastrado sei q academico novo email"
  },
  {
   "t": "Emitir documentos acadêmicos no SuapEdu",
