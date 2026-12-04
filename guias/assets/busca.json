@@ -476,6 +476,34 @@
   "k": "primeiro acesso criar senha cadastrar entrar logar login matricula modulo aluno egresso novato calouro nunca acessei q academico qacademico perfil veterano notas boletim frequencia link email hora validade"
  },
  {
+  "t": "Renovação de matrícula — Técnico Integrado em Comércio",
+  "u": "q-academico-renovacao-integrado.html",
+  "s": "Q-Acadêmico",
+  "d": "Veteranos do Integrado em Comércio confirmam no Q-Acadêmico a matrícula para o próximo período, no prazo do calendário acadêmico.",
+  "k": "renovar renovacao rematricula matricula confirmar continuar curso proximo periodo semestre ano integrado ensino medio tecnico comercio veterano codigo de barras prazo calendario dezembro 2027"
+ },
+ {
+  "t": "Não encontro a opção Renovação de matrícula",
+  "u": "q-academico-renovacao-integrado.html#opcao-nao-aparece",
+  "s": "Q-Acadêmico",
+  "d": "O que fazer quando o ícone de renovação não aparece na página inicial do Q-Acadêmico.",
+  "k": "renovacao matricula nao aparece sumiu icone codigo de barras nao encontro opcao integrado comercio"
+ },
+ {
+  "t": "Comprovante de renovação de matrícula",
+  "u": "q-academico-renovacao-integrado.html#passo-4",
+  "s": "Q-Acadêmico",
+  "d": "Como imprimir ou salvar em PDF o comprovante depois de confirmar a renovação.",
+  "k": "comprovante renovacao matricula imprimir salvar pdf confirmada integrado comercio"
+ },
+ {
+  "t": "Perdi o prazo da renovação de matrícula (Integrado)",
+  "u": "q-academico-renovacao-integrado.html#prazo",
+  "s": "Q-Acadêmico",
+  "d": "O que acontece e o que fazer se você não renovou a matrícula do Integrado em Comércio no prazo.",
+  "k": "perdi prazo esqueci nao renovei fora do prazo atrasado atraso abandono regularizar integrado comercio renovacao matricula"
+ },
+ {
   "t": "Diploma de curso superior: quem emite e como acompanhar",
   "u": "q-academico-egresso-superior.html#definitivos",
   "s": "Q-Acadêmico",

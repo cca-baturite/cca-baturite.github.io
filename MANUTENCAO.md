@@ -44,6 +44,36 @@ Mudanças de layout/estilo dessa família: editar apenas o CSS compartilhado.
 - [ ] Revisar os links dos formulários (bit.ly) — testar se ainda apontam para o destino certo.
 - [ ] Atualizar a linha "Última atualização: ..." no rodapé e nas notas das páginas alteradas.
 
+## A cada renovação de matrícula do Técnico Integrado
+
+Página: `guias/q-academico-renovacao-integrado.html` (endereço fixo — pode ser reutilizado
+nas mensagens de todo semestre).
+
+Público: veteranos do **Integrado em Comércio**, todos no Q-Acadêmico. O curso não terá novas
+turmas. A partir de 2027.1, os ingressantes (inclusive o Integrado em Informática para Internet)
+são matriculados no SuapEdu, e a renovação deles **não** segue esta página. Os veteranos que
+ingressaram antes continuam no Q-Acadêmico.
+
+A seção "Se você não renovar no prazo" cita o abandono (ROD, art. 163, III e parágrafo único) e
+deixa claro que a CCA só o lança ao final do período letivo. Se essa prática mudar, revise o texto.
+
+- [ ] Trocar período, prazo e início das aulas conforme o calendário do curso. Para achar
+      todos os pontos: `grep -nE "20[0-9]{2}[./][12]|dezembro|janeiro|junho|julho" guias/q-academico-renovacao-integrado.html`
+      (título, `<meta>`, hero, passo 3, passo 4, "Se você não renovar" e as duas telas reproduzidas).
+- [ ] As telas de confirmação e o modelo de comprovante são **reproduções em HTML**
+      (`.qa-tela` e `.qa-comprovante`): basta trocar o texto do período — não é preciso tirar prints novos.
+- [ ] Regenerar o PDF `guias/assets/q-academico/documentos/Tutorial_Renovacao_Matricula_Integrado.pdf`
+      imprimindo a própria página (Chrome › Imprimir › Salvar como PDF, com "Gráficos de plano de fundo" ativado).
+- [ ] Na `guias/index.html`, atualizar o destaque `data-temporary-period-link="renovacao-integrado-..."`
+      no início do prazo e removê-lo quando o prazo terminar.
+- [ ] As entradas da busca e o card do hub do Q-Acadêmico não têm datas: não precisam de ajuste.
+
+## Botão "Pedido de Matrícula" em construção
+
+Em `guias/index.html` e `guias/q-academico.html`, o botão "Pedido de Matrícula 2027.1/2026.2
+(em construção)" está **sem link** (`<span class="... button-em-construcao">`). Quando o guia
+ficar pronto, troque o `<span>` por `<a href="...">` e retire a classe `button-em-construcao`.
+
 ## Ao adicionar página ou solicitação nova
 
 - [ ] Incluir uma entrada em `guias/assets/busca.json` (título, url, sistema, descrição
