@@ -76,6 +76,15 @@ Em `guias/index.html` e `guias/q-academico.html`, o botão "Pedido de Matrícula
 (em construção)" está **sem link** (`<span class="... button-em-construcao">`). Quando o guia
 ficar pronto, troque o `<span>` por `<a href="...">` e retire a classe `button-em-construcao`.
 
+No SuapEdu (ingressantes de 2026.2 de Administração e Eventos), o mesmo padrão está no card
+`#pedido-matricula` e no topo de `guias/suapedu.html`, e no card do SuapEdu da `guias/index.html`
+("Pedido de Matrícula 2027.1 (em construção)"). A entrada da busca aponta para `suapedu.html#pedido-matricula`.
+
+## Selo "Versão 2.0 (em construção)"
+
+Fica ao lado do "Versão 1.0" no topo da `guias/index.html` e leva à página "Em breve"
+(`o-que-vem-por-ai.html`). Quando a versão 2.0 sair, troque o "Versão 1.0" e retire o selo `.version-badge-next`.
+
 ## Ao adicionar página ou solicitação nova
 
 - [ ] Incluir uma entrada em `guias/assets/busca.json` (título, url, sistema, descrição
