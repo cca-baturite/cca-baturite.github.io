@@ -64,8 +64,10 @@ deixa claro que a CCA só o lança ao final do período letivo. Se essa prática
       (`.qa-tela` e `.qa-comprovante`): basta trocar o texto do período — não é preciso tirar prints novos.
 - [ ] Regenerar o PDF `guias/assets/q-academico/documentos/Tutorial_Renovacao_Matricula_Integrado.pdf`
       imprimindo a própria página (Chrome › Imprimir › Salvar como PDF, com "Gráficos de plano de fundo" ativado).
-- [ ] Na `guias/index.html`, atualizar o destaque `data-temporary-period-link="renovacao-integrado-..."`
-      no início do prazo e removê-lo quando o prazo terminar.
+- [ ] Na `guias/index.html`, atualizar o destaque e o atalho "Renovar matrícula (Integrado)" da linha
+      "Mais procurados" (os dois têm `data-temporary-period-link="renovacao-integrado-..."`) no início
+      do prazo e removê-los quando o prazo terminar. Os botões "Renovação de Matrícula (Integrado)"
+      do card da home e do topo do hub do Q-Acadêmico são permanentes.
 - [ ] As entradas da busca e o card do hub do Q-Acadêmico não têm datas: não precisam de ajuste.
 
 ## Botão "Pedido de Matrícula" em construção
