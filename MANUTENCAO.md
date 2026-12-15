@@ -19,25 +19,38 @@ Se a mudança afetar cadastro ou senha, conferir também:
 
 ## Triagem de acesso ao SEI
 
-A fonte única das situações de acesso é o bloco `#problemas-de-acesso` de `guias/sei.html`.
-Cada situação tem uma âncora fixa, usada nos e-mails da CCA, nos guias e na busca:
+A triagem fica em `guias/sei.html`, em três seções seguidas. Cada item tem uma âncora fixa,
+usada nos e-mails da CCA, nos guias e na busca.
 
-| Situação | Âncora |
+**“Qual é a sua situação no SEI?”** (`#problemas-de-acesso`)
+
+| Item | Âncora |
 |---|---|
-| 1. Nunca fiz cadastro | `sei.html#situacao-sem-cadastro` |
-| 2. Fiz o cadastro, mas ainda não consigo entrar | `sei.html#situacao-aguardando` |
-| 3. Já tenho acesso, mas esqueci a senha | `sei.html#situacao-senha` |
-| 4. Consigo entrar no SEI | `sei.html#situacao-com-acesso` |
-| 5. Não sei se já fiz cadastro | `sei.html#situacao-nao-sei` |
-| 6. Nenhuma dessas | `sei.html#situacao-outra` |
+| Atalho: Já consigo entrar no SEI | `sei.html#situacao-com-acesso` |
+| 1. Nunca fiz cadastro no SEI | `sei.html#situacao-sem-cadastro` |
+| 2. Já fiz o cadastro, mas nunca consegui entrar | `sei.html#situacao-aguardando` |
+| 3. Já entrei no SEI antes, mas esqueci a senha | `sei.html#situacao-senha` |
+| 4. Não lembro se já fiz cadastro | `sei.html#situacao-nao-sei` |
+| 5. Nenhuma dessas descreve o meu caso | `sei.html#situacao-outra` |
 
-- **Não renomeie as âncoras**: links já enviados por e-mail deixariam de abrir a situação certa.
+**“O SEI mostrou uma mensagem?”** (`#mensagens`): `#mensagem-ativacao`, `#mensagem-pendente`,
+`#mensagem-usuario-cadastrado`, `#mensagem-duplicado`, `#mensagem-nova-senha`,
+`#problema-email-cadastro`, `#problema-senha-nao-chegou`, `#problema-senha-nao-funciona`,
+`#problema-nao-lembra-email`, `#problema-sem-acesso-email`, `#problema-sem-suap`.
+
+**“Como abrir o chamado no SUAP”** (`#como-abrir-chamado`).
+
+- **Não renomeie as âncoras**: links já enviados por e-mail deixariam de abrir o item certo.
+- A triagem **só encaminha**: cada item diz em poucas linhas o que fazer e aponta para o trecho
+  do guia com a explicação completa. Não copie procedimentos inteiros para cá.
 - Os guias de cadastro e de senha têm só a lista compacta (`.sei-route-list`) apontando para cá.
 - Estilo compartilhado: `guias/assets/css/sei-triagem.css`.
 - Cada problema técnico fica em **um só guia**: mensagens do cadastro no guia de cadastro;
   senha e e-mail cadastrado no guia de senha. O outro guia apenas aponta.
-- Canal do lado do SEI (liberação, conferência ou troca de e-mail, cadastro duplicado):
-  chamado no SUAP “Solicitar acesso externo para discente”. E-mail no Q-Acadêmico: CCA.
+- Canal do lado do SEI (liberação, conferência ou troca de e-mail, duplicidade, análise de
+  acesso, casos que não se encaixam): chamado no SUAP “Solicitar acesso externo para discente”.
+  E-mail no Q-Acadêmico: CCA. Na primeira tela do serviço, orientar a clicar em
+  “Não encontrei nenhuma solução. Desejo abrir um novo chamado mesmo assim.”
 - Ao mudar uma situação ou mensagem do SEI, revisar também as entradas correspondentes em
   `guias/assets/busca.json`.
 

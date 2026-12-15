@@ -133,10 +133,10 @@
   "k": "outro outra nao encontrei achei atipica atipico diferente requerimento geral duvida mudanca turno dispensa educacao fisica historico escolar ementa programa disciplina recurso revisao nota"
  },
  {
-  "t": "Cadastro inicial no SEI",
+  "t": "Cadastro inicial e liberação de acesso no SEI",
   "u": "sei-cadastro-inicial.html",
   "s": "SEI",
-  "d": "Criar sua conta de usuário externo no SEI pela primeira vez.",
+  "d": "Criar sua conta de usuário externo no SEI e pedir a liberação do acesso pelo SUAP.",
   "k": "criar conta cadastro cadastrar cadastrado cadastrei registrar registro sei primeira vez usuario externo liberar liberacao aprovar aprovacao gabinete pendente duplicidade cpf rg endereco telefone dados formulario email pessoal ficha pre matricula nunca nao tenho conta acesso ativar abrir processo peticionar peticionamento antes protocolar protocolo"
  },
  {
@@ -245,18 +245,18 @@
   "k": "esqueci esqueceu senha email institucional academico recuperar redefinir resetar trocar alterar suap nao consigo entrar google gmail"
  },
  {
-  "t": "Problemas para entrar no SEI",
+  "t": "Qual é a sua situação no SEI?",
   "u": "sei.html#problemas-de-acesso",
   "s": "SEI",
-  "d": "Descubra a sua situação de acesso e o próximo passo: sem cadastro, liberação pendente, senha esquecida, não sabe se tem cadastro ou outro caso.",
-  "k": "problema problemas erro erros travou deu errado nao consigo funciona entrar acesso acessar ajuda socorro duvida duvidas sei comecar inicio situacao situacoes triagem liberacao pendente nao sei se tenho cadastro"
+  "d": "Escolha a sua situação de acesso e veja o próximo passo: sem cadastro, liberação pendente, senha esquecida, não lembra se tem cadastro ou outro caso.",
+  "k": "problema problemas erro erros travou deu errado nao consigo funciona entrar acesso acessar ajuda socorro duvida duvidas sei comecar inicio situacao situacoes triagem liberacao pendente nao sei se tenho cadastro problemas para entrar"
  },
  {
   "t": "Cadastro feito, mas o acesso não foi liberado",
   "u": "sei.html#situacao-aguardando",
   "s": "SEI",
   "d": "Situação 2: o cadastro está pendente ou aguarda a liberação pelo chamado no SUAP.",
-  "k": "aguardando liberacao liberar liberado pendente cadastro feito fiz cadastro nao consigo entrar chamado suap meus chamados 36 horas prazo demora esperando acesso externo discente"
+  "k": "aguardando liberacao liberar liberado pendente cadastro feito fiz cadastro nao consigo entrar chamado suap meus chamados 36 horas prazo demora esperando acesso externo discente chamado encerrado fechado finalizado resposta linha do tempo"
  },
  {
   "t": "Não sei se já tenho cadastro no SEI",
@@ -266,10 +266,10 @@
   "k": "nao sei se tenho cadastro nao lembro se cadastrei ja cadastrei sera tenho conta descobrir verificar conferir teste testar email q academico"
  },
  {
-  "t": "Não consigo entrar no SEI: outro caso",
+  "t": "Meu caso de acesso ao SEI não está na lista",
   "u": "sei.html#situacao-outra",
   "s": "SEI",
-  "d": "Situação 6: o que informar no chamado do SUAP quando nenhuma outra situação se aplica.",
+  "d": "Situação 5: modelo de chamado no SUAP para pedir a análise do acesso.",
   "k": "outro caso outra mensagem erro desconhecido nenhuma situacao chamado suap ajuda nao consigo entrar acessar"
  },
  {
@@ -297,7 +297,7 @@
   "t": "A senha temporária do SEI não chegou",
   "u": "sei-recuperacao-de-senha.html#nao-chegou",
   "s": "SEI",
-  "d": "Confira spam e caixa cheia. Se não chegar, troque o e-mail no Q-Acadêmico e no SEI.",
+  "d": "Confira primeiro se o acesso foi liberado; depois, spam, caixa cheia e endereço. Não troque de e-mail só para testar.",
   "k": "senha temporaria nao chegou nao recebi email recuperacao spam lixo eletronico caixa cheia gerar nova senha"
  },
  {
@@ -315,11 +315,46 @@
   "k": "nao lembro esqueci qual email usei cadastrado sei descobrir identificar endereco"
  },
  {
-  "t": "Alterar o e-mail cadastrado no SEI",
+  "t": "Não tenho mais acesso ao e-mail do SEI ou quero trocá-lo",
   "u": "sei-recuperacao-de-senha.html#quer-alterar-email",
   "s": "SEI",
-  "d": "Peça a troca nos dois sistemas: à CCA (Q-Acadêmico) e por chamado no SUAP (SEI).",
-  "k": "alterar trocar mudar atualizar email cadastrado sei q academico novo email"
+  "d": "Peça a troca nos dois sistemas: à CCA (Q-Acadêmico) e por chamado no SUAP (SEI), com o mesmo novo e-mail.",
+  "k": "alterar trocar mudar atualizar email cadastrado sei q academico novo email perdi nao tenho mais acesso sem acesso caixa antiga"
+ },
+ {
+  "t": "O SEI mostrou uma mensagem",
+  "u": "sei.html#mensagens",
+  "s": "SEI",
+  "d": "Veja o que cada mensagem ou problema de acesso significa e o que fazer.",
+  "k": "mensagem aviso erro tela sei significa significado o que fazer apareceu"
+ },
+ {
+  "t": "Aviso de nova senha gerada e enviada no SEI",
+  "u": "sei.html#mensagem-nova-senha",
+  "s": "SEI",
+  "d": "A confirmação é genérica: só conte com a recuperação quando o e-mail chegar.",
+  "k": "nova senha foi gerada enviada email informado confirmacao generica recuperacao aviso mensagem"
+ },
+ {
+  "t": "Meu chamado de liberação do SEI foi encerrado",
+  "u": "sei.html#situacao-aguardando",
+  "s": "SEI",
+  "d": "O encerramento, sozinho, não confirma a liberação. Leia a resposta do chamado.",
+  "k": "chamado encerrado fechado finalizado concluido resposta liberacao confirmada linha do tempo suap"
+ },
+ {
+  "t": "Como abrir o chamado no SUAP para o SEI",
+  "u": "sei.html#como-abrir-chamado",
+  "s": "SEI",
+  "d": "Serviço Solicitar acesso externo para discente: passo a passo e modelos.",
+  "k": "abrir chamado suap solicitar acesso externo discente opcao 4 central de servicos nao encontrei nenhuma solucao novo chamado descricao confirmar"
+ },
+ {
+  "t": "Não consigo entrar no SUAP para abrir o chamado do SEI",
+  "u": "suapedu-primeiro-acesso.html#recuperacao",
+  "s": "SuapEdu",
+  "d": "Recupere primeiro o acesso ao SUAP; se não resolver, o guia indica como pedir ajuda à CCA.",
+  "k": "suap senha nao consigo entrar chamado sei recuperar acesso suap esqueci senha suap"
  },
  {
   "t": "Emitir documentos acadêmicos no SuapEdu",
