@@ -35,6 +35,29 @@ Mudanças de layout/estilo dessa família: editar apenas o CSS compartilhado.
 - `guias/suapedu-email-institucional.html`
 - `guias/suapedu-email-celular.html`
 - `guias/suapedu-email-senha.html`
+- Os dois tutoriais em PDF (ver abaixo)
+
+Pontos que precisam dizer a mesma coisa em todas essas páginas e nos PDFs:
+- Prazo de **3 horas** depois de escolher o endereço (é o que o SUAP mostra; o portal do IFCE ainda cita 4 horas).
+- A troca de senha depois desse prazo é **obrigatória, mesmo para quem já trocou a senha padrão**: a conta de
+  e-mail é criada sem senha e só a troca posterior sincroniza.
+- A conta é **desativada quando a matrícula deixa de estar ativa** (Ofício-Circular nº 4/2024/DGTI/REITORIA-IFCE).
+  Com matrícula ativa, a reativação é por chamado no SUAP (`/centralservicos/abrir_chamado/345/`), com Campus
+  "Reitoria" e Centro de Atendimento "Suporte e-mail" (orientação da CTI do Campus Baturité).
+- Público do SuapEdu: ingressantes a partir de 2027.1, em qualquer curso, e os de 2026.2 de Administração e Eventos.
+
+### Tutoriais em PDF do SuapEdu
+
+Ficam em `guias/assets/suapedu/documentos/`; os textos editáveis, na subpasta `fonte/`:
+
+| PDF | Fonte |
+|---|---|
+| `Tutorial_Primeiro_Acesso_SuapEdu.pdf` | `fonte/primeiro-acesso.html` |
+| `Tutorial_Email_Institucional_Estudante.pdf` | `fonte/email-institucional.html` |
+
+Para gerar de novo: edite a fonte, atualize a "Versão de ..." no topo, abra o arquivo no Chrome e use
+Imprimir › Salvar como PDF (A4, margens "Nenhuma", "Gráficos de plano de fundo" ativado, sem cabeçalhos e rodapés).
+Confira se continuam 3 páginas e salve com o mesmo nome, para não quebrar os botões "Baixar em PDF".
 
 ## A cada semestre (início do período letivo)
 

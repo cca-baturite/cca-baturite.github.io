@@ -192,8 +192,8 @@
   "t": "Primeiro acesso ao SuapEdu",
   "u": "suapedu-primeiro-acesso.html",
   "s": "SuapEdu",
-  "d": "Entrar no SUAP pela primeira vez — para ingressantes 2026.2.",
-  "k": "suap suapedu primeiro acesso entrar login logar usuario senha padrao inicial arroba ifce data nascimento matricula numero ingressante calouro novato 2026 administracao eventos tecnico subsequente govbr gov nao funcionou funciona erro invalida incorreta acessar"
+  "d": "Entrar no SUAP pela primeira vez — ingressantes a partir de 2027.1 e, em 2026.2, de Administração e Eventos.",
+  "k": "suap suapedu primeiro acesso entrar login logar usuario senha padrao inicial arroba ifce data nascimento matricula numero ingressante calouro novato 2026 administracao eventos tecnico subsequente govbr gov nao funcionou funciona erro invalida incorreta acessar 2027 fic tutorial pdf"
  },
  {
   "t": "Principais funções do SuapEdu",
@@ -207,7 +207,28 @@
   "u": "suapedu-email-institucional.html",
   "s": "SuapEdu",
   "d": "Criar e acessar o e-mail @aluno pelo SUAP.",
-  "k": "email institucional academico acadêmico criar ativar escolher endereco sugestao aviso quadro aluno ifce google gmail conta estudante definir senha prazo tres horas primeira vez"
+  "k": "email institucional academico acadêmico criar ativar escolher endereco sugestao aviso quadro aluno ifce google gmail conta estudante definir senha prazo tres horas primeira vez webmail mail trocar senha obrigatoria de novo tutorial pdf"
+ },
+ {
+  "t": "A senha não funciona no e-mail institucional",
+  "u": "suapedu-email-institucional.html#trocar-senha",
+  "s": "SuapEdu",
+  "d": "Depois de criar o e-mail, é obrigatório trocar a senha pelo SUAP, mesmo para quem já trocou antes.",
+  "k": "senha nao funciona email institucional academico gmail nao entra nao consigo entrar ja troquei trocar de novo novamente outra vez obrigatoria sincronizar suap suapedu"
+ },
+ {
+  "t": "Desativação do e-mail institucional",
+  "u": "suapedu-email-institucional.html#prazo",
+  "s": "SuapEdu",
+  "d": "A conta é desativada quando a matrícula termina. Veja como se preparar.",
+  "k": "desativar desativado desativada desativacao bloqueado cancelado excluido conta email institucional academico conclusao concluir concluido formado egresso ex aluno fic transferencia cancelamento abandono vinculo drive backup salvar arquivos perdi acesso"
+ },
+ {
+  "t": "Reativar o e-mail institucional",
+  "u": "suapedu-email-institucional.html#conta-desativada",
+  "s": "SuapEdu",
+  "d": "Se a matrícula está ativa e a conta foi desativada, abra um chamado no SUAP.",
+  "k": "reativar reativacao reativado desativado desativada bloqueado conta email institucional academico gmail chamado suap central servicos suporte reitoria matricula ativa engano"
  },
  {
   "t": "E-mail institucional no celular",

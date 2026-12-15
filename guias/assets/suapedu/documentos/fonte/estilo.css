@@ -1,0 +1,58 @@
+/* Estilo dos tutoriais do SuapEdu em PDF (A4). Como gerar: ver MANUTENCAO.md. */
+@font-face{font-family:"InterPDF";src:url("fontes/Inter-Regular.woff2");font-weight:400}
+@font-face{font-family:"InterPDF";src:url("fontes/Inter-Bold.woff2");font-weight:700}
+@font-face{font-family:"InterPDF";src:url("fontes/Inter-ExtraBold.woff2");font-weight:800}
+@font-face{font-family:"MonoPDF";src:url("fontes/DejaVuSansMono.woff2");font-weight:400}
+@font-face{font-family:"MonoPDF";src:url("fontes/DejaVuSansMono-Bold.woff2");font-weight:700}
+@page{size:A4;margin:0}
+:root{--d:#173634;--t:#28635f;--t1:#e5efee;--t0:#f2f7f6;--ln:#cfdedc;--ink:#202a25;--mu:#4f5d57;--red:#b42318;--red0:#fff1f0;--am0:#fff6df;--am:#7a4d0e;--blue:#0b5a99}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:400 11pt/1.45 InterPDF,Inter,sans-serif;color:var(--ink)}
+@media screen{body{background:#8a9794}.page{margin:8mm auto;background:#fff}}
+.page{position:relative;width:210mm;height:297mm;padding:13mm 17mm 18mm;overflow:hidden;break-after:page}
+.page:last-child{break-after:auto}
+p{margin:0}p+p,ul+p,p+ul{margin-top:1.6mm}
+a{color:var(--blue);text-underline-offset:.15em}
+.nb{white-space:nowrap}
+h1,h2,h3{color:var(--d);margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:27pt;font-weight:800;letter-spacing:-.02em}
+h2{font-size:18pt;font-weight:800;letter-spacing:-.015em}
+h3{font-size:13.5pt;font-weight:700}
+.brand{display:flex;align-items:center;gap:3mm;padding-bottom:4mm;border-bottom:.7mm solid var(--t);margin-bottom:5mm;font-size:10pt;line-height:1.3;color:var(--mu)}
+.brand img{height:11mm;margin:-.5mm 0}.brand b{display:block;color:var(--d);font-size:11pt}.brand .r{margin-left:auto;text-align:right}
+.lead{font-size:12.5pt;line-height:1.45;margin-top:2.5mm;color:#33443b}
+ul{margin:0;padding-left:5mm}li{margin:.7mm 0}li::marker{color:var(--t)}
+code{font-family:MonoPDF,"DejaVu Sans Mono",monospace;font-size:.94em}
+.box{padding:3.4mm 5mm;border-radius:3mm;border:.3mm solid}
+.box>b:first-child{display:block;margin-bottom:.6mm}
+.red{background:var(--red0);border-color:#efbdb8}.red>b:first-child{color:var(--red)}
+.amb{background:var(--am0);border-color:#e7cf95}.amb>b:first-child{color:var(--am)}
+.tea{background:var(--t0);border-color:var(--ln)}.tea>b:first-child{color:var(--d)}
+.mt{margin-top:5mm}
+.step{display:grid;grid-template-columns:10mm 1fr;column-gap:3mm}
+.step+.step{margin-top:6mm}
+.n{width:9mm;height:9mm;border-radius:50%;background:var(--t);color:#fff;font-weight:800;font-size:13pt;display:grid;place-items:center;line-height:1}
+.n.o{background:#fff;color:var(--t);border:.7mm solid var(--t)}
+.step h3{padding-top:1.3mm;margin-bottom:1.2mm}
+.rec{display:grid;grid-template-columns:1fr 72mm;gap:7mm;align-items:start;padding:4.6mm 0;border-top:.25mm solid var(--ln)}
+.rec.first{border-top:0;padding-top:0}
+.shot{position:relative;margin:0}
+.shot img{display:block;width:100%;border-radius:2.5mm;border:.25mm solid #b9c7c4}
+.shot img+img{margin-top:3mm}
+figcaption{font-size:9.5pt;line-height:1.35;color:var(--mu);margin-top:1.6mm}
+.faq{display:grid;grid-template-columns:50mm 1fr;gap:3mm 7mm;margin-top:3mm}
+.faq h3{font-size:11pt;line-height:1.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:5mm}
+.two h3{margin-bottom:1.5mm}
+.cont{display:flex;gap:4mm;align-items:center;margin-top:2.5mm}.cont img{width:25mm;height:25mm;flex:none;display:block}
+.ref{font-size:9.5pt;line-height:1.4;color:var(--mu);margin-top:3.5mm}
+.foot{position:absolute;left:17mm;right:17mm;bottom:8mm;display:flex;justify-content:space-between;font-size:9pt;color:var(--mu)}
+/* primeiro acesso */
+.grid{display:grid;grid-template-columns:1fr 64mm;gap:8mm;margin-top:6.5mm;align-items:start}
+.mk{position:absolute;transform:translate(-50%,-50%);width:8mm;height:8mm;border-radius:50%;background:#fff;color:var(--d);border:.8mm solid #00c583;font-weight:800;font-size:12pt;display:grid;place-items:center;line-height:1}
+.no{position:absolute;transform:translate(0,-50%);background:var(--red);color:#fff;font-weight:700;font-size:9pt;line-height:1;padding:1.5mm 2mm;border-radius:1.5mm}
+.pw{display:flex;align-items:flex-start;gap:1.4mm;margin:2.6mm 0 2mm}
+.pw div{text-align:center;font-size:9pt;color:var(--mu);line-height:1.25}
+.pw b{display:block;font:700 16pt/1 MonoPDF,"DejaVu Sans Mono",monospace;color:var(--d);background:var(--t1);border-radius:1.6mm;padding:2.4mm 2.1mm;margin-bottom:1.2mm}
+.pw .fx b{background:var(--d);color:#fff}
