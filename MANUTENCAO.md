@@ -22,7 +22,8 @@ Se a mudança afetar cadastro ou senha, conferir também:
 A triagem fica em `guias/sei.html`, em três seções seguidas. Cada item tem uma âncora fixa,
 usada nos e-mails da CCA, nos guias e na busca.
 
-**“Qual é a sua situação no SEI?”** (`#problemas-de-acesso`)
+**“Qual é a sua situação no SEI?”** (`#problemas-de-acesso`): começa com duas entradas
+(“Pela minha situação” → `#situacoes`; “Pela mensagem que apareceu” → `#mensagens`).
 
 | Item | Âncora |
 |---|---|
@@ -53,6 +54,14 @@ usada nos e-mails da CCA, nos guias e na busca.
   “Não encontrei nenhuma solução. Desejo abrir um novo chamado mesmo assim.”
 - Ao mudar uma situação ou mensagem do SEI, revisar também as entradas correspondentes em
   `guias/assets/busca.json`.
+- **Modelo de liberação em dois lugares:** o texto do chamado de liberação aparece no passo 5 de
+  `sei-cadastro-inicial.html` e na situação 2 de `sei.html` (botão “Copiar modelo de liberação”).
+  Ao mudar um, mudar o outro.
+- **Link direto para os e-mails:** ao abrir qualquer item da triagem, o endereço da página passa a
+  terminar com a âncora dele (ex.: `sei.html#situacao-aguardando`). Basta copiar da barra de endereço.
+- Os avisos do SEI são citados literalmente (conferidos nas capturas dos guias):
+  “Uma nova senha foi gerada e enviada para o e-mail informado” e
+  “IMPORTANTE: As instruções para ativar o seu cadastro foram encaminhadas para o seu e-mail”.
 
 ## Quando o Q-Acadêmico mudar (emissão de documentos)
 

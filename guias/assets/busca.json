@@ -329,10 +329,17 @@
   "k": "mensagem aviso erro tela sei significa significado o que fazer apareceu"
  },
  {
-  "t": "Aviso de nova senha gerada e enviada no SEI",
+  "t": "“As instruções para ativar o seu cadastro foram encaminhadas para o seu e-mail”",
+  "u": "sei.html#mensagem-ativacao",
+  "s": "SEI",
+  "d": "Aviso do SEI após o cadastro: não espere esse e-mail; peça a liberação no SUAP.",
+  "k": "importante instrucoes ativar ativacao cadastro encaminhadas email aviso mensagem link ativacao"
+ },
+ {
+  "t": "“Uma nova senha foi gerada e enviada para o e-mail informado”",
   "u": "sei.html#mensagem-nova-senha",
   "s": "SEI",
-  "d": "A confirmação é genérica: só conte com a recuperação quando o e-mail chegar.",
+  "d": "Aviso do SEI: a confirmação é genérica. Só conte com a recuperação quando o e-mail chegar.",
   "k": "nova senha foi gerada enviada email informado confirmacao generica recuperacao aviso mensagem"
  },
  {
