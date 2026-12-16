@@ -50,8 +50,11 @@ todos aparecem empilhados e o seletor não aparece):
 
 Qualquer âncora de item abre o compartimento certo (no modo “Tudo de uma vez”, o trecho certo do início) e o item já aberto:
 situações `#situacao-sem-cadastro`, `#situacao-aguardando`, `#situacao-senha`, `#situacao-nao-sei`,
-`#situacao-outra`; mensagens `#mensagem-*` e `#problema-*`; modelos `#modelo-liberacao`,
-`#modelo-duplicado`, `#modelo-conferencia`, `#modelo-troca-email`, `#modelo-acesso`;
+`#situacao-outra`; casos da pergunta “Como está o seu chamado de liberação?” (situação 2, abrem com a
+opção já marcada) `#chamado-nao-abri`, `#chamado-nao-lembro`, `#chamado-aguardando`, `#chamado-encerrado`,
+`#chamado-confirmado`; regra do e-mail do Q-Acadêmico `#email-q-academico`; mensagens `#mensagem-*` e
+`#problema-*`; modelos `#modelo-liberacao`, `#modelo-esclarecimento`, `#modelo-duplicado`, `#modelo-conferencia`,
+`#modelo-troca-email`, `#modelo-acesso`; índice `#indice`;
 âncoras antigas mantidas: `#situacao-com-acesso`, `#especificos`, `#acompanhar`, `#comece`.
 
 - **Não renomeie as âncoras**: links já enviados por e-mail deixariam de abrir o item certo.
@@ -59,8 +62,9 @@ situações `#situacao-sem-cadastro`, `#situacao-aguardando`, `#situacao-senha`,
   também tem o botão “Copiar link desta orientação”.
 - A triagem **só encaminha**: cada item diz em poucas linhas o que fazer e aponta para o trecho
   do guia com a explicação completa.
-- **Modelos de chamado:** na página do SEI, cada texto existe uma vez (compartimento do chamado);
-  os botões das situações 2 e 5 copiam de lá. Os guias têm suas próprias cópias
+- **Modelos de chamado (6):** na página do SEI, cada texto existe uma vez (compartimento do chamado);
+  os botões das situações 2 e 5 copiam de lá. O de esclarecimento existe só na página do SEI (o passo 6
+  do guia de cadastro aponta para ele). Os guias têm suas próprias cópias
   (liberação e duplicidade no guia de cadastro; conferência e troca de e-mail no guia de senha):
   ao mudar um modelo, mudar também no guia.
 - Os guias de cadastro e de senha têm só a lista compacta (`.sei-route-list`) apontando para cá.
@@ -80,6 +84,10 @@ situações `#situacao-sem-cadastro`, `#situacao-aguardando`, `#situacao-senha`,
   `:root[data-tema="escuro"]`). Componente novo com cor fixa fica errado no tema escuro.
   Ao mudar cores, conferir o contraste nos dois temas (texto ≥ 4,5:1).
 - Tamanhos em `rem` (o tamanho do texto muda a base em `<html>`); evite `px` em textos.
+- **Índice de orientações** (`#indice`, fim do início): lista fixa no HTML, com campo para filtrar
+  (aceita a mensagem do SEI colada inteira). Ao criar, renomear ou remover um item, mude também a linha
+  dele no índice; `data-k` guarda palavras extras para a busca (ex.: “duplicidade”).
+- Lista de links para as respostas da CCA: documento “Links da triagem do SEI para as respostas da CCA”.
 - Ao mudar uma situação ou mensagem do SEI, revisar também as entradas em `guias/assets/busca.json`.
 
 ## Quando o Q-Acadêmico mudar (emissão de documentos)

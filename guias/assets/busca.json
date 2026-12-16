@@ -262,7 +262,7 @@
   "t": "Não sei se já tenho cadastro no SEI",
   "u": "sei.html#situacao-nao-sei",
   "s": "SEI",
-  "d": "Situação 5: faça o teste com o e-mail do Q-Acadêmico e veja o que a mensagem do SEI indica.",
+  "d": "Situação 4: faça o teste com o e-mail do Q-Acadêmico e veja o que a mensagem do SEI indica.",
   "k": "nao sei se tenho cadastro nao lembro se cadastrei ja cadastrei sera tenho conta descobrir verificar conferir teste testar email q academico"
  },
  {
@@ -344,10 +344,38 @@
  },
  {
   "t": "Meu chamado de liberação do SEI foi encerrado",
-  "u": "sei.html#situacao-aguardando",
+  "u": "sei.html#chamado-encerrado",
   "s": "SEI",
-  "d": "O encerramento, sozinho, não confirma a liberação. Leia a resposta do chamado.",
-  "k": "chamado encerrado fechado finalizado concluido resposta liberacao confirmada linha do tempo suap"
+  "d": "O encerramento, sozinho, não confirma a liberação. Leia a resposta; se ela não esclarecer, use o modelo de esclarecimento.",
+  "k": "chamado encerrado fechado finalizado concluido resposta liberacao confirmada linha do tempo suap esclarecimento esclarecer numero do chamado anterior modelo"
+ },
+ {
+  "t": "Não lembro se abri o chamado de liberação do SEI",
+  "u": "sei.html#chamado-nao-lembro",
+  "s": "SEI",
+  "d": "Confira em Central de Serviços → Meus Chamados, inclusive entre os encerrados, antes de abrir outro.",
+  "k": "nao lembro se abri chamado meus chamados procurar conferir verificar suap liberacao encerrados abri ou nao"
+ },
+ {
+  "t": "“Consulta retornou mais de um registro de USUÁRIO”",
+  "u": "sei.html#mensagem-duplicado",
+  "s": "SEI",
+  "d": "Aviso do SEI: há mais de um cadastro com os seus dados. Peça a correção por chamado no SUAP.",
+  "k": "consulta retornou mais de um registro usuario duplicidade duplicado duplicada dois cadastros cadastro duplicado erro aviso mensagem"
+ },
+ {
+  "t": "Não sei qual e-mail está no Q-Acadêmico",
+  "u": "sei.html#email-q-academico",
+  "s": "SEI",
+  "d": "Confirme com a CCA antes de fazer o cadastro no SEI.",
+  "k": "qual email q-academico q academico nao sei email pessoal matricula pre-matricula cadastro cca confirmar endereco"
+ },
+ {
+  "t": "Índice de orientações do SEI",
+  "u": "sei.html#indice",
+  "s": "SEI",
+  "d": "Todos os assuntos de acesso ao SEI em uma lista, com campo para procurar.",
+  "k": "indice lista todos assuntos orientacoes buscar procurar pesquisar"
  },
  {
   "t": "Como abrir o chamado no SUAP para o SEI",

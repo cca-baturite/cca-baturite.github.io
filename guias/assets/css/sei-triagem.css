@@ -114,6 +114,11 @@
 .sei-sit-test.is-enhanced[data-escolha="usuario"] .sei-test-result[data-msg="usuario"],
 .sei-sit-test.is-enhanced[data-escolha="duplicado"] .sei-test-result[data-msg="duplicado"],
 .sei-sit-test.is-enhanced[data-escolha="outra"] .sei-test-result[data-msg="outra"]{display:block}
+.sei-sit-test.is-enhanced .sei-test-result.is-match{display:block}
+/* Situação 2 ("Como está o seu chamado?"): a resposta escolhida mostra o nome do caso como título */
+.sei-sit-test[data-teste="chamado"] .sei-test-if{font-size:1.02rem}
+.sei-sit-test[data-teste="chamado"].is-enhanced .sei-test-if{display:block}
+.sei-sit-test[data-teste="chamado"] .sei-test-result ul{margin:.3rem 0 .6rem;padding-left:1.2rem}
 
 .sei-sit-case ul{margin:.2rem 0 0; padding-left:1.1rem; font-size:.97rem}
 

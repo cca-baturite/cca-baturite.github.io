@@ -63,27 +63,35 @@ var m=g('sei-mostrar');if(m!=='tudo'&&m!=='partes')m=mq('(min-width: 960px)')?'t
 <li><a href="sei-cadastro-inicial.html"><strong>Guia: cadastro inicial e liberação de acesso</strong><span>Do formulário do SEI à resposta do chamado, com imagens.</span></a></li>
 <li><a href="sei-recuperacao-de-senha.html"><strong>Guia: recuperação de senha</strong><span>Senha temporária e senha definitiva, com imagens.</span></a></li>
 </ul></div>
+<div class="pv2-block pv2-indice" id="indice"><h2>Índice de orientações</h2>
+<p class="pv2-note">Todos os assuntos da área do SEI em uma lista. Procure por uma palavra ou cole a mensagem que apareceu no SEI.</p>
+<div class="pv2-indice-busca pv2-js-only" role="search"><label for="pv2-indice-campo">Procurar no índice</label><div class="pv2-indice-campo"><input autocomplete="off" enterkeyhint="search" id="pv2-indice-campo" placeholder="Ex.: senha, pendente, duplicidade" spellcheck="false" type="search"/><button class="pv2-indice-limpar" hidden type="button">Limpar</button></div><p aria-live="polite" class="pv2-indice-contagem" id="pv2-indice-contagem"></p></div>
+<details class="pv2-indice-lista" id="indice-lista"><summary>Ver todos os assuntos</summary>
+<div class="pv2-indice-grupos"><div class="pv2-indice-grupo"><h3>Situação de acesso</h3><ul><li data-k="primeiro acesso cadastro inicial novo usuário externo nunca me cadastrei"><a href="#situacao-sem-cadastro">Nunca fiz cadastro no SEI</a></li><li data-k="pendente liberação liberar aguardando nunca entrei"><a href="#situacao-aguardando">Já fiz o cadastro, mas nunca consegui entrar</a></li><li data-k="esqueci minha senha recuperar recuperação senha temporária definitiva"><a href="#situacao-senha">Já entrei no SEI antes, mas esqueci a senha</a></li><li data-k="não sei se tenho cadastro teste"><a href="#situacao-nao-sei">Não lembro se já fiz cadastro</a></li><li data-k="outro problema análise do acesso"><a href="#situacao-outra">Nenhuma situação descreve o meu caso</a></li><li data-k="email pessoal matrícula pré-matrícula cca confirmar"><a href="#email-q-academico">Não sei qual e-mail pessoal está no Q-Acadêmico</a></li></ul></div>
+<div class="pv2-indice-grupo"><h3>Chamado de liberação</h3><ul><li data-k="abrir chamado suap pedir liberação"><a href="#chamado-nao-abri">Ainda não abri o chamado de liberação</a></li><li data-k="meus chamados procurar conferir"><a href="#chamado-nao-lembro">Não lembro se abri o chamado</a></li><li data-k="prazo 36 horas acompanhar andamento demora"><a href="#chamado-aguardando">Abri o chamado e estou aguardando</a></li><li data-k="fechado finalizado concluído resposta esclarecimento"><a href="#chamado-encerrado">Meu chamado foi encerrado</a></li><li data-k="liberado acesso liberado"><a href="#chamado-confirmado">A liberação foi confirmada, mas não consigo entrar</a></li><li data-k="passo a passo central de serviços solicitar acesso externo para discente não encontrei nenhuma solução"><a href="#como-abrir-chamado">Como abrir o chamado no SUAP</a></li></ul></div>
+<div class="pv2-indice-grupo"><h3>Mensagens do SEI</h3><ul><li data-k="ativação ativar instruções link"><a href="#mensagem-ativacao">“IMPORTANTE: As instruções para ativar o seu cadastro foram encaminhadas para o seu e-mail”</a></li><li data-k="pendente"><a href="#mensagem-pendente">“Já existe cadastro pendente relacionado com este e-mail”</a></li><li data-k="usuário já cadastrado já existe"><a href="#mensagem-usuario-cadastrado">“Já existe usuário cadastrado com este e-mail”</a></li><li data-k="duplicidade duplicado duplicada mais de um registro dois cadastros"><a href="#mensagem-duplicado">“Consulta retornou mais de um registro de USUÁRIO”</a></li><li data-k="nova senha gerada esqueci minha senha"><a href="#mensagem-nova-senha">“Uma nova senha foi gerada e enviada para o e-mail informado”</a></li></ul></div>
+<div class="pv2-indice-grupo"><h3>E-mail, senha e SUAP</h3><ul><li data-k="ativação não recebi email"><a href="#problema-email-cadastro">O e-mail automático do cadastro não chegou</a></li><li data-k="senha temporária não recebi spam"><a href="#problema-senha-nao-chegou">O e-mail com a senha temporária não chegou</a></li><li data-k="senha inválida incorreta não aceita"><a href="#problema-senha-nao-funciona">A senha temporária não funciona</a></li><li data-k="conferência qual email esqueci o email"><a href="#problema-nao-lembra-email">Não lembro qual e-mail usei no SEI</a></li><li data-k="trocar alterar mudar email perdi acesso"><a href="#problema-sem-acesso-email">Não tenho mais acesso ao e-mail cadastrado ou quero trocá-lo</a></li><li data-k="senha do suap login suap"><a href="#problema-sem-suap">Não consigo entrar no SUAP para abrir o chamado</a></li></ul></div>
+<div class="pv2-indice-grupo"><h3>Modelos para o chamado</h3><ul><li data-k="texto copiar descrição"><a href="#modelo-liberacao">Modelo: liberação do primeiro acesso</a></li><li data-k="texto copiar descrição número do chamado"><a href="#modelo-esclarecimento">Modelo: esclarecimento sobre chamado encerrado</a></li><li data-k="texto copiar descrição duplicidade"><a href="#modelo-duplicado">Modelo: cadastro duplicado</a></li><li data-k="texto copiar descrição"><a href="#modelo-conferencia">Modelo: conferência do e-mail</a></li><li data-k="texto copiar descrição alterar"><a href="#modelo-troca-email">Modelo: troca do e-mail</a></li><li data-k="texto copiar descrição análise"><a href="#modelo-acesso">Modelo: outros problemas de acesso</a></li></ul></div>
+<div class="pv2-indice-grupo"><h3>Guias e depois de entrar</h3><ul><li data-k="passo a passo primeiro acesso"><a href="sei-cadastro-inicial.html">Guia com imagens: cadastro inicial e liberação</a></li><li data-k="passo a passo senha temporária definitiva"><a href="sei-recuperacao-de-senha.html">Guia com imagens: recuperação de senha</a></li><li data-k="peticionamento protocolar requerimento celular computador"><a href="#guias">Abrir um processo no SEI</a></li><li data-k="andamento protocolo"><a href="#acompanhar">Acompanhar o processo depois de protocolar</a></li><li data-k="solicitações requerimentos documentos exigidos"><a href="sei-solicitacoes-disponiveis.html">Consultar procedimentos e documentos</a></li><li data-k="prazo formulário"><a href="sei-reajuste-matricula.html">Reajuste de Matrícula</a></li><li data-k="senha do suap"><a href="suapedu-primeiro-acesso.html#recuperacao">Recuperar o acesso ao SUAP</a></li></ul></div></div></details>
+<p class="pv2-indice-vazio" hidden>Nada encontrado. Tente uma palavra mais curta, veja a <a href="#situacao-outra">situação 5</a> ou <a href="index.html">procure em todos os guias da CCA</a>.</p>
+</div>
 </section>
 
 <section aria-labelledby="t-situacao" class="pv2-view" data-nome="Minha situação" id="problemas-de-acesso">
 <p class="pv2-eyebrow">Ajuda de acesso · Por situação</p><h1 id="t-situacao">Qual é a sua situação no SEI?</h1>
 <p class="pv2-lead">Escolha a frase que descreve o seu caso para ver o próximo passo.</p>
-<div class="pv2-callout is-warn"><strong>Vale para todas as situações</strong><ul><li>Use o e-mail pessoal registrado no Q-Acadêmico.</li><li>Não use o e-mail institucional <code>@aluno.ifce.edu.br</code>.</li><li>Não crie outro cadastro com outro e-mail para contornar um erro.</li></ul></div>
+<div class="pv2-callout is-warn"><strong>Vale para todas as situações</strong><ul><li id="email-q-academico">Use o e-mail pessoal registrado no Q-Acadêmico. Não sabe qual é? Confirme com a CCA antes de fazer o cadastro: <a href="mailto:cca.baturite@ifce.edu.br">cca.baturite@ifce.edu.br</a>.</li><li>Não use o e-mail institucional <code>@aluno.ifce.edu.br</code>.</li><li>Não crie outro cadastro com outro e-mail para contornar um erro.</li></ul></div>
 <div class="sei-triage" data-grupo="situacao" id="situacoes">
 <details class="sei-sit" id="situacao-sem-cadastro" name="situacao-sei"><summary><span aria-hidden="true" class="sei-sit-num">1</span><span class="sei-sit-text"><strong>Nunca fiz cadastro no SEI</strong><span>Nunca preenchi o cadastro de usuário externo.</span></span></summary><div class="sei-sit-body">
 <p>O acesso tem duas etapas, e as duas são obrigatórias:</p>
 <ol><li>preencher o cadastro de usuário externo no SEI;</li><li>abrir o chamado de liberação no SUAP e aguardar o atendimento (prazo estimado de até 36 horas).</li></ol>
 <p><strong>Preencher o cadastro não libera o acesso.</strong> Depois de enviá-lo, siga direto para o chamado.</p>
+<p class="sei-sit-note">Não sabe qual e-mail pessoal está no Q-Acadêmico? Confirme com a CCA antes de começar: <a href="mailto:cca.baturite@ifce.edu.br">cca.baturite@ifce.edu.br</a>.</p>
 <div class="sei-sit-actions"><a class="button button-primary" href="sei-cadastro-inicial.html">Fazer o cadastro e pedir a liberação</a></div>
 </div></details>
 <details class="sei-sit" id="situacao-aguardando" name="situacao-sei"><summary><span aria-hidden="true" class="sei-sit-num">2</span><span class="sei-sit-text"><strong>Já fiz o cadastro, mas nunca consegui entrar</strong><span>O SEI diz que o cadastro está pendente, ou ainda não sei se o acesso foi liberado.</span></span></summary><div class="sei-sit-body">
-<p><strong>Não faça outro cadastro.</strong> O acesso só funciona depois que o chamado de liberação no SUAP é atendido. Veja em que ponto você está:</p>
-<div class="sei-sit-cases">
-<div class="sei-sit-case"><h3>Ainda não abri o chamado</h3><p>Copie o modelo e abra o serviço “Solicitar acesso externo para discente”.</p><div class="sei-sit-actions"><button class="sei-copy-button pv2-js-only" data-copy-from="modelo-liberacao" type="button">Copiar modelo de liberação</button><a aria-label="Abrir chamado de liberação no SUAP — abre em nova guia" class="button button-primary" href="https://suap.ifce.edu.br/centralservicos/abrir_chamado/317/" rel="noopener noreferrer" target="_blank" title="Abre em nova guia">Abrir chamado no SUAP</a></div><p class="sei-ticket-hint">Na página de soluções do SUAP, clique em <strong>“Não encontrei nenhuma solução. Desejo abrir um novo chamado mesmo assim.”</strong>, cole o modelo no campo <strong>Descrição</strong> e clique em <strong>Confirmar</strong>.</p><p class="sei-sit-note"><a href="#modelo-liberacao">Ver o texto do modelo</a> · <a href="sei-cadastro-inicial.html#passo-5">Ver como preencher, com imagens</a></p></div>
-<div class="sei-sit-case"><h3>Abri o chamado e estou aguardando</h3><p>Acompanhe em <strong>SUAP → Central de Serviços → Meus Chamados</strong>. O prazo estimado é de até 36 horas. Não abra outro chamado sobre o mesmo pedido enquanto ele estiver em andamento.</p><div class="sei-sit-actions"><a href="sei-cadastro-inicial.html#passo-6">Ver como acompanhar</a></div></div>
-<div class="sei-sit-case"><h3>Meu chamado foi encerrado</h3><p>Abra o chamado e leia a resposta: <strong>o encerramento, sozinho, não confirma a liberação</strong>.</p><ul><li>Se a resposta confirmar a liberação, entre no SEI com o e-mail e a senha criados no cadastro.</li><li>Se pedir alguma providência, siga a orientação recebida.</li><li>Se não esclarecer, abra um novo chamado informando o número do anterior.</li></ul></div>
-<div class="sei-sit-case"><h3>A liberação foi confirmada, mas não consigo entrar</h3><p>Esqueceu a senha criada no cadastro? Veja a <a href="#situacao-senha">situação 3</a>.</p><p>Apareceu alguma mensagem? Veja <a href="#mensagens">o que ela significa</a>.</p></div>
-</div>
+<p><strong>Não faça outro cadastro.</strong> O acesso só funciona depois que o chamado de liberação no SUAP é atendido.</p>
+<div class="sei-sit-test" data-teste="chamado"><fieldset class="sei-test"><legend>Como está o seu chamado de liberação?</legend><label class="sei-test-option"><input name="sei-chamado" type="radio" value="nao-abri"/><span>Ainda não abri o chamado</span></label><label class="sei-test-option"><input name="sei-chamado" type="radio" value="nao-lembro"/><span>Não lembro se abri o chamado</span></label><label class="sei-test-option"><input name="sei-chamado" type="radio" value="aguardando"/><span>Abri o chamado e estou aguardando</span></label><label class="sei-test-option"><input name="sei-chamado" type="radio" value="encerrado"/><span>Meu chamado foi encerrado</span></label><label class="sei-test-option"><input name="sei-chamado" type="radio" value="confirmado"/><span>A liberação foi confirmada, mas não consigo entrar</span></label></fieldset><div aria-live="polite"><div class="sei-test-result" data-msg="nao-abri" id="chamado-nao-abri"><p class="sei-test-if">Ainda não abri o chamado</p><p>Copie o modelo e abra o serviço “Solicitar acesso externo para discente”.</p><div class="sei-sit-actions"><button class="sei-copy-button pv2-js-only" data-copy-from="modelo-liberacao" type="button">Copiar modelo de liberação</button><a aria-label="Abrir chamado de liberação no SUAP — abre em nova guia" class="button button-primary" href="https://suap.ifce.edu.br/centralservicos/abrir_chamado/317/" rel="noopener noreferrer" target="_blank" title="Abre em nova guia">Abrir chamado no SUAP</a></div><p class="sei-ticket-hint">Na página de soluções do SUAP, clique em <strong>“Não encontrei nenhuma solução. Desejo abrir um novo chamado mesmo assim.”</strong>, cole o modelo no campo <strong>Descrição</strong> e clique em <strong>Confirmar</strong>.</p><p class="sei-sit-note"><a href="#modelo-liberacao">Ver o texto do modelo</a> · <a href="sei-cadastro-inicial.html#passo-5">Ver como preencher, com imagens</a></p></div><div class="sei-test-result" data-msg="nao-lembro" id="chamado-nao-lembro"><p class="sei-test-if">Não lembro se abri o chamado</p><p>Antes de abrir outro, confira no SUAP, em <strong>Central de Serviços → Meus Chamados</strong>. Procure, <strong>inclusive entre os encerrados</strong>, um chamado do serviço “Solicitar acesso externo para discente”.</p><ul><li>Encontrou um em andamento? Veja <a href="#chamado-aguardando">Abri o chamado e estou aguardando</a>.</li><li>Encontrou um encerrado? Veja <a href="#chamado-encerrado">Meu chamado foi encerrado</a>.</li><li>Não encontrou? Veja <a href="#chamado-nao-abri">Ainda não abri o chamado</a>.</li></ul><div class="sei-sit-actions"><a aria-label="Entrar no SUAP — abre em nova guia" class="button button-secondary" href="https://suap.ifce.edu.br" rel="noopener noreferrer" target="_blank" title="Abre em nova guia">Entrar no SUAP</a><a href="sei-cadastro-inicial.html#passo-6">Ver onde ficam os chamados, com imagem</a></div></div><div class="sei-test-result" data-msg="aguardando" id="chamado-aguardando"><p class="sei-test-if">Abri o chamado e estou aguardando</p><p>Acompanhe em <strong>SUAP → Central de Serviços → Meus Chamados</strong>. O prazo estimado é de até 36 horas. Não abra outro chamado sobre o mesmo pedido enquanto ele estiver em andamento.</p><div class="sei-sit-actions"><a href="sei-cadastro-inicial.html#passo-6">Ver como acompanhar</a></div></div><div class="sei-test-result" data-msg="encerrado" id="chamado-encerrado"><p class="sei-test-if">Meu chamado foi encerrado</p><p>Abra o chamado e leia a resposta: <strong>o encerramento, sozinho, não confirma a liberação</strong>.</p><ul><li>Se a resposta confirmar a liberação, entre no SEI com o e-mail e a senha criados no cadastro.</li><li>Se pedir alguma providência, siga a orientação recebida.</li><li>Se não esclarecer, peça esclarecimento num novo chamado, informando o número do anterior. Use o modelo:</li></ul><div class="sei-sit-actions"><button class="sei-copy-button pv2-js-only" data-copy-from="modelo-esclarecimento" type="button">Copiar modelo de esclarecimento</button><a aria-label="Abrir chamado de esclarecimento no SUAP — abre em nova guia" class="button button-primary" href="https://suap.ifce.edu.br/centralservicos/abrir_chamado/317/" rel="noopener noreferrer" target="_blank" title="Abre em nova guia">Abrir chamado no SUAP</a></div><p class="sei-sit-note"><a href="#modelo-esclarecimento">Ver o texto do modelo</a> · O número fica em SUAP → Central de Serviços → Meus Chamados.</p></div><div class="sei-test-result" data-msg="confirmado" id="chamado-confirmado"><p class="sei-test-if">A liberação foi confirmada, mas não consigo entrar</p><p>Esqueceu a senha criada no cadastro? Veja a <a href="#situacao-senha">situação 3</a>.</p><p>Apareceu alguma mensagem? Veja <a href="#mensagens">o que ela significa</a>.</p></div></div></div>
 </div></details>
 <details class="sei-sit" id="situacao-senha" name="situacao-sei"><summary><span aria-hidden="true" class="sei-sit-num">3</span><span class="sei-sit-text"><strong>Já entrei no SEI antes, mas esqueci a senha</strong><span>Também serve se entrei com a senha temporária e não criei a definitiva.</span></span></summary><div class="sei-sit-body">
 <p><strong>Não faça outro cadastro.</strong> Use <strong>Esqueci minha senha</strong> na página do SEI. Você precisa acessar o e-mail cadastrado para receber a senha temporária e, assim que entrar, criar a senha definitiva.</p>
@@ -127,7 +135,7 @@ var m=g('sei-mostrar');if(m!=='tudo'&&m!=='partes')m=mq('(min-width: 960px)')?'t
 <div class="sei-sit-actions"><a class="button button-primary" href="sei-cadastro-inicial.html#duplicado">Ver o modelo do pedido</a></div>
 </div></details>
 <details class="sei-sit sei-msg" id="mensagem-nova-senha" name="mensagem-sei"><summary><span class="sei-sit-text"><strong>“Uma nova senha foi gerada e enviada para o e-mail informado”</strong><span>Aparece mesmo quando o e-mail digitado não corresponde a um cadastro.</span></span></summary><div class="sei-sit-body">
-<p>Essa confirmação é genérica: <strong>não comprova que existe cadastro nem que o e-mail foi enviado</strong>. Só conte com a recuperação quando a mensagem do SEI chegar à sua caixa.</p>
+<p>Essa confirmação é genérica: <strong>não comprova que existe cadastro nem que o e-mail foi enviado</strong>. Só conte com a recuperação quando a mensagem do SEI chegar à sua caixa.</p><ul><li>Recebeu a senha temporária? Entre com ela e crie a senha definitiva: veja a <a href="#situacao-senha">situação 3</a>.</li><li>Não sabe se já fez cadastro? Veja a <a href="#situacao-nao-sei">situação 4</a>.</li><li>Nunca fez cadastro? Veja a <a href="#situacao-sem-cadastro">situação 1</a>.</li></ul>
 <div class="sei-sit-actions"><a class="button button-primary" href="#problema-senha-nao-chegou">A senha não chegou? Veja o que fazer</a></div>
 </div></details>
 </div>
@@ -179,7 +187,16 @@ Nome completo: [seu nome completo]
 CPF: [000.000.000-00]
 E-mail cadastrado no SEI: [seu e-mail]
 
-Desde já, agradeço a atenção.</pre><div class="sei-sit-actions"><button class="sei-copy-button pv2-js-only" data-copy-from="modelo-liberacao" type="button">Copiar modelo</button><a aria-label="Abrir chamado no SUAP — abre em nova guia" class="button button-primary" href="https://suap.ifce.edu.br/centralservicos/abrir_chamado/317/" rel="noopener noreferrer" target="_blank" title="Abre em nova guia">Abrir chamado no SUAP</a></div><p class="sei-sit-note">Passo a passo com imagens: <a href="sei-cadastro-inicial.html#passo-5">guia de cadastro, passo 5</a>.</p></div></details><details class="pv2-model" id="modelo-duplicado" name="modelo-sei"><summary><span>Cadastro duplicado<small>Apareceu “Consulta retornou mais de um registro de USUÁRIO”.</small></span></summary><div class="pv2-model-body"><pre>Prezado,
+Desde já, agradeço a atenção.</pre><div class="sei-sit-actions"><button class="sei-copy-button pv2-js-only" data-copy-from="modelo-liberacao" type="button">Copiar modelo</button><a aria-label="Abrir chamado no SUAP — abre em nova guia" class="button button-primary" href="https://suap.ifce.edu.br/centralservicos/abrir_chamado/317/" rel="noopener noreferrer" target="_blank" title="Abre em nova guia">Abrir chamado no SUAP</a></div><p class="sei-sit-note">Passo a passo com imagens: <a href="sei-cadastro-inicial.html#passo-5">guia de cadastro, passo 5</a>.</p></div></details>
+<details class="pv2-model" id="modelo-esclarecimento" name="modelo-sei"><summary><span>Esclarecimento sobre chamado encerrado<small>O chamado foi encerrado, mas não sei se o acesso foi liberado.</small></span></summary><div class="pv2-model-body"><pre>Prezado,
+
+Solicito esclarecimento sobre o chamado nº [número do chamado anterior], referente à liberação do meu acesso ao SEI como usuário externo (discente). O chamado foi encerrado, mas a resposta não deixou claro se o acesso foi liberado.
+
+Nome completo: [seu nome completo]
+CPF: [000.000.000-00]
+E-mail cadastrado no SEI: [seu e-mail]
+
+Desde já, agradeço a atenção.</pre><div class="sei-sit-actions"><button class="sei-copy-button pv2-js-only" data-copy-from="modelo-esclarecimento" type="button">Copiar modelo</button><a aria-label="Abrir chamado no SUAP — abre em nova guia" class="button button-primary" href="https://suap.ifce.edu.br/centralservicos/abrir_chamado/317/" rel="noopener noreferrer" target="_blank" title="Abre em nova guia">Abrir chamado no SUAP</a></div><p class="sei-sit-note">O número do chamado anterior fica em SUAP → Central de Serviços → Meus Chamados.</p></div></details><details class="pv2-model" id="modelo-duplicado" name="modelo-sei"><summary><span>Cadastro duplicado<small>Apareceu “Consulta retornou mais de um registro de USUÁRIO”.</small></span></summary><div class="pv2-model-body"><pre>Prezado,
 
 Ao tentar acessar o SEI, recebi a mensagem “Consulta retornou mais de um registro de USUÁRIO”. Solicito a correção do cadastro duplicado.
 
@@ -270,6 +287,19 @@ function mostra(view){
   const t=bar.querySelector('.pv2-tabs [aria-current]');if(t)t.parentElement.scrollLeft=Math.max(0,t.offsetLeft-8);
   D.title=inicio?TITULO:(view.dataset.nome+' · SEI | Guias da CCA');
 }
+/* Perguntas com opções (situação 2: "Como está o seu chamado?"; situação 4: teste do cadastro).
+   Com JavaScript, mostra só a resposta da opção escolhida; sem ele, todas ficam visíveis.
+   Um link para uma resposta (ex.: #chamado-encerrado) já abre com a opção marcada. */
+const testes=Array.from(D.querySelectorAll('.sei-sit-test'));
+function escolhe(teste,valor){
+  teste.setAttribute('data-escolha',valor);
+  teste.querySelectorAll('.sei-test-option').forEach(l=>{const r=l.querySelector('input');r.checked=r.value===valor;l.classList.toggle('is-checked',r.checked);});
+  teste.querySelectorAll('.sei-test-result').forEach(x=>x.classList.toggle('is-match',x.dataset.msg===valor));
+}
+function escolheCaso(alvo){const res=alvo.closest&&alvo.closest('.sei-test-result');if(!res)return;const t=res.closest('.sei-sit-test');if(t)escolhe(t,res.dataset.msg);}
+const casoEscolhido=d=>{const r=d.querySelector('.sei-test-result.is-match[id]');return r?r.id:'';};
+testes.forEach(t=>{t.classList.add('is-enhanced');t.addEventListener('change',e=>{const r=e.target.closest('input[type="radio"]');if(!r)return;escolhe(t,r.value);
+  const res=t.querySelector('.sei-test-result.is-match[id]');if(res)marca(res.id);});});
 function foca(el){el.setAttribute('data-foco-programado','');el.addEventListener('blur',()=>el.removeAttribute('data-foco-programado'),{once:true});el.focus({preventScroll:true});}
 function rota(rolar){
   let id='';try{id=decodeURIComponent(location.hash.slice(1));}catch(_){}
@@ -277,6 +307,7 @@ function rota(rolar){
   const view=alvo.closest('.pv2-view')||D.getElementById('inicio');
   mostra(view);
   for(let el=alvo;el&&el!==view;el=el.parentElement){if(el.tagName==='DETAILS')el.open=true;}
+  escolheCaso(alvo);
   if(!rolar)return;
   requestAnimationFrame(()=>{
     if(alvo===view){window.scrollTo(0,0);const h=view.querySelector('h1');if(h){h.tabIndex=-1;foca(h);}}
@@ -315,19 +346,50 @@ D.querySelectorAll('.pv2-mostrar button').forEach(b=>b.addEventListener('click',
 }));
 rota(!!location.hash);
 window.addEventListener('load',()=>{const el=location.hash&&D.getElementById(location.hash.slice(1));if(el&&el.classList.contains('pv2-view'))window.scrollTo(0,0);});
-itens.forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)return;const g=d.getAttribute('name');itens.forEach(o=>{if(o!==d&&o.getAttribute('name')===g)o.open=false;});if(d.id&&location.hash!=='#'+d.id)marca(d.id);}));
+itens.forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)return;const g=d.getAttribute('name');itens.forEach(o=>{if(o!==d&&o.getAttribute('name')===g)o.open=false;});if(d.id&&location.hash!=='#'+d.id){let t=null;try{t=D.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(_){}if(!(t&&d.contains(t)))marca(d.id);}}));
 async function copia(texto){try{await navigator.clipboard.writeText(texto);return true;}catch(_){window.prompt('Copie o texto:',texto);return false;}}
 function avisa(b,msg){const o=b.dataset.rotulo||b.textContent;b.dataset.rotulo=o;b.textContent=msg;setTimeout(()=>{b.textContent=o;},1800);}
 D.querySelectorAll('details.sei-sit').forEach(d=>{
   const corpo=d.querySelector('.sei-sit-body');if(!corpo||!d.id)return;
   const b=D.createElement('button');b.type='button';b.className='pv2-linkcopy';b.textContent='Copiar link desta orientação';
-  b.addEventListener('click',async()=>{if(await copia(BASE+d.id))avisa(b,'Link copiado');});corpo.appendChild(b);
+  b.addEventListener('click',async()=>{if(await copia(BASE+(casoEscolhido(d)||d.id)))avisa(b,'Link copiado');});corpo.appendChild(b);
 });
 D.querySelectorAll('[data-copy-from]').forEach(b=>b.addEventListener('click',async()=>{
   const pre=D.querySelector('#'+b.dataset.copyFrom+' pre');if(pre&&await copia(pre.textContent))avisa(b,'Modelo copiado');
 }));
-const teste=D.querySelector('.sei-sit-test');
-if(teste){teste.classList.add('is-enhanced');teste.addEventListener('change',e=>{const r=e.target.closest('input[type="radio"]');if(!r)return;teste.setAttribute('data-escolha',r.value);teste.querySelectorAll('.sei-test-option').forEach(l=>l.classList.toggle('is-checked',l.contains(r)));});}
+/* Índice de orientações: filtra a lista enquanto a pessoa digita. Ignora acentos e maiúsculas,
+   aceita "e-mail" ou "email" e funciona com a mensagem do SEI colada inteira.
+   Ao acrescentar um item na página, acrescente também a linha dele no índice (data-k = palavras extras). */
+const ind=D.getElementById('indice');
+if(ind){
+  const campo=D.getElementById('pv2-indice-campo'),lista=D.getElementById('indice-lista'),limpar=ind.querySelector('.pv2-indice-limpar'),
+        cont=D.getElementById('pv2-indice-contagem'),vazio=ind.querySelector('.pv2-indice-vazio'),
+        lis=Array.from(ind.querySelectorAll('.pv2-indice-grupo li')),grupos=Array.from(ind.querySelectorAll('.pv2-indice-grupo'));
+  lista.querySelector('summary').textContent='Ver todos os assuntos ('+lis.length+')';
+  const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/e[\s-]+mail/g,'email').replace(/[^a-z0-9@.]+/g,' ').replace(/\.(\s|$)/g,' ').trim();
+  const PARADAS=new Set('a o as os e de do da dos das no na nos nas em um uma para por com que se eu meu minha me ao aos foi foram seu sua esta este nao sim mas'.split(' '));
+  const base=lis.map(li=>' '+norm(li.textContent+' '+(li.dataset.k||''))+' ');
+  const tem=(txt,t)=>txt.includes(t)||(t.length>4&&t.endsWith('s')&&txt.includes(t.slice(0,-1)));
+  let abertoAntes=null;
+  function filtra(){
+    const termos=norm(campo.value).split(' ').filter(t=>t&&!PARADAS.has(t));
+    limpar.hidden=!campo.value;
+    if(!termos.length){lis.forEach(li=>li.hidden=false);grupos.forEach(g=>g.hidden=false);vazio.hidden=true;cont.textContent='';
+      if(abertoAntes!==null){lista.open=abertoAntes;abertoAntes=null;}return;}
+    if(abertoAntes===null)abertoAntes=lista.open;
+    lista.open=true;
+    const nota=base.map(txt=>termos.filter(t=>tem(txt,t)).length/termos.length);
+    const corte=nota.some(n=>n===1)?1:(termos.length>=3?0.6:1);
+    let n=0;lis.forEach((li,i)=>{const ok=nota[i]>=corte;li.hidden=!ok;if(ok)n++;});
+    grupos.forEach(g=>g.hidden=!g.querySelector('li:not([hidden])'));
+    vazio.hidden=n!==0;
+    cont.textContent=n===0?'Nenhuma orientação encontrada.':(n===1?'1 orientação encontrada.':n+' orientações encontradas.');
+  }
+  campo.addEventListener('input',filtra);
+  campo.addEventListener('keydown',e=>{if(e.key==='Escape'&&campo.value){campo.value='';filtra();}
+    if(e.key==='Enter'){const a=ind.querySelector('.pv2-indice-grupo li:not([hidden]) a');if(a&&campo.value){e.preventDefault();a.click();}}});
+  limpar.addEventListener('click',()=>{campo.value='';filtra();campo.focus();});
+}
 })();
 </script>
 <script src="assets/js/acessibilidade.js"></script>
