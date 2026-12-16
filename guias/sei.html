@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"/>
-<meta name="color-scheme" content="only light"/>
+<meta name="color-scheme" content="light dark"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="Área de guias do SEI para usuários externos do IFCE Campus Baturité: acesso, abertura de processos, procedimentos e acompanhamento." name="description"/>
 <title>SEI — Guias e procedimentos | Guias da CCA</title>
@@ -19,11 +19,22 @@
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<script>document.documentElement.classList.add('js');</script>
+<script>
+/* Preferências guardadas neste aparelho (antes do CSS, para a página já abrir do jeito escolhido):
+   tema (auto/claro/escuro), tamanho do texto e, nesta página, como mostrar a ajuda de acesso. */
+(function(d,w){var h=d.documentElement;h.classList.add('js');
+function g(k){try{return w.localStorage.getItem('guias-cca:'+k);}catch(e){return null;}}
+function mq(q){return !!(w.matchMedia&&w.matchMedia(q).matches);}
+var t=g('tema');if(t!=='claro'&&t!=='escuro')t='auto';h.setAttribute('data-tema-pref',t);
+h.setAttribute('data-tema',t==='escuro'||(t==='auto'&&mq('(prefers-color-scheme: dark)'))?'escuro':'claro');
+var x=g('texto');if(x==='grande'||x==='muito-grande')h.setAttribute('data-texto',x);
+var m=g('sei-mostrar');if(m!=='tudo'&&m!=='partes')m=mq('(min-width: 960px)')?'tudo':'partes';h.setAttribute('data-mostrar',m);
+})(document,window);
+</script>
 <link href="assets/css/sei-triagem.css" rel="stylesheet"/>
 <link href="assets/css/portal-v2.css" rel="stylesheet"/>
 </head>
-<body class="pv2" data-tom="suave">
+<body class="pv2">
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 <header class="pv2-header"><div class="pv2-wrap pv2-header-in">
 <a aria-label="Página inicial dos Guias da CCA" class="pv2-brand" href="index.html"><img alt="" height="40" src="assets/brand/favicon-192.png" width="40"/><span><strong>Guias da CCA</strong><span>IFCE Campus Baturité</span></span></a>
@@ -36,14 +47,15 @@
 <section aria-labelledby="t-inicio" class="pv2-view" data-nome="" id="inicio">
 <div class="pv2-intro"><p class="pv2-eyebrow">SEI para Usuários Externos</p><h1 id="t-inicio">SEI — Guias e procedimentos</h1><p class="pv2-lead">Entre no SEI, resolva problemas de acesso e abra processos acadêmicos.</p>
 <div class="pv2-actions"><a aria-label="Acessar o SEI para Usuários Externos — abre em nova guia" class="pv2-btn pv2-btn-primary" href="https://sei.ifce.edu.br/sei/controlador_externo.php?acao=usuario_externo_logar&amp;acao_origem=usuario_externo_enviar_cadastro&amp;id_orgao_acesso_externo=0" rel="noopener noreferrer" target="_blank" title="Abre em nova guia">Acessar o SEI</a></div></div>
-<div class="pv2-block" id="comece"><h2>Precisa de ajuda para entrar?</h2>
+<a class="pv2-ready" id="ja-consigo" href="#guias"><span aria-hidden="true" class="pv2-ready-check">✓</span><span><strong>Já consigo entrar no SEI</strong><span>Abrir um processo pelo celular ou pelo computador.</span></span></a>
+<div class="pv2-block" id="comece"><div class="pv2-comece-topo"><h2 id="t-ajuda">Precisa de ajuda para entrar?</h2>
+<div aria-labelledby="pv2-rot-mostrar" class="pv2-mostrar pv2-js-only" role="group"><span id="pv2-rot-mostrar">Mostrar:</span><span class="pv2-mostrar-botoes"><button data-modo="tudo" type="button">Tudo de uma vez</button><button data-modo="partes" type="button">Uma parte por vez</button></span></div></div>
 <div class="pv2-doors">
 <a class="pv2-door" href="#problemas-de-acesso"><span class="pv2-door-icon"><svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9" stroke="currentColor" stroke-linecap="round" stroke-width="1.9"/></svg></span><span class="pv2-door-text"><strong>Pela minha situação</strong><span>Nunca me cadastrei, aguardo a liberação, esqueci a senha…</span></span></a>
 <a class="pv2-door" href="#mensagens"><span class="pv2-door-icon"><svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4 3v-3H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg></span><span class="pv2-door-text"><strong>Pela mensagem que apareceu</strong><span>Veja o que o aviso do SEI significa e o que fazer.</span></span></a>
 </div>
-<a class="pv2-ready" href="#guias"><span aria-hidden="true" class="pv2-ready-check">✓</span><span><strong>Já consigo entrar no SEI</strong><span>Abrir um processo pelo celular ou pelo computador.</span></span></a>
 </div>
-<div class="pv2-block"><h2>Outros caminhos</h2>
+<div class="pv2-block" data-bloco="outros"><h2>Outros caminhos</h2>
 <ul class="pv2-rows">
 <li><a href="sei-solicitacoes-disponiveis.html"><strong>Consultar procedimentos e documentos</strong><span>O que pode ser solicitado e quais documentos são exigidos.</span></a></li>
 <li><a href="sei-reajuste-matricula.html"><strong>Reajuste de Matrícula</strong><span>Procedimento com prazo e formulário próprios.</span></a></li>
@@ -245,12 +257,13 @@ Atenciosamente,</pre><div class="sei-sit-actions"><button class="sei-copy-button
    botão “Copiar link desta orientação”, teste da situação 4 e cópia dos modelos de chamado.
    Sem JavaScript, todos os compartimentos aparecem empilhados e os links continuam funcionando. */
 (()=>{
-const D=document,views=Array.from(D.querySelectorAll('.pv2-view')),bar=D.getElementById('pv2-viewbar'),crumb=D.getElementById('pv2-crumb-atual');
+const D=document,H=D.documentElement,bar=D.getElementById('pv2-viewbar'),crumb=D.getElementById('pv2-crumb-atual');
 const BASE='https://cca-baturite.github.io/guias/sei.html#',TITULO=D.title;
 const itens=Array.from(D.querySelectorAll('details.sei-sit,details.pv2-model'));
 const marca=id=>{try{history.replaceState(null,'','#'+id);}catch(_){}};
+const vistas=()=>Array.from(D.querySelectorAll('.pv2-view'));
 function mostra(view){
-  views.forEach(v=>{v.hidden=v!==view;});
+  vistas().forEach(v=>{v.hidden=v!==view;});
   const inicio=view.id==='inicio';bar.hidden=inicio;
   bar.querySelectorAll('.pv2-tabs a').forEach(a=>{if(a.hash==='#'+view.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   crumb.hidden=inicio;crumb.textContent=view.dataset.nome||'';
@@ -272,6 +285,34 @@ function rota(rolar){
 }
 window.addEventListener('hashchange',()=>rota(true));
 D.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){e.preventDefault();rota(true);}});
+/* "Mostrar: Tudo de uma vez / Uma parte por vez". O padrão vem da largura da tela (computador: tudo;
+   celular: uma parte por vez) e a escolha da pessoa fica guardada neste aparelho. Os links com âncora
+   (#situacao-..., #mensagem-...) abrem o mesmo item nos dois modos. */
+const inicio=D.getElementById('inicio'),outros=inicio.querySelector('[data-bloco="outros"]');
+const embutiveis=['problemas-de-acesso','mensagens'].map(id=>D.getElementById(id));
+const troca=(el,tag)=>{const n=D.createElement(tag);for(const at of el.attributes)n.setAttribute(at.name,at.value);n.innerHTML=el.innerHTML;el.replaceWith(n);};
+function aplicaModo(modo){
+  H.dataset.mostrar=modo;
+  let lista=inicio.querySelector('.pv2-lista');
+  if(modo==='tudo'){
+    if(!lista){lista=D.createElement('div');lista.className='pv2-lista';inicio.insertBefore(lista,outros);}
+    embutiveis.forEach(sec=>{sec.classList.remove('pv2-view');sec.classList.add('pv2-embutida');sec.hidden=false;const h=sec.querySelector(':scope>h1');if(h)troca(h,'h2');lista.appendChild(sec);});
+  }else{
+    embutiveis.forEach(sec=>{sec.classList.remove('pv2-embutida');sec.classList.add('pv2-view');const h=sec.querySelector(':scope>h2');if(h)troca(h,'h1');});
+    inicio.after(...embutiveis);if(lista)lista.remove();
+  }
+  D.querySelectorAll('.pv2-mostrar button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.modo===modo)));
+}
+aplicaModo(H.dataset.mostrar==='tudo'?'tudo':'partes');
+D.querySelectorAll('.pv2-mostrar button').forEach(b=>b.addEventListener('click',()=>{
+  const modo=b.dataset.modo;if(modo===H.dataset.mostrar)return;
+  const antes=b.getBoundingClientRect().top;
+  try{localStorage.setItem('guias-cca:sei-mostrar',modo);}catch(_){}
+  aplicaModo(modo);
+  if(location.hash)try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}
+  mostra(inicio);
+  window.scrollBy(0,b.getBoundingClientRect().top-antes);
+}));
 rota(!!location.hash);
 window.addEventListener('load',()=>{const el=location.hash&&D.getElementById(location.hash.slice(1));if(el&&el.classList.contains('pv2-view'))window.scrollTo(0,0);});
 itens.forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)return;const g=d.getAttribute('name');itens.forEach(o=>{if(o!==d&&o.getAttribute('name')===g)o.open=false;});if(d.id&&location.hash!=='#'+d.id)marca(d.id);}));
@@ -289,5 +330,6 @@ const teste=D.querySelector('.sei-sit-test');
 if(teste){teste.classList.add('is-enhanced');teste.addEventListener('change',e=>{const r=e.target.closest('input[type="radio"]');if(!r)return;teste.setAttribute('data-escolha',r.value);teste.querySelectorAll('.sei-test-option').forEach(l=>l.classList.toggle('is-checked',l.contains(r)));});}
 })();
 </script>
+<script src="assets/js/acessibilidade.js"></script>
 <script data-goatcounter="https://cca-baturite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>

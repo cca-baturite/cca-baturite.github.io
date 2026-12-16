@@ -24,17 +24,31 @@ uma cor de ação (azul do SEI), fundos claros e cores só com significado (amar
 vermelho = perigo, verde = “já consigo entrar”). Os componentes da triagem vêm de
 `guias/assets/css/sei-triagem.css`, que também atende à lista compacta dos guias.
 
-A página mostra **um compartimento por vez** (sem JavaScript, todos aparecem empilhados):
+**Mostrar: Tudo de uma vez / Uma parte por vez.** No início da página, ao lado de
+“Precisa de ajuda para entrar?”, a pessoa escolhe como ver a ajuda de acesso:
+
+- **Tudo de uma vez:** situações e mensagens já aparecem no início (duas colunas no computador).
+  É o padrão em telas com 960 px de largura ou mais (computador, tablet deitado).
+- **Uma parte por vez:** o início mostra duas entradas (“Pela minha situação” e “Pela mensagem
+  que apareceu”) e cada uma abre o seu compartimento. É o padrão no celular e no tablet em pé.
+- A escolha fica guardada no aparelho (`localStorage`, chave `guias-cca:sei-mostrar`).
+  A largura só decide ao abrir a página; girar o celular não troca o modo.
+- **Os links com âncora funcionam nos dois modos** e abrem o mesmo item. Nas respostas por
+  e-mail, mande o link do item (botão “Copiar link desta orientação”) e cite o nome do item
+  (ex.: “situação 2 – Já fiz o cadastro, mas nunca consegui entrar”), nunca “clique em…”.
+
+No modo “Uma parte por vez”, a página mostra **um compartimento por vez** (sem JavaScript,
+todos aparecem empilhados e o seletor não aparece):
 
 | Compartimento | Âncora |
 |---|---|
-| Início (entradas, “Já consigo entrar”, outros caminhos) | `sei.html#inicio` |
+| Início (“Já consigo entrar”, ajuda de acesso, outros caminhos) | `sei.html#inicio` |
 | Qual é a sua situação no SEI? | `sei.html#problemas-de-acesso` |
 | O SEI mostrou uma mensagem? | `sei.html#mensagens` |
 | Como abrir o chamado no SUAP (com os modelos) | `sei.html#como-abrir-chamado` |
 | Abrir um processo (guias, procedimentos, depois de protocolar) | `sei.html#guias` |
 
-Qualquer âncora de item abre o compartimento certo e o item já aberto:
+Qualquer âncora de item abre o compartimento certo (no modo “Tudo de uma vez”, o trecho certo do início) e o item já aberto:
 situações `#situacao-sem-cadastro`, `#situacao-aguardando`, `#situacao-senha`, `#situacao-nao-sei`,
 `#situacao-outra`; mensagens `#mensagem-*` e `#problema-*`; modelos `#modelo-liberacao`,
 `#modelo-duplicado`, `#modelo-conferencia`, `#modelo-troca-email`, `#modelo-acesso`;
@@ -56,8 +70,16 @@ situações `#situacao-sem-cadastro`, `#situacao-aguardando`, `#situacao-senha`,
 - Avisos do SEI citados literalmente (conferidos nas capturas dos guias):
   “Uma nova senha foi gerada e enviada para o e-mail informado” e
   “IMPORTANTE: As instruções para ativar o seu cadastro foram encaminhadas para o seu e-mail”.
-- `portal-v2.css` tem dois tons (`data-tom="suave"` no `<body>`, padrão, e `data-tom="neutro"`).
-  Depois da escolha, remover o tom que não for usado.
+- **Acessibilidade** (botão no cabeçalho, criado por `guias/assets/js/acessibilidade.js`):
+  tema Automático/Claro/Escuro e tamanho do texto Normal/Grande/Muito grande, guardados no
+  aparelho (`guias-cca:tema`, `guias-cca:texto`). O trecho curto no `<head>` de `sei.html` aplica
+  as escolhas antes do CSS (sem “piscar”); copie esse trecho e o `<script src=…acessibilidade.js>`
+  em cada página que receber o novo visual. Sem botão, a página também segue o aparelho em
+  “menos movimento” (sem rolagem animada) e “mais contraste” (textos secundários e bordas mais fortes).
+- **Cores só nas variáveis `--pv-*`** de `portal-v2.css` (claro em `:root`, escuro em
+  `:root[data-tema="escuro"]`). Componente novo com cor fixa fica errado no tema escuro.
+  Ao mudar cores, conferir o contraste nos dois temas (texto ≥ 4,5:1).
+- Tamanhos em `rem` (o tamanho do texto muda a base em `<html>`); evite `px` em textos.
 - Ao mudar uma situação ou mensagem do SEI, revisar também as entradas em `guias/assets/busca.json`.
 
 ## Quando o Q-Acadêmico mudar (emissão de documentos)
