@@ -17,51 +17,48 @@ Se a mudança afetar cadastro ou senha, conferir também:
 - `guias/sei-reajuste-matricula.html` (usa as mesmas telas de peticionamento)
 - `guias/sei.html`, bloco `#problemas-de-acesso` (triagem de acesso — ver abaixo)
 
-## Triagem de acesso ao SEI
+## Área do SEI (`guias/sei.html`) — novo visual piloto
 
-A triagem fica em `guias/sei.html`, em três seções seguidas. Cada item tem uma âncora fixa,
-usada nos e-mails da CCA, nos guias e na busca.
+A página do SEI é o piloto do novo visual do portal (`guias/assets/css/portal-v2.css`):
+uma cor de ação (azul do SEI), fundos claros e cores só com significado (amarelo = atenção,
+vermelho = perigo, verde = “já consigo entrar”). Os componentes da triagem vêm de
+`guias/assets/css/sei-triagem.css`, que também atende à lista compacta dos guias.
 
-**“Qual é a sua situação no SEI?”** (`#problemas-de-acesso`): começa com duas entradas
-(“Pela minha situação” → `#situacoes`; “Pela mensagem que apareceu” → `#mensagens`).
+A página mostra **um compartimento por vez** (sem JavaScript, todos aparecem empilhados):
 
-| Item | Âncora |
+| Compartimento | Âncora |
 |---|---|
-| Atalho: Já consigo entrar no SEI | `sei.html#situacao-com-acesso` |
-| 1. Nunca fiz cadastro no SEI | `sei.html#situacao-sem-cadastro` |
-| 2. Já fiz o cadastro, mas nunca consegui entrar | `sei.html#situacao-aguardando` |
-| 3. Já entrei no SEI antes, mas esqueci a senha | `sei.html#situacao-senha` |
-| 4. Não lembro se já fiz cadastro | `sei.html#situacao-nao-sei` |
-| 5. Nenhuma dessas descreve o meu caso | `sei.html#situacao-outra` |
+| Início (entradas, “Já consigo entrar”, outros caminhos) | `sei.html#inicio` |
+| Qual é a sua situação no SEI? | `sei.html#problemas-de-acesso` |
+| O SEI mostrou uma mensagem? | `sei.html#mensagens` |
+| Como abrir o chamado no SUAP (com os modelos) | `sei.html#como-abrir-chamado` |
+| Abrir um processo (guias, procedimentos, depois de protocolar) | `sei.html#guias` |
 
-**“O SEI mostrou uma mensagem?”** (`#mensagens`): `#mensagem-ativacao`, `#mensagem-pendente`,
-`#mensagem-usuario-cadastrado`, `#mensagem-duplicado`, `#mensagem-nova-senha`,
-`#problema-email-cadastro`, `#problema-senha-nao-chegou`, `#problema-senha-nao-funciona`,
-`#problema-nao-lembra-email`, `#problema-sem-acesso-email`, `#problema-sem-suap`.
-
-**“Como abrir o chamado no SUAP”** (`#como-abrir-chamado`).
+Qualquer âncora de item abre o compartimento certo e o item já aberto:
+situações `#situacao-sem-cadastro`, `#situacao-aguardando`, `#situacao-senha`, `#situacao-nao-sei`,
+`#situacao-outra`; mensagens `#mensagem-*` e `#problema-*`; modelos `#modelo-liberacao`,
+`#modelo-duplicado`, `#modelo-conferencia`, `#modelo-troca-email`, `#modelo-acesso`;
+âncoras antigas mantidas: `#situacao-com-acesso`, `#especificos`, `#acompanhar`, `#comece`.
 
 - **Não renomeie as âncoras**: links já enviados por e-mail deixariam de abrir o item certo.
+- **Link direto para os e-mails:** ao abrir um item, o endereço passa a apontar para ele; cada item
+  também tem o botão “Copiar link desta orientação”.
 - A triagem **só encaminha**: cada item diz em poucas linhas o que fazer e aponta para o trecho
-  do guia com a explicação completa. Não copie procedimentos inteiros para cá.
+  do guia com a explicação completa.
+- **Modelos de chamado:** na página do SEI, cada texto existe uma vez (compartimento do chamado);
+  os botões das situações 2 e 5 copiam de lá. Os guias têm suas próprias cópias
+  (liberação e duplicidade no guia de cadastro; conferência e troca de e-mail no guia de senha):
+  ao mudar um modelo, mudar também no guia.
 - Os guias de cadastro e de senha têm só a lista compacta (`.sei-route-list`) apontando para cá.
-- Estilo compartilhado: `guias/assets/css/sei-triagem.css`.
-- Cada problema técnico fica em **um só guia**: mensagens do cadastro no guia de cadastro;
-  senha e e-mail cadastrado no guia de senha. O outro guia apenas aponta.
 - Canal do lado do SEI (liberação, conferência ou troca de e-mail, duplicidade, análise de
   acesso, casos que não se encaixam): chamado no SUAP “Solicitar acesso externo para discente”.
-  E-mail no Q-Acadêmico: CCA. Na primeira tela do serviço, orientar a clicar em
-  “Não encontrei nenhuma solução. Desejo abrir um novo chamado mesmo assim.”
-- Ao mudar uma situação ou mensagem do SEI, revisar também as entradas correspondentes em
-  `guias/assets/busca.json`.
-- **Modelo de liberação em dois lugares:** o texto do chamado de liberação aparece no passo 5 de
-  `sei-cadastro-inicial.html` e na situação 2 de `sei.html` (botão “Copiar modelo de liberação”).
-  Ao mudar um, mudar o outro.
-- **Link direto para os e-mails:** ao abrir qualquer item da triagem, o endereço da página passa a
-  terminar com a âncora dele (ex.: `sei.html#situacao-aguardando`). Basta copiar da barra de endereço.
-- Os avisos do SEI são citados literalmente (conferidos nas capturas dos guias):
+  E-mail no Q-Acadêmico: CCA (só se ainda estiver com o endereço antigo).
+- Avisos do SEI citados literalmente (conferidos nas capturas dos guias):
   “Uma nova senha foi gerada e enviada para o e-mail informado” e
   “IMPORTANTE: As instruções para ativar o seu cadastro foram encaminhadas para o seu e-mail”.
+- `portal-v2.css` tem dois tons (`data-tom="suave"` no `<body>`, padrão, e `data-tom="neutro"`).
+  Depois da escolha, remover o tom que não for usado.
+- Ao mudar uma situação ou mensagem do SEI, revisar também as entradas em `guias/assets/busca.json`.
 
 ## Quando o Q-Acadêmico mudar (emissão de documentos)
 
