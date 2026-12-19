@@ -95,9 +95,12 @@ body.pv2{margin:0;background:var(--pv-page);color:var(--pv-text);font:1.0625rem/
   .pv2-nav::-webkit-scrollbar{display:none}
   .pv2-nav a{white-space:nowrap}
 }
-.pv2-footer{margin-top:3rem;border-top:1px solid var(--pv-line);background:var(--pv-surface);color:var(--pv-muted);font-size:.92rem}
-.pv2-footer-in{display:flex;justify-content:space-between;gap:.6rem 2rem;flex-wrap:wrap;padding:1.4rem 0}
-.pv2-footer strong{color:var(--pv-ink)}
+/* Rodapé escuro, na cor do cabeçalho: fecha a página como no resto do site */
+.pv2-footer{margin-top:3rem;background:var(--pv-header-bg);color:var(--pv-header-ink);font-size:.92rem}
+.pv2-footer-in{display:flex;justify-content:space-between;gap:.6rem 2rem;flex-wrap:wrap;padding:1.6rem 0 1.8rem}
+.pv2-footer-in>div{opacity:.88}
+.pv2-footer strong{color:var(--pv-header-ink)}
+.pv2 .pv2-footer a{color:var(--pv-header-ink)}
 
 /* ---------- Estrutura da página ---------- */
 .pv2-main{padding-bottom:1rem}

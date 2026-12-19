@@ -129,6 +129,33 @@ opção já marcada) `#chamado-nao-abri`, `#chamado-nao-lembro`, `#chamado-aguar
 - Lista de links para as respostas da CCA: documento “Links da triagem do SEI para as respostas da CCA”.
 - Ao mudar uma situação ou mensagem do SEI, revisar também as entradas em `guias/assets/busca.json`.
 
+## Guias do SEI no novo visual (`sei-cadastro-inicial.html` e `sei-recuperacao-de-senha.html`)
+
+Os dois guias usam o mesmo cabeçalho, rodapé, busca do topo e botão “Acessibilidade” da página do SEI
+(`portal-v2.css`, `busca.js`, `acessibilidade.js`), mais `guias/assets/css/guia-v2.css` e `guias/assets/js/guia.js`.
+O texto dos guias não foi reescrito: as classes antigas do conteúdo (`hero`, `article-section`, `callout`,
+`figure-*`, `copy-box`, `faq`, `sei-route-list`) recebem o visual novo pelo `guia-v2.css`.
+
+- **Passo a passo** (`#passos`): cada passo é
+  `<section class="article-section pv2-passo" data-passo="N" id="passo-N">` com
+  `<h3 id="t-passo-N"><span class="step-number">N</span><span>Título</span></h3>`.
+  “Mostrar: Tudo de uma vez / Uma parte por vez”, como na página do SEI: padrão pela largura da tela
+  (≥ 960 px: tudo; menor: uma parte por vez), escolha guardada no aparelho (`guias-cca:passos-mostrar`).
+  Em “Uma parte por vez”, o `guia.js` cria a barra “Passo X de N”, os números dos passos e os botões
+  “Passo anterior” / “Próximo: <título do próximo passo>”. Na impressão, todos os passos aparecem.
+- **Não renomeie `#passo-N`**: esses links estão nos e-mails da CCA, na triagem do SEI, na busca e no índice.
+  Para acrescentar um passo, crie a seção com o número seguinte e acrescente a linha no índice.
+- **Imagens que ampliam:** `<figure>` com `<a class="image-zoom-trigger" href="(a imagem)">` em volta do `<img>`;
+  o script abre a imagem numa janela com a legenda (`figcaption`). Sem JavaScript, o link abre a imagem.
+- **Modelos para copiar:** o texto fica no `<pre>` e repetido no `data-copy` do botão; mude os dois juntos
+  (e a cópia correspondente na página do SEI, se houver).
+- **Índice desta página** (`#indice`, no fim): lista fixa no HTML. Ao criar, renomear ou remover uma seção,
+  um passo ou um problema (`h3` com `id`), mude também a linha do índice. A busca do topo também lê esse índice.
+- No novo visual, use **meia-risca (–)** em vez de travessão (—) em títulos, rodapé e separadores visíveis:
+  com a fonte Inter, o travessão fica longo demais (pedido do Max, dez/2026). No texto corrido, prefira
+  vírgula, dois-pontos ou parênteses.
+- O **rodapé** do novo visual é escuro, na cor do cabeçalho (como no resto do site).
+
 ## Quando o Q-Acadêmico mudar (emissão de documentos)
 
 Família de páginas com CSS compartilhado em `guias/assets/q-academico/documentos.css`:
