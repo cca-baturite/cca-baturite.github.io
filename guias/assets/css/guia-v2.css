@@ -109,6 +109,20 @@ html[data-passos="partes"] .pv2-passos .pv2-passo{margin-top:1.2rem}
 .pv2-guia .copy-button:hover{background:var(--pv-accent-softer)}
 @media(max-width:640px){.pv2-guia .copy-actions .copy-button,.pv2-guia .copy-actions .button{width:100%}}
 
+/* ---------- "Algo deu errado?": faixa própria e problemas em cartões que abrem e fecham ----------
+   Os cartões usam o mesmo componente das mensagens da página do SEI (.sei-triage .sei-sit.sei-msg). */
+.pv2-guia .pv2-problemas{margin-top:3.2rem;padding:1.7rem 0 2rem;background:var(--pv-door-bg);box-shadow:0 0 0 100vmax var(--pv-door-bg);clip-path:inset(0 -100vmax)}
+.pv2-guia .pv2-problemas>.pv2-lead{margin:0 0 1rem;font-size:1rem}
+.pv2 .pv2-guia .pv2-problemas-grupo,.pv2-guia .pv2-problemas .pv2-problemas-grupo{margin:1.5rem 0 .55rem;font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--pv-muted)}
+.pv2-guia .pv2-problemas .sei-triage{gap:.55rem}
+.pv2-guia .pv2-problema .sei-sit-body>:first-child{margin-top:.2rem}
+.pv2-guia .pv2-problema .sei-sit-body figure{margin:.7rem 0 1rem}
+
+/* Segurança e Atendimento: um cartão no fim */
+.pv2-cartao-final{margin-top:2.8rem;padding:0 1.3rem 1.3rem;background:var(--pv-surface);border:1px solid var(--pv-line);border-radius:var(--pv-radius)}
+.pv2-guia .pv2-cartao-final .article-section{margin-top:0;padding-top:1.2rem}
+.pv2-guia .pv2-cartao-final .article-section+.article-section{margin-top:1.2rem;border-top:1px solid var(--pv-line)}
+
 /* ---------- Perguntas frequentes ---------- */
 .pv2-guia .faq details{margin:.5rem 0;border:1px solid var(--pv-line);border-radius:var(--pv-radius-sm);background:var(--pv-surface)}
 .pv2-guia .faq summary{cursor:pointer;padding:.8rem 1rem;font-weight:700;color:var(--pv-accent-ink)}

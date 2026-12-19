@@ -149,6 +149,15 @@ O texto dos guias não foi reescrito: as classes antigas do conteúdo (`hero`, `
   o script abre a imagem numa janela com a legenda (`figcaption`). Sem JavaScript, o link abre a imagem.
 - **Modelos para copiar:** o texto fica no `<pre>` e repetido no `data-copy` do botão; mude os dois juntos
   (e a cópia correspondente na página do SEI, se houver).
+- **“Algo deu errado?”** (`#problemas`): faixa de fundo próprio; cada problema é um cartão que abre e fecha,
+  com o mesmo componente das mensagens da página do SEI:
+  `<details class="sei-sit sei-msg pv2-problema" id="(id antigo)" name="problema-guia"><summary><span class="sei-sit-text">`
+  `<strong>Título</strong><span>Linha de explicação</span></span></summary><div class="sei-sit-body">…</div></details>`.
+  O `id` fica no `<details>` (os links antigos, como `#duplicado`, abrem o cartão certo). Um aberto por vez; ao abrir,
+  o endereço passa a apontar para ele; na impressão, todos abrem. No guia de cadastro há dois grupos
+  (“Mensagens do SEI” e “Sem mensagem na tela”). A linha de explicação segue a da mensagem equivalente na página
+  do SEI: ao mudar uma, revise a outra.
+- **Segurança e Atendimento** ficam juntos num cartão no fim (`.pv2-cartao-final`).
 - **Índice desta página** (`#indice`, no fim): lista fixa no HTML. Ao criar, renomear ou remover uma seção,
   um passo ou um problema (`h3` com `id`), mude também a linha do índice. A busca do topo também lê esse índice.
 - No novo visual, use **meia-risca (–)** em vez de travessão (—) em títulos, rodapé e separadores visíveis:

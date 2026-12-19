@@ -7,8 +7,12 @@
      índice e da busca) abrem o passo certo nos dois modos.
    - Imagens que ampliam: o link da imagem abre uma janela com a imagem e a legenda; "Fechar", Esc ou um
      toque fora da imagem fecham.
+   - "Algo deu errado?": cada problema é um cartão que abre e fecha (um aberto por vez). Ao abrir, o endereço
+     da página passa a apontar para ele; um link com o id do problema (ex.: #duplicado) abre o cartão certo.
+     Na impressão, todos saem abertos.
    - Botões "Copiar modelo" (atributo data-copy).
-   Sem JavaScript, todos os passos aparecem em sequência e cada imagem abre em outra página. */
+   Sem JavaScript, todos os passos aparecem em sequência, os cartões abrem com um toque e cada imagem abre
+   em outra página. */
 (() => {
   const D = document, H = D.documentElement, CHAVE = 'guias-cca:passos-mostrar';
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -130,6 +134,43 @@
     fechar.addEventListener('click', () => janela.close());
     janela.addEventListener('click', e => { if (e.target === janela) janela.close(); });
     janela.addEventListener('close', () => img.removeAttribute('src'));
+  }
+
+  /* ---------- Problemas em cartões que abrem e fecham ---------- */
+  const problemas = Array.from(D.querySelectorAll('details.pv2-problema'));
+  if (problemas.length) {
+    const doEndereco = () => { try { return D.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (_) { return null; } };
+    const cartaoDe = el => (el && el.closest ? el.closest('details.pv2-problema') : null);
+    /* Um aberto por vez é feito aqui (o atributo name dos cartões faz o mesmo quando não há JavaScript);
+       na impressão, todos abrem ao mesmo tempo. */
+    let imprimindo = false;
+    problemas.forEach(d => d.removeAttribute('name'));
+    problemas.forEach(d => d.addEventListener('toggle', () => {
+      if (!d.open || imprimindo) return;
+      problemas.forEach(o => { if (o !== d) o.open = false; });
+      const t = doEndereco();
+      if (!(t && d.contains(t))) { try { history.replaceState(null, '', '#' + d.id); } catch (_) { /* nada */ } }
+    }));
+    const abre = rolar => {
+      const t = doEndereco(), d = cartaoDe(t);
+      if (!d) return;
+      problemas.forEach(o => { if (o !== d) o.open = false; });
+      d.open = true;
+      if (rolar) requestAnimationFrame(() => t.scrollIntoView({ block: 'start' }));
+    };
+    window.addEventListener('hashchange', () => abre(true));
+    D.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (a && a.hash && a.hash === location.hash && cartaoDe(doEndereco())) { e.preventDefault(); abre(true); }
+    });
+    abre(false);
+    let abertos = null;
+    window.addEventListener('beforeprint', () => { imprimindo = true; abertos = problemas.map(d => d.open); problemas.forEach(d => { d.open = true; }); });
+    window.addEventListener('afterprint', () => {
+      if (abertos) problemas.forEach((d, i) => { d.open = abertos[i]; });
+      abertos = null;
+      setTimeout(() => { imprimindo = false; }, 0);
+    });
   }
 
   /* ---------- Copiar modelo ---------- */
