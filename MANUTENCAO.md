@@ -45,14 +45,22 @@ vermelho = perigo, verde = “já consigo entrar”). Os componentes da triagem 
 |---|---|---|
 | Você já conseguiu entrar no SEI alguma vez? | `#pergunta-entrou` | `#pergunta-agora` (Sim) ou `#pergunta-cadastro` (Não / Não lembro) |
 | O que acontece quando você tenta entrar agora? | `#pergunta-agora` | `#situacao-senha`, `#problema-senha-nao-chegou`, `#problema-senha-nao-funciona`, `#problema-nao-lembra-email`, `#problema-sem-acesso-email`, `#situacao-outra` |
-| Você preencheu o cadastro de usuário externo no SEI? | `#pergunta-cadastro` | `#situacao-aguardando` (Sim: abre a pergunta do chamado), `#situacao-sem-cadastro` (Não), `#situacao-nao-sei` (Não tenho certeza) |
-| O que você fez antes de esperar o e-mail? | `#pergunta-email` | `#problema-email-cadastro`, `#problema-senha-nao-chegou`, `#situacao-nao-sei` (Não lembro) |
+| Você preencheu o cadastro de usuário externo no SEI? (“Sobre o seu cadastro”: quem respondeu “Não lembro” também chega aqui) | `#pergunta-cadastro` | `#situacao-aguardando` (Sim: abre a pergunta do chamado), `#situacao-sem-cadastro` (Não), `#situacao-nao-sei` (Não tenho certeza) |
+| O que você fez antes de esperar o e-mail? | `#pergunta-email` | `#situacao-aguardando` (enviei o cadastro: abre a pergunta do chamado), `#problema-senha-nao-chegou`, `#pergunta-entrou` (Não lembro: a pergunta 1 decide o caso) |
 
 - Em toda tela há os atalhos “Apareceu uma mensagem na tela” (`#mensagens`) e “Estou esperando um e-mail”.
 - **As perguntas só encaminham:** cada resposta é um link para um item que já existe. Não escreva orientação
   dentro das perguntas; se faltar um destino, crie o item na situação ou nas mensagens e aponte para ele.
 - Quem chega a um item pelas perguntas vê no topo dele “← Voltar à pergunta anterior” (criado pelo script).
-- Ao renomear ou remover um item, confira se alguma resposta das perguntas aponta para ele.
+- Ao renomear ou remover um item, confira se alguma resposta das perguntas aponta para ele
+  (`python3 ferramentas/conferir_links.py` mostra os links quebrados).
+- No modo “Uma parte por vez”, abaixo das perguntas fica o botão “Prefiro ver a lista de situações” e o link
+  “Ver as mensagens do SEI” (no outro modo, a lista já aparece logo abaixo).
+- **E-mail de ativação** (mensagem `#mensagem-ativacao` e problema `#problema-email-cadastro`): o botão leva à
+  pergunta “Como está o seu chamado de liberação?”, não direto à abertura do chamado, para quem não lembra se
+  já abriu não duplicar o pedido.
+- **No celular, a primeira resposta da pergunta 1 deve caber na primeira tela** (390 × 844 px: hoje termina a
+  774 px). Ao acrescentar algo acima da ajuda de acesso, confira essa medida.
 
 **Linha das etapas** (Cadastro no SEI → Chamado no SUAP → Liberação → Primeiro acesso): nas situações 1 e 2.
 Na situação 2, a resposta escolhida marca a etapa atual pelo atributo `data-etapa` das respostas
@@ -225,7 +233,8 @@ Fica ao lado do "Versão 1.0" no topo da `guias/index.html` e leva à página "E
 - [ ] A data de "Última atualização" da página foi atualizada?
 - [ ] As imagens novas têm `alt`, `loading="lazy"` e `width`/`height`?
 - [ ] Testou no celular (Firefox e Chrome)?
-- [ ] Os links internos continuam funcionando?
+- [ ] Os links internos continuam funcionando? Rode `python3 ferramentas/conferir_links.py` na raiz do
+  repositório: ele confere links, imagens, trechos depois do “#” e os endereços do `busca.json`.
 
 ## Estatísticas de acesso
 

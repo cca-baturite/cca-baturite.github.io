@@ -260,7 +260,8 @@ body.pv2{margin:0;background:var(--pv-page);color:var(--pv-text);font:1.0625rem/
 .pv2-mostrar button[aria-pressed="true"],.pv2-seg button[aria-pressed="true"]{background:var(--pv-fill);color:var(--pv-on-fill)}
 @media(max-width:640px){
   .pv2-mostrar{width:100%}
-  .pv2-mostrar-botoes{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  /* "Mostrar:" na mesma linha do seletor quando couber (a primeira pergunta sobe na tela do celular) */
+  .pv2-mostrar-botoes{display:grid;grid-template-columns:1fr 1fr;flex:1 1 15rem}
   .pv2-mostrar button{padding:.45rem .4rem}
 }
 html[data-mostrar="tudo"] .pv2-doors,html[data-mostrar="tudo"] .pv2-direto{display:none}
@@ -282,8 +283,12 @@ html[data-mostrar="tudo"] .pv2-doors,html[data-mostrar="tudo"] .pv2-direto{displ
 @media(min-width:700px){.pv2-respostas-curtas{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pv2 .pv2-pergunta-atalhos{display:flex;flex-wrap:wrap;gap:.35rem 1.3rem;margin:.9rem 0 0;font-size:.93rem}
 .pv2 .pv2-pergunta-voltar{margin:.6rem 0 0;font-size:.93rem}
-.pv2 .pv2-direto{margin:.8rem 0 0;font-size:.95rem;color:var(--pv-muted)}
-.pv2 .pv2-direto span:first-child{margin-right:.2rem}
+.pv2 .pv2-direto{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.3rem;margin:.9rem 0 0;font-size:.95rem}
+.pv2 .pv2-direto .button svg{width:1.25rem;height:1.25rem;flex:none}
+@media(max-width:640px){.pv2 .pv2-direto .button{width:100%}}
+.pv2 .pv2-pergunta-dica-depois{margin-top:.75rem}
+.pv2-respostas a>span{display:block;min-width:0}
+.pv2-respostas a small{display:block;margin-top:.15rem;font-size:.88rem;font-weight:500;line-height:1.4;color:var(--pv-muted)}
 .pv2 .pv2-volta-perguntas{margin:0 0 .75rem;font-size:.93rem;font-weight:650}
 
 /* Linha das etapas do primeiro acesso (situações 1 e 2): Cadastro → Chamado → Liberação → Primeiro acesso */
