@@ -64,8 +64,8 @@ var m=g('sei-mostrar');if(m!=='tudo'&&m!=='partes')m=mq('(min-width: 960px)')?'t
 <li><a href="sei-recuperacao-de-senha.html"><strong>Guia: recuperação de senha</strong><span>Senha temporária e senha definitiva, com imagens.</span></a></li>
 </ul></div>
 <div class="pv2-block pv2-indice" id="indice"><h2>Índice de orientações</h2>
-<p class="pv2-note">Todos os assuntos da área do SEI em uma lista. Procure por uma palavra ou cole a mensagem que apareceu no SEI.</p>
-<div class="pv2-indice-busca pv2-js-only" role="search"><label for="pv2-indice-campo">Procurar no índice</label><div class="pv2-indice-campo"><input autocomplete="off" enterkeyhint="search" id="pv2-indice-campo" placeholder="Ex.: senha, pendente, duplicidade" spellcheck="false" type="search"/><button class="pv2-indice-limpar" hidden type="button">Limpar</button></div><p aria-live="polite" class="pv2-indice-contagem" id="pv2-indice-contagem"></p></div>
+<p class="pv2-note">Todos os assuntos da área do SEI em uma lista.</p>
+<div class="pv2-indice-busca pv2-js-only" role="search"><label for="pv2-indice-campo">Filtrar esta lista</label><div class="pv2-indice-campo"><input autocomplete="off" enterkeyhint="search" id="pv2-indice-campo" placeholder="Ex.: senha, pendente ou a mensagem do SEI" spellcheck="false" type="search"/><button class="pv2-indice-limpar" hidden type="button">Limpar</button></div><p aria-live="polite" class="pv2-indice-contagem" id="pv2-indice-contagem"></p><p class="pv2-indice-dica">Para procurar em todos os guias da CCA, use a <button class="pv2-linkbtn" data-abre-busca="" type="button">busca do topo da página</button>.</p></div>
 <details class="pv2-indice-lista" id="indice-lista"><summary>Ver todos os assuntos</summary>
 <div class="pv2-indice-grupos"><div class="pv2-indice-grupo"><h3>Situação de acesso</h3><ul><li data-k="primeiro acesso cadastro inicial novo usuário externo nunca me cadastrei"><a href="#situacao-sem-cadastro">Nunca fiz cadastro no SEI</a></li><li data-k="pendente liberação liberar aguardando nunca entrei"><a href="#situacao-aguardando">Já fiz o cadastro, mas nunca consegui entrar</a></li><li data-k="esqueci minha senha recuperar recuperação senha temporária definitiva"><a href="#situacao-senha">Já entrei no SEI antes, mas esqueci a senha</a></li><li data-k="não sei se tenho cadastro teste"><a href="#situacao-nao-sei">Não lembro se já fiz cadastro</a></li><li data-k="outro problema análise do acesso"><a href="#situacao-outra">Nenhuma situação descreve o meu caso</a></li><li data-k="email pessoal matrícula pré-matrícula cca confirmar"><a href="#email-q-academico">Não sei qual e-mail pessoal está no Q-Acadêmico</a></li></ul></div>
 <div class="pv2-indice-grupo"><h3>Chamado de liberação</h3><ul><li data-k="abrir chamado suap pedir liberação"><a href="#chamado-nao-abri">Ainda não abri o chamado de liberação</a></li><li data-k="meus chamados procurar conferir"><a href="#chamado-nao-lembro">Não lembro se abri o chamado</a></li><li data-k="prazo 36 horas acompanhar andamento demora"><a href="#chamado-aguardando">Abri o chamado e estou aguardando</a></li><li data-k="fechado finalizado concluído resposta esclarecimento"><a href="#chamado-encerrado">Meu chamado foi encerrado</a></li><li data-k="liberado acesso liberado"><a href="#chamado-confirmado">A liberação foi confirmada, mas não consigo entrar</a></li><li data-k="passo a passo central de serviços solicitar acesso externo para discente não encontrei nenhuma solução"><a href="#como-abrir-chamado">Como abrir o chamado no SUAP</a></li></ul></div>
@@ -300,6 +300,7 @@ function escolheCaso(alvo){const res=alvo.closest&&alvo.closest('.sei-test-resul
 const casoEscolhido=d=>{const r=d.querySelector('.sei-test-result.is-match[id]');return r?r.id:'';};
 testes.forEach(t=>{t.classList.add('is-enhanced');t.addEventListener('change',e=>{const r=e.target.closest('input[type="radio"]');if(!r)return;escolhe(t,r.value);
   const res=t.querySelector('.sei-test-result.is-match[id]');if(res)marca(res.id);});});
+const topo=()=>window.scrollTo({top:0,left:0,behavior:'instant'});
 function foca(el){el.setAttribute('data-foco-programado','');el.addEventListener('blur',()=>el.removeAttribute('data-foco-programado'),{once:true});el.focus({preventScroll:true});}
 function rota(rolar){
   let id='';try{id=decodeURIComponent(location.hash.slice(1));}catch(_){}
@@ -310,7 +311,7 @@ function rota(rolar){
   escolheCaso(alvo);
   if(!rolar)return;
   requestAnimationFrame(()=>{
-    if(alvo===view){window.scrollTo(0,0);const h=view.querySelector('h1');if(h){h.tabIndex=-1;foca(h);}}
+    if(alvo===view){topo();const h=view.querySelector('h1');if(h){h.tabIndex=-1;foca(h);}}
     else{alvo.scrollIntoView({block:'start'});const s=alvo.matches('details')?alvo.querySelector('summary'):null;if(s)foca(s);}
   });
 }
@@ -345,7 +346,13 @@ D.querySelectorAll('.pv2-mostrar button').forEach(b=>b.addEventListener('click',
   window.scrollBy(0,b.getBoundingClientRect().top-antes);
 }));
 rota(!!location.hash);
-window.addEventListener('load',()=>{const el=location.hash&&D.getElementById(location.hash.slice(1));if(el&&el.classList.contains('pv2-view'))window.scrollTo(0,0);});
+/* Compartimento aberto pelo endereço (ex.: #mensagens): a página fica no topo. O navegador rolaria até a
+   seção depois de carregar; por isso o endereço fica sem o "#" até o fim do carregamento e depois volta. */
+(()=>{let id='';try{id=decodeURIComponent(location.hash.slice(1));}catch(_){}
+  const ini=id&&D.getElementById(id);if(!ini||!ini.classList.contains('pv2-view'))return;
+  const h=location.hash,sem=location.pathname+location.search;
+  try{history.replaceState(null,'',sem);}catch(_){return;}
+  window.addEventListener('load',()=>{topo();try{history.replaceState(null,'',sem+h);}catch(_){}},{once:true});})();
 itens.forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)return;const g=d.getAttribute('name');itens.forEach(o=>{if(o!==d&&o.getAttribute('name')===g)o.open=false;});if(d.id&&location.hash!=='#'+d.id){let t=null;try{t=D.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(_){}if(!(t&&d.contains(t)))marca(d.id);}}));
 async function copia(texto){try{await navigator.clipboard.writeText(texto);return true;}catch(_){window.prompt('Copie o texto:',texto);return false;}}
 function avisa(b,msg){const o=b.dataset.rotulo||b.textContent;b.dataset.rotulo=o;b.textContent=msg;setTimeout(()=>{b.textContent=o;},1800);}
@@ -392,6 +399,7 @@ if(ind){
 }
 })();
 </script>
+<script src="assets/js/busca.js"></script>
 <script src="assets/js/acessibilidade.js"></script>
 <script data-goatcounter="https://cca-baturite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>

@@ -44,6 +44,7 @@
   botao.id = 'pv2-a11y-btn';
   botao.setAttribute('aria-expanded', 'false');
   botao.setAttribute('aria-controls', 'pv2-a11y');
+  botao.title = 'Acessibilidade: tema e tamanho do texto';
   botao.innerHTML = icone + '<span>Acessibilidade</span>';
   cabecalho.appendChild(botao);
 

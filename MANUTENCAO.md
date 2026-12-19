@@ -84,8 +84,13 @@ opção já marcada) `#chamado-nao-abri`, `#chamado-nao-lembro`, `#chamado-aguar
   `:root[data-tema="escuro"]`). Componente novo com cor fixa fica errado no tema escuro.
   Ao mudar cores, conferir o contraste nos dois temas (texto ≥ 4,5:1).
 - Tamanhos em `rem` (o tamanho do texto muda a base em `<html>`); evite `px` em textos.
-- **Índice de orientações** (`#indice`, fim do início): lista fixa no HTML, com campo para filtrar
-  (aceita a mensagem do SEI colada inteira). Ao criar, renomear ou remover um item, mude também a linha
+- **Busca no cabeçalho** (`guias/assets/js/busca.js`): botão com lupa no topo (atalho “/”) que abre a
+  janela “Buscar nos guias da CCA”. Usa o `guias/assets/busca.json` — o mesmo índice e a mesma pontuação
+  da busca da página inicial — e, na página do SEI, também os itens do índice de orientações. Ao criar ou
+  renomear uma orientação, atualize o `busca.json`. Em cada página que receber o novo visual, inclua
+  `<script src="assets/js/busca.js"></script>` antes do `acessibilidade.js`.
+- **Índice de orientações** (`#indice`, fim do início): lista fixa no HTML, com o campo “Filtrar esta lista”
+  (só filtra a lista do SEI e aceita a mensagem do SEI colada inteira; a busca do topo procura em todos os guias). Ao criar, renomear ou remover um item, mude também a linha
   dele no índice; `data-k` guarda palavras extras para a busca (ex.: “duplicidade”).
 - Lista de links para as respostas da CCA: documento “Links da triagem do SEI para as respostas da CCA”.
 - Ao mudar uma situação ou mensagem do SEI, revisar também as entradas em `guias/assets/busca.json`.

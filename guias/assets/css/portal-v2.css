@@ -295,22 +295,20 @@ html[data-mostrar="tudo"] .pv2-doors{display:none}
 @media(max-width:640px){
   .pv2-header-in{column-gap:.6rem}
   .pv2-brand{flex:1 1 0;min-width:0}
-  .pv2-a11y-btn{order:2;padding:.35rem .6rem;font-size:.85rem}
-  .pv2-a11y-btn svg{width:1.15rem;height:1.15rem}
+  .pv2-a11y-btn{order:2}
   .pv2-nav{order:3;margin-left:-.4rem}
   .pv2-a11y-in{gap:.8rem}
   .pv2-a11y-grupo,.pv2-seg{width:100%}
   .pv2-seg{display:grid;grid-template-columns:repeat(3,1fr)}
   .pv2-seg button{padding:.45rem .3rem}
 }
-/* Tela estreita, ou texto ampliado no celular: o botão fica só com o ícone (o nome continua para leitores de tela) */
-@media(max-width:374px){
+/* Botões do cabeçalho só com ícone: "Buscar" sempre (a lupa é conhecida); "Acessibilidade" abaixo de
+   1000 px, onde o nome não cabe ao lado do menu. O nome continua para leitores de tela e no title. */
+@media(max-width:1000px){
   .pv2-a11y-btn{padding:.45rem}
   .pv2-a11y-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
 @media(max-width:640px){
-  html[data-texto] .pv2-a11y-btn{padding:.45rem}
-  html[data-texto] .pv2-a11y-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .pv2-brand>span{min-width:0}
   .pv2-brand strong,.pv2-brand span span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
@@ -343,4 +341,47 @@ html[data-mostrar="tudo"] .pv2-doors{display:none}
 .pv2-indice-grupo a:hover{text-decoration:underline}
 .pv2 .pv2-indice-vazio{margin:.8rem 0 0!important;color:var(--pv-muted)}
 @media(min-width:760px){.pv2-indice-grupos{grid-template-columns:1fr 1fr}}
+/* ---------- Busca no cabeçalho (criada por assets/js/busca.js) ---------- */
+.pv2-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pv2-busca-btn{display:inline-flex;align-items:center;justify-content:center;padding:.45rem;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:none;color:inherit;cursor:pointer;line-height:1}
+.pv2-busca-btn svg{width:1.25rem;height:1.25rem;flex:none}
+.pv2-busca-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pv2-busca-btn:hover{background:var(--pv-header-current)}
+.pv2-busca{width:min(40rem,calc(100% - 2rem));max-height:min(46rem,calc(100% - 4rem));margin:8vh auto auto;padding:0;border:1px solid var(--pv-line);border-radius:16px;background:var(--pv-surface);color:var(--pv-text);box-shadow:0 18px 50px rgba(0,0,0,.28);overflow:auto}
+.pv2-busca::backdrop{background:rgba(8,20,26,.55)}
+.pv2-busca-in{padding:1rem 1.1rem 1.1rem}
+.pv2-busca-topo{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.7rem}
+.pv2 .pv2-busca-topo h2{margin:0;font-size:1.1rem}
+.pv2-busca-fechar{border:1px solid var(--pv-line-strong);background:var(--pv-surface);color:var(--pv-accent-ink);border-radius:8px;padding:.35rem .8rem;font-weight:650;cursor:pointer}
+.pv2-busca-campo{display:flex;align-items:center;gap:.5rem;padding:0 .8rem;border:2px solid var(--pv-accent);border-radius:12px;background:var(--pv-surface)}
+.pv2-busca-campo svg{width:1.25rem;height:1.25rem;color:var(--pv-muted);flex:none}
+.pv2-busca-campo:focus-within{outline:3px solid #ffbf47;outline-offset:2px}
+.pv2-busca-campo input{flex:1;min-width:0;border:0;background:none;color:var(--pv-ink);font:inherit;font-size:1.05rem;padding:.75rem 0;min-height:3rem;outline:none}
+.pv2-busca-campo input::placeholder{color:var(--pv-muted);opacity:1}
+.pv2 .pv2-busca-campo input:focus-visible{outline:none;box-shadow:none}
+.pv2-busca-campo input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.pv2 .pv2-busca-dica{margin:.45rem 0 .7rem!important;font-size:.88rem;color:var(--pv-muted)}
+.pv2-busca-chips{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-bottom:.4rem;font-size:.88rem;color:var(--pv-muted)}
+.pv2-busca-chips[hidden]{display:none}
+.pv2-busca-chips span{margin-right:.2rem}
+.pv2-busca-chips button{border:1px solid var(--pv-line-strong);background:var(--pv-accent-softer);color:var(--pv-accent-ink);border-radius:999px;padding:.35rem .75rem;font-size:.88rem;font-weight:600;cursor:pointer}
+.pv2-busca-chips button:hover{border-color:var(--pv-accent)}
+.pv2-busca-lista{list-style:none;margin:0;padding:0}
+.pv2-busca-lista li+li{border-top:1px solid var(--pv-line)}
+.pv2-busca-lista a{display:grid;gap:.1rem;padding:.65rem .6rem;border-radius:10px;color:inherit!important;text-decoration:none!important}
+.pv2-busca-lista li[aria-selected="true"] a,.pv2-busca-lista a:hover{background:var(--pv-accent-softer)}
+.pv2-busca-lista li[aria-selected="true"] strong{text-decoration:underline;text-underline-offset:.18em}
+.pv2-busca-sistema{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--pv-muted)}
+.pv2-busca-lista strong{color:var(--pv-accent-ink);font-size:1rem;line-height:1.35}
+.pv2-busca-lista small{color:var(--pv-muted);font-size:.88rem;line-height:1.4}
+.pv2 .pv2-busca-vazio{padding:.8rem .6rem;color:var(--pv-muted)}
+.pv2 .pv2-busca-rodape{margin:.8rem 0 0!important;padding-top:.7rem;border-top:1px solid var(--pv-line);font-size:.88rem;color:var(--pv-muted)}
+.pv2-linkbtn{border:0;background:none;padding:0;color:var(--pv-accent);font:inherit;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+.pv2 .pv2-indice-dica{margin:0!important;font-size:.88rem;color:var(--pv-muted)}
+@media(max-width:640px){
+  .pv2-busca{width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;border-radius:0}
+  .pv2-busca-in{padding:.9rem 1rem 1.2rem}
+  .pv2-busca-btn{order:2}
+}
+@media print{.pv2-busca-btn,.pv2-busca{display:none!important}}
 @media print{.pv2-a11y-btn,.pv2-a11y,.pv2-mostrar{display:none!important}}
