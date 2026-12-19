@@ -245,6 +245,20 @@
   "k": "esqueci esqueceu senha email institucional academico recuperar redefinir resetar trocar alterar suap nao consigo entrar google gmail"
  },
  {
+  "t": "Não sei por onde começar no SEI",
+  "u": "sei.html#perguntas",
+  "s": "SEI",
+  "d": "Responda duas ou três perguntas (já entrou alguma vez? preencheu o cadastro?) e veja o próximo passo.",
+  "k": "nao sei por onde comecar perguntas descobrir qual e meu caso nao consigo entrar nunca entrei ja entrei ajuda acesso assistente"
+ },
+ {
+  "t": "Estou esperando um e-mail do SEI",
+  "u": "sei.html#pergunta-email",
+  "s": "SEI",
+  "d": "O SEI manda e-mails diferentes depois do cadastro e depois de “Esqueci minha senha”. Veja qual você espera.",
+  "k": "esperando email nao chegou nao recebi email do sei ativacao senha temporaria aguardando email"
+ },
+ {
   "t": "Qual é a sua situação no SEI?",
   "u": "sei.html#problemas-de-acesso",
   "s": "SEI",
@@ -346,8 +360,8 @@
   "t": "Meu chamado de liberação do SEI foi encerrado",
   "u": "sei.html#chamado-encerrado",
   "s": "SEI",
-  "d": "O encerramento, sozinho, não confirma a liberação. Leia a resposta; se ela não esclarecer, use o modelo de esclarecimento.",
-  "k": "chamado encerrado fechado finalizado concluido resposta liberacao confirmada linha do tempo suap esclarecimento esclarecer numero do chamado anterior modelo"
+  "d": "O encerramento, sozinho, não confirma a liberação. Veja o que a resposta do atendimento diz: confirma, pede uma providência, não deixa claro ou ainda não foi lida.",
+  "k": "chamado encerrado fechado finalizado concluido resposta liberacao confirmada linha do tempo suap esclarecimento esclarecer numero do chamado anterior modelo o que a resposta diz providencia ainda nao li"
  },
  {
   "t": "Não lembro se abri o chamado de liberação do SEI",

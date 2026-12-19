@@ -29,13 +29,39 @@ vermelho = perigo, verde = “já consigo entrar”). Os componentes da triagem 
 
 - **Tudo de uma vez:** situações e mensagens já aparecem no início (duas colunas no computador).
   É o padrão em telas com 960 px de largura ou mais (computador, tablet deitado).
-- **Uma parte por vez:** o início mostra duas entradas (“Pela minha situação” e “Pela mensagem
-  que apareceu”) e cada uma abre o seu compartimento. É o padrão no celular e no tablet em pé.
+- **Uma parte por vez:** o início mostra as perguntas (abaixo) e a linha “Já sabe qual é o seu caso?”,
+  com links para as situações e as mensagens; cada um abre o seu compartimento. É o padrão no celular
+  e no tablet em pé.
 - A escolha fica guardada no aparelho (`localStorage`, chave `guias-cca:sei-mostrar`).
   A largura só decide ao abrir a página; girar o celular não troca o modo.
 - **Os links com âncora funcionam nos dois modos** e abrem o mesmo item. Nas respostas por
   e-mail, mande o link do item (botão “Copiar link desta orientação”) e cite o nome do item
   (ex.: “situação 2 – Já fiz o cadastro, mas nunca consegui entrar”), nunca “clique em…”.
+
+**Perguntas do início** (`#perguntas`, v9): nos dois modos, a ajuda começa por
+“Você já conseguiu entrar no SEI alguma vez?”. São quatro telas, uma por vez (sem JavaScript, empilhadas):
+
+| Tela | Âncora | Respostas levam a |
+|---|---|---|
+| Você já conseguiu entrar no SEI alguma vez? | `#pergunta-entrou` | `#pergunta-agora` (Sim) ou `#pergunta-cadastro` (Não / Não lembro) |
+| O que acontece quando você tenta entrar agora? | `#pergunta-agora` | `#situacao-senha`, `#problema-senha-nao-chegou`, `#problema-senha-nao-funciona`, `#problema-nao-lembra-email`, `#problema-sem-acesso-email`, `#situacao-outra` |
+| Você preencheu o cadastro de usuário externo no SEI? | `#pergunta-cadastro` | `#situacao-aguardando` (Sim: abre a pergunta do chamado), `#situacao-sem-cadastro` (Não), `#situacao-nao-sei` (Não tenho certeza) |
+| O que você fez antes de esperar o e-mail? | `#pergunta-email` | `#problema-email-cadastro`, `#problema-senha-nao-chegou`, `#situacao-nao-sei` (Não lembro) |
+
+- Em toda tela há os atalhos “Apareceu uma mensagem na tela” (`#mensagens`) e “Estou esperando um e-mail”.
+- **As perguntas só encaminham:** cada resposta é um link para um item que já existe. Não escreva orientação
+  dentro das perguntas; se faltar um destino, crie o item na situação ou nas mensagens e aponte para ele.
+- Quem chega a um item pelas perguntas vê no topo dele “← Voltar à pergunta anterior” (criado pelo script).
+- Ao renomear ou remover um item, confira se alguma resposta das perguntas aponta para ele.
+
+**Linha das etapas** (Cadastro no SEI → Chamado no SUAP → Liberação → Primeiro acesso): nas situações 1 e 2.
+Na situação 2, a resposta escolhida marca a etapa atual pelo atributo `data-etapa` das respostas
+(`#chamado-nao-abri` e `#chamado-nao-lembro` = 2; `#chamado-aguardando` e `#chamado-encerrado` = 3;
+`#chamado-confirmado` = 4).
+
+**“Meu chamado foi encerrado”** tem uma pergunta interna, “O que a resposta do atendimento diz?”, com quatro
+casos de link próprio: `#encerrado-confirmou`, `#encerrado-providencia`, `#encerrado-nao-claro` (modelo de
+esclarecimento) e `#encerrado-nao-li` (ler a resposta antes de qualquer coisa).
 
 No modo “Uma parte por vez”, a página mostra **um compartimento por vez** (sem JavaScript,
 todos aparecem empilhados e o seletor não aparece):
@@ -52,7 +78,7 @@ Qualquer âncora de item abre o compartimento certo (no modo “Tudo de uma vez�
 situações `#situacao-sem-cadastro`, `#situacao-aguardando`, `#situacao-senha`, `#situacao-nao-sei`,
 `#situacao-outra`; casos da pergunta “Como está o seu chamado de liberação?” (situação 2, abrem com a
 opção já marcada) `#chamado-nao-abri`, `#chamado-nao-lembro`, `#chamado-aguardando`, `#chamado-encerrado`,
-`#chamado-confirmado`; regra do e-mail do Q-Acadêmico `#email-q-academico`; mensagens `#mensagem-*` e
+`#chamado-confirmado` (e, dentro de “encerrado”, `#encerrado-*`); perguntas `#perguntas` e `#pergunta-*`; regra do e-mail do Q-Acadêmico `#email-q-academico`; mensagens `#mensagem-*` e
 `#problema-*`; modelos `#modelo-liberacao`, `#modelo-esclarecimento`, `#modelo-duplicado`, `#modelo-conferencia`,
 `#modelo-troca-email`, `#modelo-acesso`; índice `#indice`;
 âncoras antigas mantidas: `#situacao-com-acesso`, `#especificos`, `#acompanhar`, `#comece`.
