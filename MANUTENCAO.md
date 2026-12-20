@@ -272,6 +272,13 @@ gerada; elas trazem um aviso no começo do código): edite a fonte e gere de nov
   `simulador-sei.html?procedimento=<nome>` abre o treino com o exemplo do requerimento, o nome do anexo e um roteiro
   que cita os números dos passos do guia. Sem `?procedimento=`, é o treino geral. **Quando o SEI mudar uma tela,
   confira também o simulador** (ele imita as telas em HTML; não usa as capturas).
+  Comportamentos combinados com a CCA: no computador, o requerimento abre como janela separada que **só fecha pelo X**;
+  no celular, abre numa **segunda guia** (navegador simulado no alto, com o contador de guias) e só se volta pelo
+  seletor de guias. O **botão Voltar** (o do celular de verdade ou a seta do navegador simulado) no peticionamento ou no
+  requerimento **apaga o pedido no celular** (única penalidade, porque acontece na prática); no computador, só avisa.
+  Cidade diferente de Baturité, tipo diferente de “Aluno: Requerimento Geral”, nível Público e hipótese diferente de
+  Informação Pessoal geram **avisos que não impedem** de continuar (e uma conferência antes de assinar); cada aviso diz
+  que é do simulador, porque o SEI de verdade não avisa.
 - Lacunas: `{{chave}}` (valor do .toml), `{{passo:chave}}` (número do passo), `{{#se cond}}…{{/se}}` e
   `{{#se nao cond}}…{{/se}}` (condições: `anexos`, `um_anexo`, `varios_anexos`, `outro`). O gerador para com erro se
   faltar um valor, se um passo citado não existir ou se um id se repetir.

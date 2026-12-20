@@ -102,7 +102,7 @@ resumo = "Anexe o formulário em PDF, peticione e assine."
 
 [fases.acompanhar]
 nome = "Acompanhe o resultado"
-resumo = "Consulte a tramitação e confirme a execução no Q-Acadêmico."
+resumo = "Consulte a tramitação e confirme a execução no Q-Acadêmico ou no SuapEdu."
 
 # ---- Links antigos desta página (já enviados em e-mails): passo → ids extras
 [ancoras]
@@ -127,7 +127,7 @@ titulo = "Analisa e decide"
 texto = "Confere oferta, vagas, pré-requisitos, horários e a justificativa (<a href=\"#criterios\">veja os critérios</a>) e registra a decisão no processo."
 
 [tramitacao_resultado]
-deferido = "O processo vai à CCA, que inclui ou exclui as disciplinas no Q-Acadêmico. Confira no boletim ou no horário individual."
+deferido = "O processo vai à CCA, que inclui ou exclui as disciplinas no sistema acadêmico do seu curso. Confira no Q-Acadêmico (boletim ou horário individual) ou no SuapEdu (Ensino › Minhas Disciplinas)."
 indeferido = "O motivo fica registrado no processo. Se tiver dúvida sobre a decisão, procure a Coordenação do seu curso."
 
 # ---- Treino no simulador (guias/simulador-sei.html?procedimento=reajuste-matricula).
