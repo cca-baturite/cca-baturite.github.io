@@ -196,6 +196,20 @@
   "k": "requerimento geral nao abre nao abriu janela pop up popup bloqueado bloqueio navegador formulario computador"
  },
  {
+  "t": "Aviso “O documento principal… possui modelo previamente definido” – no computador",
+  "u": "sei-abrir-solicitacao-computador.html#problema-requerimento-em-branco",
+  "s": "SEI",
+  "d": "O requerimento está em branco ou não foi salvo: abra, preencha, salve e peticione de novo.",
+  "k": "aviso mensagem o documento principal deste tipo de peticionamento possui modelo previamente definido deve ser editado diretamente no sistema editor do sei clique aqui para editar conteudo salvar requerimento geral em branco nao salvo nao preenchido peticionar nao deixa erro ok computador"
+ },
+ {
+  "t": "Aviso “O documento principal… possui modelo previamente definido” – no celular",
+  "u": "sei-abrir-solicitacao-celular.html#problema-requerimento-em-branco",
+  "s": "SEI",
+  "d": "O requerimento está em branco ou não foi salvo: abra, preencha, salve e peticione de novo.",
+  "k": "aviso mensagem o documento principal deste tipo de peticionamento possui modelo previamente definido deve ser editado diretamente no sistema editor do sei clique aqui para editar conteudo salvar requerimento geral em branco nao salvo nao preenchido peticionar nao deixa erro ok celular"
+ },
+ {
   "t": "Resumo visual – SEI no celular",
   "u": "sei-resumo-visual-celular.html",
   "s": "SEI",

@@ -193,10 +193,17 @@ O texto dos guias não foi reescrito: as classes antigas do conteúdo (`hero`, `
   último passo.
 - **“Algo deu errado?”** usa os cartões dos guias de cadastro e senha. Os problemas que valem nos dois aparelhos ficam
   nos dois guias, com o mesmo id e o mesmo texto: `#problema-arquivo`, `#problema-foto`, `#problema-pdf-grande`
-  (ao mudar um, mude o outro). Só de um aparelho: `#problema-voltar` (celular), `#problema-requerimento-nao-abriu` e
-  `#problema-retornar` (computador). Alguns estão na busca do topo (`busca.json`).
-- **Imagens:** um aviso só, antes do passo a passo, diz que algumas telas mostram o visual anterior do SEI (as
-  legendas não repetem “Toque na imagem para ampliar”). Telas de celular ficam com no máximo 21rem de largura.
+  (ao mudar um, mude o outro). `#problema-requerimento-em-branco` (aviso “O documento principal deste tipo de
+  peticionamento possui modelo previamente definido…”, que aparece ao peticionar sem o requerimento salvo) também está nos
+  dois, com “Clique”/“Toque” e o retorno de cada aparelho; o passo 10 aponta para ele. Só de um aparelho:
+  `#problema-voltar` (celular), `#problema-requerimento-nao-abriu` e `#problema-retornar` (computador). Alguns estão na
+  busca do topo (`busca.json`).
+- **Ordem dos passos 5 a 7 = ordem da tela do SEI** (dez/2026): 5 nível de acesso do documento principal (o campo fica
+  antes do requerimento), 6 Requerimento Geral Discente, 7 salvar e voltar ao peticionamento (com conferência do nível).
+  Os nomes antigos acompanham o conteúdo, não o número.
+- **Imagens:** as legendas não repetem “Toque na imagem para ampliar”. As telas do computador foram trocadas pelas do
+  SEI novo (dez/2026): arquivos `sei-pc-NN-*.webp` (NN = passo), mostradas no tamanho natural (sem esticar). Enquanto o
+  celular tiver telas do visual anterior, o aviso antes do passo a passo do celular diz isso. Telas de celular ficam com no máximo 21rem de largura.
 
 ## Solicitações disponíveis e guias específicos (novo visual)
 
