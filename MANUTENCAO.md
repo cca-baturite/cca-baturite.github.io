@@ -202,7 +202,7 @@ O texto dos guias não foi reescrito: as classes antigas do conteúdo (`hero`, `
   antes do requerimento), 6 Requerimento Geral Discente, 7 salvar e voltar ao peticionamento (com conferência do nível).
   Os nomes antigos acompanham o conteúdo, não o número.
 - **Imagens:** as legendas não repetem “Toque na imagem para ampliar”. As telas do computador foram trocadas pelas do
-  SEI novo (dez/2026): arquivos `sei-pc-NN-*.webp` (NN = passo), mostradas no tamanho natural (sem esticar). Enquanto o
+  SEI novo (dez/2026): arquivos `sei-pc-NN-*.webp` (NN = passo; ao mudar a ordem dos passos, renomeie), mostradas no tamanho natural (sem esticar). Enquanto o
   celular tiver telas do visual anterior, o aviso antes do passo a passo do celular diz isso. Telas de celular ficam com no máximo 21rem de largura.
 
 ## Solicitações disponíveis e guias específicos (novo visual)
