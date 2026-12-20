@@ -11,6 +11,11 @@ Atualizar **as quatro páginas juntas** (nunca só uma):
 3. `guias/sei-resumo-visual-celular.html`
 4. `guias/sei-resumo-visual-computador.html`
 
+Para saber em que páginas e passos cada captura aparece, rode `python3 ferramentas/mapa_imagens.py`
+(ou `--pagina reajuste`, `--csv mapa.csv` para abrir numa planilha). A mesma imagem costuma estar no guia
+detalhado e no resumo visual: mantendo o mesmo nome de arquivo, as duas páginas mudam juntas. Ao trocar uma
+captura, atualize `width`/`height` do `<img>` e revise o `alt` e a legenda.
+
 Se a mudança afetar cadastro ou senha, conferir também:
 - `guias/sei-cadastro-inicial.html`
 - `guias/sei-recuperacao-de-senha.html`
@@ -165,6 +170,61 @@ O texto dos guias não foi reescrito: as classes antigas do conteúdo (`hero`, `
   vírgula, dois-pontos ou parênteses.
 - O **rodapé** do novo visual é escuro, na cor do cabeçalho (como no resto do site).
 
+## Guias de abertura de solicitação e resumos visuais no novo visual
+
+`sei-abrir-solicitacao-celular.html`, `sei-abrir-solicitacao-computador.html`, `sei-resumo-visual-celular.html` e
+`sei-resumo-visual-computador.html` usam o mesmo casco dos guias de cadastro e senha (`portal-v2.css`, `guia-v2.css`,
+`guia.js`, `busca.js`, `acessibilidade.js`), com `<body class="pv2 pv2-guia pv2-procedimento pv2-ap-celular">`
+(ou `pv2-ap-computador`). As regras próprias ficam em `guia-v2.css`, na seção “body.pv2-procedimento”.
+
+- **As quatro páginas têm os mesmos dez passos** (`#passo-1` a `#passo-10`): o passo 8 do guia detalhado é o passo 8
+  do resumo visual, no celular e no computador. Cada passo do guia tem o link “Ver as telas deste passo no resumo
+  visual”, e cada passo do resumo tem “Ver a explicação deste passo no guia detalhado”. Ao acrescentar ou tirar um
+  passo, mude as quatro páginas e os índices.
+- No topo, “Celular | Computador” e “Guia detalhado | Resumo visual” (`.pv2-versoes`) levam às outras três páginas;
+  quem está num passo (endereço com `#passo-N`) vai para o mesmo passo na outra versão.
+- **Nomes antigos dos passos continuam valendo** (`#login`/`#entrar`, `#processo-novo`, `#tipo-processo`,
+  `#dados-iniciais`, `#requerimento`, `#salvar-voltar`/`#salvar-fechar`, `#acesso-principal`/`#nivel-principal`,
+  `#anexos`, `#adicionar-documento`, `#peticionar`): ficam num `<span class="pv2-ancora">` no começo de cada passo.
+  O guia do Reajuste usa vários deles. Não apague esses `span`.
+- As fases (“Fase 2 de 4 · Abra e preencha”) ficam no começo do primeiro passo de cada fase (`#guia-fase-N`);
+  em “Uma parte por vez”, todo passo mostra a fase em que está.
+- **Conferência final** (`.pv2-conclusao`): cartão verde depois dos passos; em “Uma parte por vez”, aparece junto do
+  último passo.
+- **“Algo deu errado?”** usa os cartões dos guias de cadastro e senha. Os problemas que valem nos dois aparelhos ficam
+  nos dois guias, com o mesmo id e o mesmo texto: `#problema-arquivo`, `#problema-foto`, `#problema-pdf-grande`
+  (ao mudar um, mude o outro). Só de um aparelho: `#problema-voltar` (celular), `#problema-requerimento-nao-abriu` e
+  `#problema-retornar` (computador). Alguns estão na busca do topo (`busca.json`).
+- **Imagens:** um aviso só, antes do passo a passo, diz que algumas telas mostram o visual anterior do SEI (as
+  legendas não repetem “Toque na imagem para ampliar”). Telas de celular ficam com no máximo 21rem de largura.
+
+## Solicitações disponíveis e guias específicos (novo visual)
+
+`sei-solicitacoes-disponiveis.html` é o catálogo dos procedimentos. Cada procedimento terá um guia específico
+completo (uma página por procedimento, valendo para celular e computador), montado por um gerador a partir dos
+passos comuns; o primeiro será o Reajuste (em preparação, dez/2026 — até lá, `sei-reajuste-matricula.html` continua
+no visual antigo). O catálogo usa o casco do novo visual (`<body class="pv2 pv2-guia pv2-procedimento">`,
+`guia-v2.css`, `guia.js`).
+
+- **“Você vai usar: Celular | Computador”** (`.pv2-aparelho`): a escolha fica guardada no aparelho
+  (`guias-cca:aparelho`; padrão pela largura da tela: ≥ 960 px = computador). O trecho no `<head>` dessas páginas
+  aplica `data-aparelho` no `<html>` antes do CSS. Tudo o que é de um aparelho só leva `data-aparelho="celular"` ou
+  `data-aparelho="computador"` e some no outro; sem JavaScript, os dois aparecem. Use isso para links para o guia
+  geral (um de cada aparelho, lado a lado) e para frases como “No celular… / No computador…”.
+- **Catálogo:** cada solicitação é um cartão que abre e fecha:
+  `<details class="pv2-pedido" id="(id antigo)" data-busca="(palavras da busca)"><summary><span class="pv2-pedido-titulo">Nome</span>`
+  `<span class="pv2-etiquetas">…</span></summary><div class="pv2-pedido-corpo">…</div></details>`.
+  Etiquetas: `is-guia` (“Guia específico disponível”), `is-ok` (sem documentos), `is-info` (documentos obrigatórios),
+  `is-warn` (documentos variam), `is-neutro` (consultar setor). Um aberto por vez; o endereço passa a apontar para o
+  aberto. “Filtrar esta lista” procura no texto do cartão e no `data-busca` (as mesmas palavras do `busca.json`).
+  O botão “Como abrir no SEI pelo celular/computador” aparece conforme o aparelho escolhido.
+- **Ao publicar um guia específico novo:** no cartão do catálogo, acrescente a etiqueta
+  `<span class="pv2-etiqueta is-guia">Guia específico disponível</span>` e troque os dois botões “Como abrir no SEI…”
+  por `<a class="button button-primary" href="(guia novo)">Abrir guia específico</a>`. Acrescente o guia ao `busca.json`.
+- **Guias específicos:** cada um terá o passo a passo completo do procedimento (sem mandar o aluno para o guia
+  geral), com o texto e as imagens do aparelho escolhido em cada passo. Os passos comuns ficam escritos uma vez só
+  no gerador; ver a seção do gerador quando ele for publicado.
+
 ## Quando o Q-Acadêmico mudar (emissão de documentos)
 
 Família de páginas com CSS compartilhado em `guias/assets/q-academico/documentos.css`:
@@ -212,7 +272,8 @@ Confira se continuam 3 páginas e salve com o mesmo nome, para não quebrar os b
 
 - [ ] Atualizar/remover o destaque temporário do Reajuste na `guias/index.html`
       (bloco `.temporary-reajuste-highlight` — há comentário no CSS indicando o trecho).
-- [ ] Conferir as datas citadas em `guias/sei-reajuste-matricula.html`.
+- [ ] Conferir as datas citadas em `guias/sei-reajuste-matricula.html` (no `#periodo` e o semestre dos dois
+      exemplos de texto: “turma 2027.1.X” e “período letivo 2027.1”).
 - [ ] Revisar os links dos formulários (bit.ly) — testar se ainda apontam para o destino certo.
 - [ ] Atualizar a linha "Última atualização: ..." no rodapé e nas notas das páginas alteradas.
 
@@ -261,8 +322,9 @@ Fica ao lado do "Versão 1.0" no topo da `guias/index.html` e leva à página "E
 
 - [ ] Incluir uma entrada em `guias/assets/busca.json` (título, url, sistema, descrição
       e palavras-chave em linguagem de estudante — inclua sinônimos e erros comuns).
-- [ ] Se for uma solicitação nova em `sei-solicitacoes-disponiveis.html`, dar um `id`
-      ao `<h3>` para permitir link direto da busca.
+- [ ] Se for uma solicitação nova em `sei-solicitacoes-disponiveis.html`, criar o cartão
+      `<details class="pv2-pedido" id="...">` (o `id` fica no `<details>`, para o link direto da busca)
+      — ver “Solicitações disponíveis e guias específicos”.
 
 ## Ao alterar qualquer página
 

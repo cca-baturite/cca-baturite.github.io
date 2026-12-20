@@ -161,14 +161,49 @@
   "k": "abrir abertura processo novo solicitacao peticionar peticionamento peticione protocolar protocolo requerimento geral discente computador pc notebook desktop passo enviar mandar pedido assinar assinatura eletronica anexar anexo anexos pdf documento formulario preencher nivel acesso restrito salvar janela concluir gerar numero tipo solicitar pedir requerer fazer"
  },
  {
-  "t": "Resumo visual — SEI no celular",
+  "t": "Anexar documentos no SEI (PDF)",
+  "u": "sei-abrir-solicitacao-celular.html#passo-9",
+  "s": "SEI",
+  "d": "Como adicionar cada comprovante em PDF e conferir se ele entrou na tabela.",
+  "k": "anexar anexo anexos comprovante comprovantes documento complementar documentos complementares pdf adicionar enviar arquivo upload subir atestado declaracao nato digital digitalizado copia simples"
+ },
+ {
+  "t": "O PDF tem mais de 10 MB",
+  "u": "sei-abrir-solicitacao-celular.html#problema-pdf-grande",
+  "s": "SEI",
+  "d": "Como reduzir o arquivo sem perder a legibilidade.",
+  "k": "pdf grande pesado tamanho limite 10mb 10 mb mega megas comprimir reduzir diminuir compactar arquivo nao aceita excede"
+ },
+ {
+  "t": "Meu comprovante está em foto",
+  "u": "sei-abrir-solicitacao-celular.html#problema-foto",
+  "s": "SEI",
+  "d": "O SEI não aceita JPG, PNG ou HEIC: converta a imagem para PDF.",
+  "k": "foto imagem jpg jpeg png heic print captura converter transformar pdf atestado fotografado camera"
+ },
+ {
+  "t": "O arquivo não aparece na lista de documentos",
+  "u": "sei-abrir-solicitacao-celular.html#problema-arquivo",
+  "s": "SEI",
+  "d": "Escolher o arquivo não basta: preencha os campos e use Adicionar.",
+  "k": "arquivo nao aparece sumiu lista tabela anexo nao entrou adicionar escolhi arquivo documento complementar"
+ },
+ {
+  "t": "O Requerimento Geral não abriu",
+  "u": "sei-abrir-solicitacao-computador.html#problema-requerimento-nao-abriu",
+  "s": "SEI",
+  "d": "No computador: permita pop-ups para o site do SEI e tente novamente.",
+  "k": "requerimento geral nao abre nao abriu janela pop up popup bloqueado bloqueio navegador formulario computador"
+ },
+ {
+  "t": "Resumo visual – SEI no celular",
   "u": "sei-resumo-visual-celular.html",
   "s": "SEI",
   "d": "Só as telas, na ordem, para quem já conhece o caminho.",
   "k": "resumo rapido visual telas prints imagens celular relembrar revisar atalho sequencia peticionar assinar"
  },
  {
-  "t": "Resumo visual — SEI no computador",
+  "t": "Resumo visual – SEI no computador",
   "u": "sei-resumo-visual-computador.html",
   "s": "SEI",
   "d": "Só as telas, na ordem, para quem já conhece o caminho.",

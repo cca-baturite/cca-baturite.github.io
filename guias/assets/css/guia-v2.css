@@ -1,6 +1,7 @@
 /* =====================================================================
    Guias da CCA — guias passo a passo no novo visual (complementa portal-v2.css)
-   Usado por: sei-cadastro-inicial.html e sei-recuperacao-de-senha.html (<body class="pv2 pv2-guia">).
+   Usado por: sei-cadastro-inicial.html e sei-recuperacao-de-senha.html (<body class="pv2 pv2-guia">) e pelos
+   guias de abertura de solicitação e resumos visuais (<body class="pv2 pv2-guia pv2-procedimento pv2-ap-celular|computador">).
    - As classes antigas do conteúdo (hero, article-section, callout, figure-*, copy-box, faq,
      sei-route-list) recebem aqui o visual novo, sem reescrever o texto dos guias.
    - "Passo a passo" com "Mostrar: Tudo de uma vez / Uma parte por vez" (assets/js/guia.js).
@@ -137,3 +138,190 @@ html[data-passos="partes"] .pv2-passos .pv2-passo{margin-top:1.2rem}
   .pv2-passos .pv2-passo[hidden]{display:block!important}
   .pv2-passos-barra,.pv2-passos-nav,.access-mode-switch,.image-zoom-help,.pv2-indice-guia{display:none!important}
 }
+
+/* =====================================================================
+   Guias de abertura de solicitação e resumos visuais (body.pv2-procedimento)
+   sei-abrir-solicitacao-celular/computador.html e sei-resumo-visual-celular/computador.html.
+   As regras ficam restritas a .pv2-procedimento para não mudar os guias de cadastro e senha.
+   ===================================================================== */
+/* Outras versões: "Celular | Computador" e "Guia detalhado | Resumo visual" */
+.pv2-versoes{display:flex;flex-wrap:wrap;gap:.5rem .7rem;margin:.2rem 0 1.3rem}
+.pv2-versoes .pv2-seg a{display:inline-flex;align-items:center;justify-content:center;min-height:2.4rem;padding:.45rem .95rem;border-radius:999px;color:var(--pv-accent-ink)!important;font-weight:650;font-size:.93rem;line-height:1.2;text-decoration:none!important}
+.pv2-versoes .pv2-seg a:hover{background:var(--pv-accent-softer)}
+.pv2-versoes .pv2-seg a[aria-current]{background:var(--pv-fill);color:var(--pv-on-fill)!important}
+@media(max-width:640px){.pv2-versoes{gap:.45rem}.pv2-versoes .pv2-seg{display:grid;grid-template-columns:1fr 1fr;flex:1 1 100%}.pv2-versoes .pv2-seg a{padding:.45rem .4rem}}
+.pv2-procedimento .hero-actions{margin:1rem 0 .6rem}
+.pv2-guia .pv2-hero-links{margin:.3rem 0 0;font-size:.95rem;color:var(--pv-muted);line-height:1.65;max-width:46rem}
+
+/* Percurso das quatro fases (antigo "Como o guia está organizado") */
+.pv2-guia .pv2-fases{margin-top:1.8rem}
+.pv2-guia .pv2-fases>h2{font-size:1.15rem;margin:0 0 .25rem}
+.pv2-guia .pv2-fases>p{margin:0 0 .8rem;color:var(--pv-muted);font-size:.95rem}
+.pv2-fases-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem 1.3rem}
+.pv2-fases-lista>li{position:relative;margin:0}
+.pv2-fases-lista>li+li::before{content:"→";position:absolute;left:-.65rem;top:50%;transform:translate(-50%,-50%);color:var(--pv-muted);font-weight:700}
+.pv2-guia .general-phase-card{display:flex;gap:.6rem;align-items:flex-start;height:100%;padding:.7rem .8rem;border:1px solid var(--pv-line);border-radius:var(--pv-radius-sm);background:var(--pv-surface);color:var(--pv-text);text-decoration:none}
+.pv2-guia .general-phase-card:hover{border-color:var(--pv-accent);background:var(--pv-accent-softer)}
+.pv2-guia .general-phase-number{flex:none;display:grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;border:1.5px solid var(--pv-accent);color:var(--pv-accent-ink);font-weight:800;font-size:.9rem}
+.pv2-guia .general-phase-card strong{display:block;color:var(--pv-accent-ink);font-size:.95rem;line-height:1.3}
+.pv2-guia .general-phase-card div>span{display:block;margin-top:.15rem;color:var(--pv-muted);font-size:.86rem;line-height:1.4}
+@media(max-width:760px){.pv2-fases-lista{grid-template-columns:1fr;gap:.4rem}.pv2-fases-lista>li+li::before{display:none}.pv2-guia .general-phase-card{padding:.55rem .75rem}}
+
+/* Fase dentro do passo: em "Tudo de uma vez" só a primeira de cada fase aparece, como divisória;
+   em "Uma parte por vez", todo passo mostra a fase em que está. */
+.pv2-guia .pv2-fase,.pv2-guia .article-section .pv2-fase{margin:0 0 .4rem;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--pv-accent-ink);max-width:none}
+.pv2-guia .pv2-fase>span{color:var(--pv-muted)}
+.pv2-guia .pv2-fase.is-inicio{scroll-margin-top:1rem}
+html:not([data-passos="partes"]) .pv2-guia .pv2-fase:not(.is-inicio){display:none}
+html:not([data-passos="partes"]) .pv2-guia .pv2-fase.is-inicio{margin:2.4rem 0 1.4rem;padding-top:1.1rem;border-top:2px solid var(--pv-line);font-size:.86rem}
+html:not([data-passos="partes"]) .pv2-guia section.pv2-passo:first-of-type .pv2-fase.is-inicio{margin-top:.8rem;padding-top:0;border-top:0}
+.pv2-ancora{display:block;height:0;scroll-margin-top:1rem}
+.pv2-guia .pv2-passo-ver,.pv2-guia .article-section .pv2-passo-ver{margin:1.1rem 0 0;font-size:.92rem;font-weight:600;max-width:none}
+.pv2-guia .pv2-passos-intro{margin:.2rem 0 0;color:var(--pv-muted);font-size:.95rem}
+
+/* Conteúdo antigo dos guias gerais, no visual novo */
+.pv2-procedimento .callout-info,.pv2-procedimento .callout-warning,.pv2-procedimento .callout-danger,.pv2-procedimento .callout-success{margin:1rem 0;padding:.85rem 1.05rem;border-radius:12px;border-left:5px solid var(--pv-accent);background:var(--pv-accent-softer);color:var(--pv-text);font-size:.97rem;max-width:46rem}
+.pv2-procedimento .callout-warning{background:var(--pv-warn-bg);border-left-color:var(--pv-warn-line);color:var(--pv-warn-ink)}
+.pv2-procedimento .callout-danger{background:var(--pv-danger-bg);border-left-color:var(--pv-danger);color:var(--pv-danger-ink)}
+.pv2-procedimento .callout-success{background:var(--pv-ok-bg);border-left-color:var(--pv-ok-line);color:var(--pv-ok-ink)}
+.pv2-procedimento .callout-danger strong:first-child{color:var(--pv-danger)}
+.pv2-procedimento .article-section h4{margin:1.3rem 0 .4rem;font-size:1.02rem;color:var(--pv-ink)}
+.pv2-procedimento .checklist{max-width:46rem;padding-left:1.4rem}
+.pv2-procedimento .checklist li{margin:.35rem 0}
+.pv2-procedimento .mini{color:var(--pv-muted);font-size:.9rem}
+.pv2-procedimento .choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0;max-width:46rem}
+.pv2-procedimento .choice-card{padding:.85rem 1rem;border:1px solid var(--pv-line);border-radius:var(--pv-radius-sm);background:var(--pv-surface)}
+.pv2-procedimento .choice-card h4{margin:0 0 .4rem;color:var(--pv-accent-ink)}
+.pv2-procedimento .choice-card>:last-child{margin-bottom:0}
+.pv2-procedimento .choice-card ul{margin:.3rem 0 0;padding-left:1.15rem}
+@media(max-width:640px){.pv2-procedimento .choice-grid{grid-template-columns:1fr}}
+/* Imagens: proporção natural, sem corte. Telas de celular com largura parecida com a do próprio aparelho;
+   telas de computador com as larguras antigas (compacta, média, legível). */
+.pv2-procedimento figure{margin:1rem 0 1.3rem}
+.pv2-procedimento .image-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.3rem 1rem;align-items:start;margin:1rem 0}
+.pv2-procedimento .image-grid figure{margin:0 0 .6rem}
+.pv2-ap-celular figure img{max-width:min(100%,21rem)}
+.pv2-procedimento .figure-compact{width:min(100%,480px)}
+.pv2-procedimento .figure-medium{width:min(100%,760px)}
+.pv2-procedimento .figure-readable{width:100%}
+.pv2-procedimento .figure-compact img,.pv2-procedimento .figure-medium img,.pv2-procedimento .figure-readable img{width:100%;max-width:100%}
+.pv2-procedimento .image-zoom-help{margin:1.6rem 0 0}
+
+/* Resumos visuais: telas de cada passo em grade */
+.pv2-telas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.9rem;margin:.4rem 0 0;align-items:start}
+.pv2-ap-computador .pv2-telas{grid-template-columns:1fr}
+.pv2-tela{padding:.8rem;border:1px solid var(--pv-line);border-radius:var(--pv-radius-sm);background:var(--pv-surface)}
+.pv2-procedimento .pv2-tela h4{margin:0 0 .6rem;font-size:1rem}
+.pv2-procedimento .pv2-tela figure{margin:0;width:100%}
+.pv2-procedimento .pv2-tela figure img{margin-inline:auto}
+.pv2-tela figcaption{display:none}
+.pv2-procedimento .pv2-tela p{margin:.6rem 0 0;font-size:.95rem}
+.pv2-ap-computador .pv2-tela figure img{width:auto;max-width:100%}
+
+/* Conferência final: cartão de conclusão (verde = concluído) */
+.pv2-guia .pv2-conclusao{margin-top:2.6rem;padding:1.1rem 1.3rem 1rem;border:1px solid var(--pv-ok-line);border-left:5px solid var(--pv-ok-line);border-radius:var(--pv-radius);background:var(--pv-ok-bg)}
+.pv2-guia .pv2-conclusao>h2{margin:0 0 .4rem;color:var(--pv-ok-ink)}
+.pv2-guia .pv2-conclusao .check-list li{color:var(--pv-ok-ink)}
+.pv2-procedimento .pv2-conclusao-nota{margin-top:2rem}
+.pv2-guia .pv2-cartao-final .hero-actions{margin:.8rem 0 .2rem}
+.pv2-guia .pv2-cartao-final .pv2-atualizacao{margin:1rem 0 0;padding-top:.8rem;border-top:1px solid var(--pv-line)}
+@media print{.pv2-versoes,.pv2-passo-ver{display:none!important}.pv2-conclusao[hidden]{display:block!important}.pv2-guia .pv2-fase:not(.is-inicio){display:none!important}}
+
+/* ---------- "Você vai usar: Celular | Computador" (Solicitações disponíveis e guias específicos) ----------
+   O trecho no <head> põe data-aparelho no <html>; o que é de um aparelho só leva data-aparelho e some no outro.
+   Sem JavaScript, os dois aparecem. */
+html[data-aparelho="celular"] [data-aparelho="computador"],html[data-aparelho="computador"] [data-aparelho="celular"]{display:none!important}
+.pv2-aparelho{align-items:center;flex-wrap:wrap;gap:.45rem .6rem;font-size:.93rem;color:var(--pv-muted)}
+.pv2-aparelho>span:first-child{font-weight:650;color:var(--pv-ink)}
+.pv2-guia .pv2-ajuda-aparelho{display:flex;flex-direction:column;gap:.55rem;margin:1.2rem 0 0;padding:.9rem 1rem;border:1px solid var(--pv-door-border);border-radius:var(--pv-radius-sm);background:var(--pv-door-bg)}
+.pv2-guia .pv2-ajuda-aparelho>strong{color:var(--pv-ink)}
+.pv2-guia .pv2-ajuda-aparelho>span{color:var(--pv-muted);font-size:.95rem;margin-top:-.4rem}
+.pv2-guia .pv2-ajuda-aparelho .support-links{display:flex;flex-wrap:wrap;gap:.5rem}
+.pv2-guia .context-links{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem;margin:1rem 0;padding:.7rem .9rem;border:1px dashed var(--pv-line-strong);border-radius:var(--pv-radius-sm);font-size:.95rem}
+.pv2-guia .context-links>strong{color:var(--pv-ink)}
+.pv2-guia .context-link-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.pv2-guia .context-links .button{min-height:2.5rem;padding:.4rem .85rem;font-size:.93rem}
+@media(max-width:640px){.pv2-guia .context-links .button,.pv2-guia .pv2-ajuda-aparelho .button{width:100%}}
+
+/* ---------- Guia específico (Reajuste): blocos do conteúdo antigo ---------- */
+.pv2-procedimento .reajuste-flow,.pv2-procedimento .route-box{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;margin:1rem 0}
+.pv2-procedimento .flow-step,.pv2-procedimento .route-box>span{padding:.45rem .75rem;border:1px solid var(--pv-line);border-radius:999px;background:var(--pv-surface);font-weight:650;font-size:.93rem;color:var(--pv-ink)}
+.pv2-procedimento .flow-step small{font-weight:500;color:var(--pv-muted);font-size:.85rem}
+.pv2-procedimento .flow-step:last-child{border-color:var(--pv-accent);background:var(--pv-accent-softer)}
+.pv2-procedimento .flow-arrow,.pv2-procedimento .route-box>b{color:var(--pv-muted)}
+.pv2-procedimento .info-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0;max-width:46rem}
+.pv2-procedimento .info-pair{padding:.85rem 1rem;border:1px solid var(--pv-line);border-radius:var(--pv-radius-sm);background:var(--pv-surface)}
+.pv2-procedimento .info-pair>strong{display:block;margin-bottom:.3rem;color:var(--pv-accent-ink)}
+.pv2-procedimento .info-pair .check-list{margin:.2rem 0 0}
+html[data-aparelho] .pv2-procedimento .info-pairs:has(>[data-aparelho]){grid-template-columns:1fr}
+.pv2-procedimento .field-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr));gap:.5rem;margin:1rem 0;max-width:46rem}
+.pv2-procedimento .field-card{padding:.6rem .8rem;border:1px solid var(--pv-line);border-left:4px solid var(--pv-accent);border-radius:10px;background:var(--pv-surface);color:var(--pv-ink);font-weight:650}
+.pv2-procedimento .field-card strong{display:block;font-size:.8rem;font-weight:700;letter-spacing:.03em;color:var(--pv-muted)}
+.pv2-procedimento .example-box{margin:1rem 0;padding:.9rem 1rem;max-width:46rem;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.92rem;line-height:1.55;color:var(--pv-text);background:var(--pv-accent-softer);border:1px solid var(--pv-line);border-radius:var(--pv-radius-sm)}
+.pv2-procedimento .dual-access-box{margin:1rem 0;padding:.4rem 1rem .2rem;border:1px solid var(--pv-line);border-radius:var(--pv-radius-sm);background:var(--pv-surface);max-width:46rem}
+.pv2-procedimento .dual-access-box h4{margin-top:.6rem}
+.pv2-procedimento .dual-access-warning{padding:.55rem .8rem;border-left:4px solid var(--pv-warn-line);border-radius:8px;background:var(--pv-warn-bg);color:var(--pv-warn-ink)}
+.pv2-procedimento .criteria-grid{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}
+.pv2-procedimento .criteria-item{padding:.4rem .75rem;border:1px solid var(--pv-line);border-radius:999px;background:var(--pv-surface);font-size:.93rem;color:var(--pv-ink)}
+.pv2-procedimento .contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));gap:.55rem;margin:1rem 0}
+.pv2-procedimento .contact-card{padding:.7rem .85rem;border:1px solid var(--pv-line);border-radius:var(--pv-radius-sm);background:var(--pv-page)}
+.pv2-procedimento .contact-card strong{display:block;color:var(--pv-ink);font-size:.95rem}
+.pv2-procedimento .contact-card a{font-size:.9rem;overflow-wrap:anywhere}
+.pv2-procedimento .reajuste-image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem 1rem;align-items:end;margin:1rem 0}
+.pv2-procedimento .reajuste-image-grid.columns-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pv2-procedimento .reajuste-image-grid figure{margin:0 0 .6rem}
+@media(max-width:640px){.pv2-procedimento .reajuste-image-grid,.pv2-procedimento .reajuste-image-grid.columns-3,.pv2-procedimento .info-pairs{grid-template-columns:1fr}}
+.pv2-procedimento .reajuste-figure img{width:auto;max-width:100%}
+.pv2-procedimento .reajuste-figure-compact img{max-width:min(100%,380px)}
+.pv2-procedimento .faq-list{display:grid;gap:.45rem}
+.pv2-procedimento .faq details{margin:0}
+.pv2-procedimento .faq summary{list-style:none;position:relative;padding-right:2.6rem}
+.pv2-procedimento .faq summary::-webkit-details-marker{display:none}
+.pv2-procedimento .faq summary::after{content:"";position:absolute;right:1.05rem;top:50%;width:.55rem;height:.55rem;margin-top:-.4rem;border-right:2px solid var(--pv-muted);border-bottom:2px solid var(--pv-muted);transform:rotate(45deg)}
+.pv2-procedimento .faq details[open]{border-color:var(--pv-accent);box-shadow:0 0 0 1px var(--pv-accent)}
+.pv2-procedimento .faq details[open] summary::after{transform:rotate(-135deg);margin-top:-.1rem}
+
+/* ---------- Solicitações disponíveis: catálogo ---------- */
+.pv2-guia .pv2-catalogo-intro{margin-top:1.2rem}
+.pv2-guia .pv2-catalogo-intro>h2{font-size:1.15rem;margin-bottom:.3rem}
+.pv2-catalogo-intro .pv2-aparelho{margin:.6rem 0 1rem}
+.pv2-categorias{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 0}
+.pv2-categorias a{display:inline-flex;align-items:center;min-height:2.3rem;padding:.35rem .8rem;border:1px solid var(--pv-line-strong);border-radius:999px;background:var(--pv-surface);color:var(--pv-accent-ink)!important;font-weight:650;font-size:.9rem;text-decoration:none!important}
+.pv2-categorias a:hover{border-color:var(--pv-accent);background:var(--pv-accent-softer)}
+.pv2 .pv2-filtro-vazio{margin:1rem 0 0;padding:.8rem 1rem;border-radius:var(--pv-radius-sm);background:var(--pv-warn-bg);color:var(--pv-warn-ink)}
+.pv2 .pv2-filtro-vazio a,.pv2 .pv2-filtro-vazio .pv2-linkbtn{color:inherit}
+.pv2-guia .pv2-categoria{margin-top:2.4rem}
+.pv2-guia .pv2-categoria>h2{margin-bottom:.2rem}
+.pv2-guia .pv2-categoria-lead{margin:0 0 .8rem;color:var(--pv-muted);font-size:.95rem}
+.pv2-pedidos{display:grid;gap:.45rem}
+.pv2-pedido{border:1px solid var(--pv-line);border-radius:var(--pv-radius-sm);background:var(--pv-surface);scroll-margin-top:1rem}
+.pv2-pedido[open]{border-color:var(--pv-accent);box-shadow:0 0 0 1px var(--pv-accent)}
+.pv2-pedido>summary{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .8rem;padding:.75rem 2.6rem .75rem 1rem;cursor:pointer;list-style:none;position:relative}
+.pv2-pedido>summary::-webkit-details-marker{display:none}
+.pv2-pedido>summary::after{content:"";position:absolute;right:1.05rem;top:50%;width:.55rem;height:.55rem;margin-top:-.4rem;border-right:2px solid var(--pv-muted);border-bottom:2px solid var(--pv-muted);transform:rotate(45deg)}
+.pv2-pedido[open]>summary::after{transform:rotate(-135deg);margin-top:-.1rem}
+.pv2-pedido-titulo{flex:1 1 16rem;font-weight:720;color:var(--pv-accent-ink);line-height:1.35}
+.pv2-pedido>summary:hover .pv2-pedido-titulo{text-decoration:underline;text-underline-offset:.18em}
+.pv2-etiquetas{display:flex;flex-wrap:wrap;gap:.3rem}
+.pv2 p.pv2-etiquetas{margin:0 0 .4rem}
+.pv2-etiqueta{display:inline-block;padding:.18rem .55rem;border-radius:999px;border:1px solid var(--pv-line);background:var(--pv-page);color:var(--pv-muted);font-size:.78rem;font-weight:700;line-height:1.35}
+.pv2-etiqueta.is-ok{background:var(--pv-ok-bg);border-color:var(--pv-ok-line);color:var(--pv-ok-ink)}
+.pv2-etiqueta.is-info{background:var(--pv-accent-softer);border-color:var(--pv-line-strong);color:var(--pv-accent-ink)}
+.pv2-etiqueta.is-warn{background:var(--pv-warn-bg);border-color:var(--pv-warn-line);color:var(--pv-warn-ink)}
+.pv2-etiqueta.is-guia{background:var(--pv-fill);border-color:var(--pv-fill);color:var(--pv-on-fill)}
+.pv2-pedido-corpo{padding:0 1rem 1rem;border-top:1px solid var(--pv-line)}
+.pv2-pedido-corpo>p:first-child{margin-top:.8rem}
+.pv2 .pv2-pedido-rod{margin-top:-.4rem;color:var(--pv-muted);font-size:.9rem}
+.pv2-pedido-docs{margin:.7rem 0;padding:.7rem .9rem;border-radius:10px;background:var(--pv-page)}
+.pv2-pedido-docs>p{margin:0}
+.pv2-pedido-docs ul{margin:.4rem 0 0;padding-left:1.2rem}
+.pv2-pedido-docs li{margin:.2rem 0}
+.pv2 .pv2-pedido-nota{margin:.6rem 0 0;font-size:.93rem;color:var(--pv-muted)}
+.pv2 .pv2-pedido-acoes{display:flex;flex-wrap:wrap;gap:.5rem .7rem;margin:.9rem 0 0}
+.pv2 .pv2-pedido-acoes:empty{display:none}
+@media(max-width:640px){.pv2 .pv2-pedido-acoes .button{width:100%}}
+.pv2-guia .pv2-nao-encontrei{margin-top:2.6rem}
+.pv2-cartao-simples{padding:1rem 1.1rem;border:1px solid var(--pv-warn-line);border-left:5px solid var(--pv-warn-line);border-radius:var(--pv-radius-sm);background:var(--pv-surface)}
+.pv2-guia .pv2-cartao-simples h3{margin:.2rem 0 .3rem;font-size:1.05rem}
+@media print{.pv2-aparelho,.pv2-categorias,.pv2-catalogo-intro .pv2-indice-busca{display:none!important}.pv2-pedido[hidden],.pv2-categoria[hidden]{display:block!important}}
+.pv2-catalogo-intro .pv2-indice-contagem:empty{display:none}
