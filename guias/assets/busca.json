@@ -399,11 +399,11 @@
   "k": "importante instrucoes ativar ativacao cadastro encaminhadas email aviso mensagem link ativacao"
  },
  {
-  "t": "“Uma nova senha foi gerada e enviada para o e-mail informado”",
+  "t": "“Se o e-mail informado possuir uma conta no sistema, você receberá em breve uma nova senha”",
   "u": "sei.html#mensagem-nova-senha",
   "s": "SEI",
-  "d": "Aviso do SEI: a confirmação é genérica. Só conte com a recuperação quando o e-mail chegar.",
-  "k": "nova senha foi gerada enviada email informado confirmacao generica recuperacao aviso mensagem"
+  "d": "Aviso do SEI: aparece com ou sem cadastro. Só conte com a recuperação quando o e-mail chegar.",
+  "k": "possuir conta sistema recebera breve nova senha foi gerada enviada email informado confirmacao generica recuperacao esqueci aviso mensagem"
  },
  {
   "t": "Meu chamado de liberação do SEI foi encerrado",

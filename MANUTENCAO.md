@@ -111,7 +111,8 @@ opção já marcada) `#chamado-nao-abri`, `#chamado-nao-lembro`, `#chamado-aguar
   acesso, casos que não se encaixam): chamado no SUAP “Solicitar acesso externo para discente”.
   E-mail no Q-Acadêmico: CCA (só se ainda estiver com o endereço antigo).
 - Avisos do SEI citados literalmente (conferidos nas capturas dos guias):
-  “Uma nova senha foi gerada e enviada para o e-mail informado” e
+  “Se o e-mail informado possuir uma conta no sistema, você receberá em breve uma nova senha.” (o “Esqueci minha senha”; mudou em dezembro de 2026 — o texto antigo, “Uma nova
+  senha foi gerada e enviada para o e-mail informado”, ficou só nas palavras-chave da busca e do índice) e
   “IMPORTANTE: As instruções para ativar o seu cadastro foram encaminhadas para o seu e-mail”.
 - **Acessibilidade** (botão no cabeçalho, criado por `guias/assets/js/acessibilidade.js`):
   tema Automático/Claro/Escuro e tamanho do texto Normal/Grande/Muito grande, guardados no
