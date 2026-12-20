@@ -232,10 +232,17 @@
  },
  {
   "t": "Acompanhar um processo no SEI",
-  "u": "sei.html#acompanhar",
+  "u": "sei-acompanhar-processo.html",
   "s": "SEI",
-  "d": "Consultar o andamento de um processo já protocolado.",
-  "k": "acompanhar acompanhamento andamento consulta consultar pesquisa publica processo protocolo numero recibo resultado resposta deferido indeferido aprovado negado tramitacao tramite demora demorando status situacao saiu resposta quanto tempo"
+  "d": "Consultar o andamento de um processo já protocolado: número, acesso integral, Lista de Andamentos e resultado.",
+  "k": "acompanhar acompanhamento andamento consulta consultar pesquisa publica processo protocolo numero recibo resultado resposta deferido indeferido aprovado negado tramitacao tramite demora demorando status situacao saiu resposta quanto tempo lista andamentos acesso integral recibo eletronico controle acessos externos parado nao andou sem movimentacao"
+ },
+ {
+  "t": "Simulador do SEI (treino)",
+  "u": "simulador-sei.html",
+  "s": "SEI",
+  "d": "Pratique o peticionamento numa cópia de treino do SEI, com dados fictícios. Nada é enviado.",
+  "k": "simulador simular treino treinar praticar pratica teste testar exemplo ficticio peticionamento processo novo requerimento anexar anexo assinar assinatura antes de enviar"
  },
  {
   "t": "Primeiro acesso ao SuapEdu",

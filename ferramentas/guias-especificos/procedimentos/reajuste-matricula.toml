@@ -35,6 +35,10 @@ aviso_requerimento = '<div class="callout-warning"><strong>Não deixe o document
 passos_antes = ["formulario"]
 passos_depois = ["acompanhar"]
 
+# Título e frase da seção "Sobre", que complementa o passo a passo
+sobre_titulo = "Sobre o Reajuste"
+sobre_lead = "Complemento do passo a passo: quando usar, o que diz o ROD, as exceções e como a Coordenação analisa o pedido."
+
 # Itens a mais na conferência final (os comuns o gerador já põe)
 conferencia_extra = [
   "O Formulário de Reajuste informa as disciplinas para incluir e para excluir e a justificativa, e está assinado.",
@@ -44,6 +48,7 @@ conferencia_extra = [
 [[anexos]]
 complemento = "Formulário de Reajuste"
 descricao = "<strong>Formulário de Reajuste</strong>, preenchido e assinado (passo {{passo:formulario}})."
+arquivo_exemplo = "formulario-de-reajuste.pdf"   # nome do PDF de treino no simulador
 formato = "se o formulário foi preenchido e assinado eletronicamente, selecione <strong>Nato-digital</strong>. Se foi impresso, assinado à mão e convertido em PDF, selecione <strong>Digitalizado</strong> e, em Conferência, <strong>Cópia simples</strong>."
 
 # ---- Topo da página: ficha (ícones: pessoas, calendario, documento, analise) e botões
@@ -103,3 +108,40 @@ resumo = "Consulte a tramitação e confirme a execução no Q-Acadêmico."
 [ancoras]
 "processo-novo" = ["abrir-processo"]
 "peticionar" = ["assinar"]
+
+# ---- Depois de enviar: por onde o pedido passa (fluxo confirmado pela CCA em 20/12/2026:
+#      Protocolo, que é a recepção do campus > Coordenação de Curso > se deferido, CCA executa no sistema)
+[[tramitacao]]
+quem = "Você"
+titulo = "Assina o pedido no SEI"
+texto = "O SEI gera o Recibo Eletrônico de Protocolo, com o número do processo. Guarde esse número."
+
+[[tramitacao]]
+quem = "PROTOCOLO-BAT"
+titulo = "A recepção do campus recebe o processo"
+texto = "Envia ao seu e-mail o acesso integral ao processo e encaminha o pedido à Coordenação do seu curso."
+
+[[tramitacao]]
+quem = "Coordenação de Curso"
+titulo = "Analisa e decide"
+texto = "Confere oferta, vagas, pré-requisitos, horários e a justificativa (<a href=\"#criterios\">veja os critérios</a>) e registra a decisão no processo."
+
+[tramitacao_resultado]
+deferido = "O processo vai à CCA, que inclui ou exclui as disciplinas no Q-Acadêmico. Confira no boletim ou no horário individual."
+indeferido = "O motivo fica registrado no processo. Se tiver dúvida sobre a decisão, procure a Coordenação do seu curso."
+
+# ---- Treino no simulador (guias/simulador-sei.html?procedimento=reajuste-matricula).
+#      Texto que o botão "Preencher exemplo" escreve na Especificação detalhada (dados fictícios).
+[simulador]
+exemplo_detalhada = """
+Solicito Reajuste de Matrícula para o período letivo {{periodo_letivo}}.
+
+DISCIPLINAS PARA INCLUSÃO
+- 15.400.70 – Língua Inglesa III – turma {{periodo_letivo}}.X
+
+DISCIPLINAS PARA EXCLUSÃO
+- nenhuma
+
+JUSTIFICATIVA
+- A disciplina é necessária para minha progressão no curso e não foi concedida nas etapas anteriores.
+"""

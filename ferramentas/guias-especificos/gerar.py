@@ -25,8 +25,13 @@ Sintaxe dos modelos
 - <!-- parte: nome -->                  começa uma parte do .html do procedimento.
 - <!-- problema: condição -->           (modelo/problemas.html) começa um cartão; "sempre" ou uma condição.
 Valores calculados: modelo_requerimento_html, campos_anexos, lista_anexos, anexo_unico, total_passos.
-Partes do .html do procedimento: destaque (logo depois do topo, ex.: "É esta a sua etapa?"), contexto, passos
-próprios, depois, faq, contatos.
+Partes do .html do procedimento: destaque (logo depois do topo, ex.: "É esta a sua etapa?"), contexto (antes
+dos passos, ex.: "Antes de começar"), passos próprios, depois, sobre (complemento do passo a passo: quando
+usar, regras do ROD, exceções, análise; subtítulos em <h3>), faq (também dentro de "Sobre"), contatos.
+Tramitação ("Depois de enviar"): [[tramitacao]] (quem, titulo, texto) e [tramitacao_resultado] (deferido,
+indeferido) no .toml.
+Simulador: com [simulador] no .toml, a página ganha "Praticar no simulador" e o gerador escreve o caso deste
+procedimento em guias/simulador-sei.html (entre os marcadores "cenarios:inicio" e "cenarios:fim").
 Telas com o valor escrito por cima: as capturas listadas em modelo/campos.json (gerado por medir_campos.py)
 recebem, sobre o texto neutro, a especificação, o "Outro" do Solicito e o complemento do anexo.
 """
@@ -147,6 +152,10 @@ def calculados(p):
     ctx.setdefault('solicito', 'Outro')
     ctx.setdefault('solicito_texto', p.get('especificacao', ''))
     ctx.setdefault('aviso_requerimento', '')
+    ctx['simulador'] = bool(p.get('simulador'))
+    ctx['simulador_url'] = f'simulador-sei.html?procedimento={p["_nome"]}' if p.get('simulador') else ''
+    ctx.setdefault('sobre_titulo', 'Sobre este procedimento')
+    ctx.setdefault('sobre_lead', 'Complemento do passo a passo: quando usar, regras e como o pedido é analisado.')
     modelo = preenche(p.get('modelo_requerimento', '').strip('\n'), ctx)
     ctx['modelo_requerimento_html'] = caixa_copia(modelo) if modelo else ''
     ctx['lista_anexos'] = ('<ul class="checklist">' + ''.join(f'<li>{a["descricao"]}</li>' for a in anexos) + '</ul>') if anexos else ''
@@ -163,6 +172,8 @@ ICONES = {
     'calendario': '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>',
     'documento': '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 15.5h6"/>',
     'analise': '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>',
+    'sim': '<circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.5 2.5 4.9-5.1"/>',
+    'nao': '<circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/>',
 }
 
 
@@ -224,11 +235,71 @@ def ficha_html(itens, ctx):
     return '<dl class="pv2-ficha">' + ''.join(partes) + '</dl>'
 
 
+def tramitacao_html(p, ctx):
+    """"Depois de enviar": as etapas por onde o processo passa e, no fim, os dois resultados."""
+    etapas = p.get('tramitacao', [])
+    if not etapas:
+        return ''
+    itens = [f'<li class="pv2-tram-etapa"><p class="pv2-tram-quem">{preenche(e["quem"], ctx)}</p>'
+             f'<p class="pv2-tram-titulo">{preenche(e["titulo"], ctx)}</p><p>{preenche(e["texto"], ctx)}</p></li>'
+             for e in etapas]
+    res = p.get('tramitacao_resultado', {})
+    if res:
+        ramos = ''.join(
+            f'<div class="pv2-tram-ramo is-{k}"><p class="pv2-tram-ramo-nome">{icone(ic)}{rot}</p>'
+            f'<p>{preenche(res[k], ctx)}</p></div>'
+            for k, rot, ic in (('deferido', 'Deferido', 'sim'), ('indeferido', 'Indeferido', 'nao')) if res.get(k))
+        itens.append(f'<li class="pv2-tram-etapa is-resultado"><p class="pv2-tram-quem">Resultado</p>'
+                     f'<p class="pv2-tram-titulo">{preenche(res.get("titulo", "A decisão fica registrada no processo"), ctx)}</p>'
+                     f'<div class="pv2-tram-ramos">{ramos}</div></li>')
+    return ('<section aria-labelledby="t-tramitacao" class="article-section pv2-tramitacao" id="tramitacao">'
+            '<h2 id="t-tramitacao">Depois de enviar: por onde o pedido passa</h2>'
+            f'<ol class="pv2-tram">{"".join(itens)}</ol>'
+            '<p class="pv2-tram-mais">Para consultar o andamento e ler a decisão, veja '
+            '<a href="sei-acompanhar-processo.html">como acompanhar um processo no SEI</a>.</p></section>')
+
+
+def cenario(p, ctx, numeros):
+    """Dados do treino deste procedimento no simulador (guias/simulador-sei.html?procedimento=…)."""
+    s = p['simulador']
+    texto = lambda t: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', t)).strip()
+    return {
+        'nome': p['nome'],
+        'guia': p['arquivo'],
+        'tipo': ctx['tipo_processo'],
+        'especificacao': ctx['especificacao'],
+        'solicito': ctx['solicito'],
+        'solicitoTexto': ctx['solicito_texto'] if ctx['outro'] else '',
+        'detalhada': preenche(s['exemplo_detalhada'].strip('\n'), ctx),
+        'anexos': [{'complemento': a['complemento'], 'arquivo': a.get('arquivo_exemplo', 'documento-exemplo.pdf')}
+                   for a in p.get('anexos', [])],
+        'passos': {k: numeros[k] for k in ('especificacao', 'nivel-acesso', 'requerimento', 'salvar', 'anexar', 'peticionar')
+                   if k in numeros},
+        'formato': texto(p['anexos'][0]['formato']) if p.get('anexos') and p['anexos'][0].get('formato') else '',
+    }
+
+
+SIMULADOR = GUIAS / 'simulador-sei.html'
+MARCA_CENARIOS = re.compile(r'(/\* cenarios:inicio[^*]*\*/\n).*?(\n/\* cenarios:fim \*/)', re.S)
+
+
+def simulador_com(cenarios):
+    """Devolve o HTML do simulador com os cenários atualizados (ou None se o arquivo não existir)."""
+    if not SIMULADOR.exists():
+        return None
+    atual = SIMULADOR.read_text(encoding='utf-8')
+    if not MARCA_CENARIOS.search(atual):
+        raise Erro('simulador-sei.html sem os marcadores "cenarios:inicio" e "cenarios:fim"')
+    dados = json.dumps(cenarios, ensure_ascii=False, indent=1, sort_keys=True).replace('</', '<\\/')
+    return atual, MARCA_CENARIOS.sub(lambda m: m.group(1) + 'const CENARIOS=' + dados + ';' + m.group(2), atual)
+
+
 
 # ---------------------------------------------------------------- página
 def gera(nome):
     dados_toml = PASTA / 'procedimentos' / f'{nome}.toml'
     p = tomllib.loads(dados_toml.read_text(encoding='utf-8'))
+    p['_nome'] = nome
     ctx = calculados(p)
     proprio = {'passo': {}, 'parte': {}, 'problema': []}
     arq_html = PASTA / 'procedimentos' / f'{nome}.html'
@@ -321,11 +392,15 @@ def gera(nome):
     botoes = ''.join(link(preenche(b['texto'], ctx), b.get('url', SEI_URL),
                           'button button-primary' if b.get('principal') else 'button button-secondary')
                      for b in p.get('botoes', []))
+    if ctx['simulador']:
+        botoes += link('Praticar no simulador', ctx['simulador_url'], 'button button-secondary pv2-botao-treino')
     ficha = ficha_html(p.get('ficha', []), ctx)
+    tramitacao = tramitacao_html(p, ctx)
 
     # ----- índice
     def secoes(trecho):
-        return re.findall(r'<section[^>]*\bid="([^"]+)"[^>]*>\s*(?:<p class="eyebrow">[^<]*</p>)?\s*<h2[^>]*>(.*?)</h2>', trecho, re.S)
+        return [(i, t) for i, _n, t in re.findall(
+            r'<section[^>]*\bid="([^"]+)"[^>]*>\s*(?:<p class="eyebrow">[^<]*</p>)?\s*<h([23])[^>]*>(.*?)</h\2>', trecho, re.S)]
     def li(href, texto, extra=''):
         return f'<li{extra}><a href="#{href}">{re.sub(r"<[^>]+>", "", texto)}</a></li>'
     comece = [li(f['id'], preenche(f['titulo'], ctx)) for f in p.get('ficha', []) if f.get('id')]
@@ -334,22 +409,31 @@ def gera(nome):
     comece += [li(f'fase-{i}', f'Fase {i}: {nome_fase[f][0]}') for i, f in enumerate(fases_usadas, start=1)]
     lista_passos = [li(f'passo-{i}', f'Passo {i}: {t}') for i, (_k, t, _f, _c) in enumerate(passos, start=1)]
     depois = [li('conferencia', 'Conferência final')]
+    depois += [li(i, t) for i, t in secoes(tramitacao)]
     depois += [li(i, t) for i, t in secoes(partes.get('depois', ''))]
     for c in cartoes:
         m = re.search(r'<details([^>]*)\bid="([^"]+)"[^>]*><summary>.*?<strong>(.*?)</strong>', c, re.S)
         ap = re.search(r'data-aparelho="(\w+)"', m.group(1)) if m else None
         if m:
             depois.append(li(m.group(2), m.group(3), f' data-aparelho="{ap.group(1)}"' if ap else ''))
-    depois += [li(i, t) for i, t in secoes(partes.get('faq', ''))]
-    depois += [li(i, t) for i, t in secoes(partes.get('contatos', ''))]
-    grupos = [('Comece aqui', comece), ('Passo a passo', lista_passos), ('Depois dos passos', depois)]
+    sobre = [li(i, t) for i, t in secoes(partes.get('sobre', ''))]
+    sobre += [li(i, t) for i, t in secoes(partes.get('faq', ''))]
+    sobre += [li(i, t) for i, t in secoes(partes.get('contatos', ''))]
+    sobre_html = ''
+    if partes.get('sobre') or partes.get('faq'):
+        sobre_html = ('<section aria-labelledby="t-sobre" class="pv2-sobre" id="sobre"><div class="pv2-sobre-topo">'
+                      f'<p class="eyebrow">Complemento do passo a passo</p><h2 id="t-sobre">{ctx["sobre_titulo"]}</h2>'
+                      f'<p class="pv2-lead">{ctx["sobre_lead"]}</p></div>{partes.get("sobre", "")}{partes.get("faq", "")}</section>')
+    grupos = [('Comece aqui', comece), ('Passo a passo', lista_passos), ('Depois dos passos', depois),
+              (ctx['sobre_titulo'] if sobre_html else 'Mais informações', sobre)]
     indice = ''.join(f'<div class="pv2-indice-grupo"><h3>{g}</h3><ul>{"".join(itens)}</ul></div>' for g, itens in grupos if itens)
 
     pagina_ctx = dict(ctx)
     pagina_ctx.update(
         ficha_html=ficha, botoes_html=botoes, fases_html=fases_html, icone_procedimento=icone('documento'),
         destaque=partes.get('destaque', ''), contexto=partes.get('contexto', ''), passos_html='\n'.join(html_passos), conferencia_html=conferencia,
-        depois=partes.get('depois', ''), problemas_html='\n'.join(cartoes), faq=partes.get('faq', ''),
+        depois=partes.get('depois', ''), problemas_html='\n'.join(cartoes), sobre_html=sobre_html,
+        tramitacao_html=tramitacao,
         contatos=partes.get('contatos', ''), indice_html=indice, total_fases=len(fases_usadas),
         aviso_gerado='Página gerada por ferramentas/guias-especificos/gerar.py a partir de procedimentos/' + nome +
                      '.toml e .html e do modelo comum. Não edite aqui: edite a fonte e gere de novo.')
@@ -365,18 +449,23 @@ def gera(nome):
     repetidos = sorted({i for i in ids if ids.count(i) > 1})
     if repetidos:
         raise Erro(f'ids repetidos na página: {repetidos}')
-    return p['arquivo'], saida
+    return p['arquivo'], saida, (cenario(p, ctx, numeros) if ctx['simulador'] else None)
 
 
 def main(args):
     conferir = '--conferir' in args
     nomes = [a for a in args if not a.startswith('--')] or sorted(f.stem for f in (PASTA / 'procedimentos').glob('*.toml'))
     desatualizadas = []
-    for nome in nomes:
+    cenarios = {}
+    for nome in sorted(f.stem for f in (PASTA / 'procedimentos').glob('*.toml')):
         try:
-            arquivo, saida = gera(nome)
+            arquivo, saida, cen = gera(nome)
         except Erro as e:
             sys.exit(f'{nome}: {e}')
+        if cen:
+            cenarios[nome] = cen
+        if nome not in nomes:
+            continue
         destino = GUIAS / arquivo
         atual = destino.read_text(encoding='utf-8') if destino.exists() else ''
         if conferir:
@@ -388,6 +477,16 @@ def main(args):
             print(f'{arquivo}: gerada.')
         else:
             print(f'{arquivo}: sem mudança.')
+    try:
+        sim = simulador_com(cenarios)
+    except Erro as e:
+        sys.exit(str(e))
+    if sim and sim[0] != sim[1]:
+        if conferir:
+            desatualizadas.append(SIMULADOR.name)
+        else:
+            SIMULADOR.write_text(sim[1], encoding='utf-8')
+            print(f'{SIMULADOR.name}: casos do simulador atualizados.')
     if conferir:
         if desatualizadas:
             sys.exit('Páginas desatualizadas (rode o gerador): ' + ', '.join(desatualizadas))

@@ -250,8 +250,28 @@ gerada; elas trazem um aviso no começo do código): edite a fonte e gere de nov
   `solicito_texto`, ou o nome da opção da lista), modelo de texto da especificação detalhada, anexos (complemento,
   descrição, orientação de formato), período, botões do topo, nomes das fases, passos próprios e links antigos
   (`[ancoras]`). **Sem `[[anexos]]`, o passo de anexar sai sozinho** e a numeração se ajusta.
-- `procedimentos/<nome>.html`: as partes próprias em HTML — `contexto` (antes dos passos), passos próprios
-  (`passo: chave | Título | fase`), `depois` (depois da conferência), `faq` e `contatos`.
+- `procedimentos/<nome>.html`: as partes próprias em HTML — `destaque` (logo abaixo do topo), `contexto` (antes dos
+  passos, ex.: “Antes de começar”), passos próprios (`passo: chave | Título | fase`), `depois` (depois da conferência),
+  `sobre`, `faq` e `contatos`.
+- **Ordem da página:** topo → destaque → fases → contexto → passo a passo → conferência → “Depois de enviar” →
+  “Algo deu errado?” → “Sobre o …” → cartão final (contatos) → índice. O passo a passo fica perto do começo; o que
+  complementa o procedimento fica depois, em “Sobre”.
+- **“Sobre o …”** (`#sobre`): complemento do passo a passo — quando usar (casos de uso), o que diz o ROD, exceções e
+  como o pedido é analisado — mais as perguntas frequentes. As partes `sobre` e `faq` entram ali; cada item é um
+  `<section class="pv2-sobre-item" id="…">` com `<h3>`. Título e frase em `sobre_titulo` e `sobre_lead` do .toml.
+  O filtro essencial (“É esta a sua etapa?”, ficha do topo) continua antes dos passos.
+- **“Depois de enviar”** (`#tramitacao`): por onde o pedido passa, desenhado pelo gerador a partir de `[[tramitacao]]`
+  (`quem`, `titulo`, `texto`) e `[tramitacao_resultado]` (`deferido`, `indeferido`). Fluxo do Reajuste confirmado pela
+  CCA: PROTOCOLO-BAT (recepção do campus) → Coordenação de Curso → se deferido, CCA executa no sistema. Não citar o
+  art. 87 do ROD (decisão da CCA). Como consultar o andamento fica numa página só, `guias/sei-acompanhar-processo.html`
+  (ver abaixo); os guias apontam para ela em vez de repetir.
+- **Simulador** (`guias/simulador-sei.html`): cópia de treino do SEI, num arquivo só (HTML, CSS e JavaScript juntos;
+  nada é enviado; `noindex`). Com `[simulador]` no .toml (`exemplo_detalhada`; nos `[[anexos]]`, `arquivo_exemplo`),
+  a página do procedimento ganha “Praticar no simulador” e o gerador escreve o caso dele no simulador, entre os
+  comentários `cenarios:inicio` e `cenarios:fim` (não edite esse trecho à mão). O endereço
+  `simulador-sei.html?procedimento=<nome>` abre o treino com o exemplo do requerimento, o nome do anexo e um roteiro
+  que cita os números dos passos do guia. Sem `?procedimento=`, é o treino geral. **Quando o SEI mudar uma tela,
+  confira também o simulador** (ele imita as telas em HTML; não usa as capturas).
 - Lacunas: `{{chave}}` (valor do .toml), `{{passo:chave}}` (número do passo), `{{#se cond}}…{{/se}}` e
   `{{#se nao cond}}…{{/se}}` (condições: `anexos`, `um_anexo`, `varios_anexos`, `outro`). O gerador para com erro se
   faltar um valor, se um passo citado não existir ou se um id se repetir.
@@ -281,6 +301,14 @@ gerada; elas trazem um aviso no começo do código): edite a fonte e gere de nov
   próprias, gere, confira a página e, no catálogo, marque “Guia específico disponível” (seção anterior).
 - Os guias gerais (`sei-abrir-solicitacao-*`) ainda são escritos à mão: ao mudar um passo comum, mude nos dois
   lugares (ou, numa próxima etapa, passe os guias gerais também para o gerador).
+
+## Acompanhar um processo (`guias/sei-acompanhar-processo.html`)
+
+Página única sobre o que fazer depois de protocolar: caminho geral (PROTOCOLO-BAT → setor que analisa → CCA, se
+deferido, no Q-Acadêmico ou no SuapEdu), número do processo e recibo, acesso integral enviado por e-mail pelo
+PROTOCOLO-BAT, Lista de Andamentos (de baixo para cima, com exemplo fictício), resultado, Pesquisa Pública e o que
+fazer se o processo não andar. Apontam para ela: o passo 10 dos guias gerais, `sei.html#acompanhar`, o último passo,
+a tramitação e as perguntas dos guias específicos e a busca. Ao mudar algo sobre acompanhamento, mude aqui.
 
 ## Quando o Q-Acadêmico mudar (emissão de documentos)
 
@@ -330,8 +358,8 @@ Confira se continuam 3 páginas e salve com o mesmo nome, para não quebrar os b
 - [ ] Atualizar/remover o destaque temporário do Reajuste na `guias/index.html`
       (bloco `.temporary-reajuste-highlight` — há comentário no CSS indicando o trecho).
 - [ ] Atualizar o Reajuste em `ferramentas/guias-especificos/procedimentos/reajuste-matricula.toml`
-      (`periodo_letivo`, `[periodo].datas` e `atualizacao`; os exemplos de texto usam `periodo_letivo`) e gerar
-      a página de novo.
+      (`periodo_letivo`, o prazo na `[[ficha]]` e `atualizacao`; os exemplos de texto e o exemplo do simulador
+      usam `periodo_letivo`) e gerar de novo (a página e o caso do simulador mudam juntos).
 - [ ] Revisar os links dos formulários (bit.ly) — testar se ainda apontam para o destino certo.
 - [ ] Atualizar a linha "Última atualização: ..." no rodapé e nas notas das páginas alteradas.
 

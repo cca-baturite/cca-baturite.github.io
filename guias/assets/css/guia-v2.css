@@ -404,3 +404,53 @@ html.js .pv2-especifico .pv2-aparelho-sem-js{display:none}
 /* Catálogo: a mesma assinatura no cartão do procedimento que tem guia específico */
 .pv2-etiqueta.is-guia{background:var(--pv-proc-fill);border-color:var(--pv-proc-fill);color:var(--pv-on-proc)}
 .pv2-pedido:has(.is-guia){border-left:4px solid var(--pv-proc)}
+
+/* Depois de enviar: por onde o pedido passa (gerador: [[tramitacao]] e [tramitacao_resultado] no .toml) */
+.pv2-tram{list-style:none;margin:1.1rem 0 .6rem;padding:0;max-width:46rem;counter-reset:tram}
+.pv2-tram-etapa{position:relative;margin:0;padding:0 0 1.15rem 3rem;counter-increment:tram}
+.pv2-tram-etapa::before{content:counter(tram);position:absolute;left:0;top:-.1rem;width:2.1rem;height:2.1rem;display:grid;place-items:center;border-radius:50%;background:var(--pv-proc-bg);border:2px solid var(--pv-proc);color:var(--pv-proc-ink);font-weight:800;font-size:.95rem}
+.pv2-tram-etapa:not(:last-child)::after{content:"";position:absolute;left:calc(1.05rem - 1px);top:2.15rem;bottom:.15rem;width:2px;background:var(--pv-line-strong)}
+.pv2-guia .pv2-tram-etapa p{margin:0}
+.pv2-guia .pv2-tram-ramo p{margin:0;max-width:none}
+.pv2-guia .pv2-tram .pv2-tram-quem{font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--pv-proc-ink)}
+.pv2-guia .pv2-tram .pv2-tram-titulo{margin:.1rem 0 .2rem;font-weight:750;color:var(--pv-ink);font-size:1.04rem}
+.pv2-tram-ramos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:.55rem}
+.pv2-tram-ramo{padding:.7rem .9rem;border:1px solid var(--pv-line);border-left-width:5px;border-radius:var(--pv-radius-sm)}
+.pv2-tram-ramo.is-deferido{background:var(--pv-ok-bg);border-color:var(--pv-ok-line);border-left-color:var(--pv-ok);color:var(--pv-ok-ink)}
+.pv2-tram-ramo.is-indeferido{background:var(--pv-danger-bg);border-color:var(--pv-danger-bg);border-left-color:var(--pv-danger);color:var(--pv-danger-ink)}
+.pv2-guia .pv2-tram-ramo-nome{display:flex;align-items:center;gap:.4rem;margin:0 0 .25rem;font-weight:800}
+.pv2-tram-ramo.is-deferido .pv2-tram-ramo-nome{color:var(--pv-ok-ink)}
+.pv2-tram-ramo.is-indeferido .pv2-tram-ramo-nome{color:var(--pv-danger)}
+.pv2-tram-ramo .pv2-icone{width:1.25rem;height:1.25rem;flex:none}
+.pv2-guia .pv2-tram-mais{margin:.2rem 0 0;font-weight:600}
+@media(max-width:560px){.pv2-tram-ramos{grid-template-columns:1fr}.pv2-tram-etapa{padding-left:2.7rem}}
+
+/* Sobre o procedimento: complemento do passo a passo (quando usar, ROD, exceções, análise, perguntas) */
+.pv2-guia .pv2-sobre{margin-top:3rem}
+.pv2-sobre-topo{margin-bottom:1rem}
+.pv2-guia .pv2-sobre-topo h2{margin:0 0 .35rem}
+.pv2-guia .pv2-sobre-topo .pv2-lead{margin:0;color:var(--pv-muted);max-width:46rem}
+.pv2-sobre-item{margin:0 0 .9rem;padding:1.05rem 1.25rem 1.1rem;background:var(--pv-surface);border:1px solid var(--pv-line);border-radius:var(--pv-radius);scroll-margin-top:1rem}
+.pv2-guia .pv2-sobre-item>h3{margin:0 0 .55rem;font-size:1.15rem;color:var(--pv-ink)}
+.pv2-guia .pv2-sobre-item p,.pv2-guia .pv2-sobre-item li{max-width:46rem}
+.pv2-sobre-item>.info-pairs,.pv2-sobre-item>.criteria-grid{margin-bottom:.4rem}
+.pv2-sobre-item.pv2-faq .sei-triage{gap:.5rem}
+@media(max-width:640px){.pv2-sobre-item{padding:.9rem .9rem 1rem}}
+
+/* Treino no simulador e atalhos do "É esta a sua etapa?" */
+.pv2-guia .pv2-treino{margin:.8rem 0 0;padding:.65rem .9rem;border:1px dashed var(--pv-proc);border-radius:var(--pv-radius-sm);background:var(--pv-proc-bg);color:var(--pv-text);max-width:46rem}
+.pv2-guia .pv2-etapa-links{margin:.6rem 0 0;font-size:.95rem}
+@media print{.pv2-treino,.pv2-botao-treino{display:none!important}}
+
+/* Página "Como acompanhar um processo no SEI": exemplo de Lista de Andamentos */
+.pv2-andamentos{margin:1.1rem 0;max-width:46rem}
+.pv2-guia .pv2-andamentos figcaption{margin:0 0 .45rem;font-size:.9rem;color:var(--pv-muted);text-align:left}
+.pv2-andamentos-rolagem{overflow-x:auto;border:1px solid var(--pv-line);border-radius:var(--pv-radius-sm);background:var(--pv-surface)}
+.pv2-andamentos table{width:100%;min-width:30rem;border-collapse:collapse;font-size:.92rem}
+.pv2-andamentos th,.pv2-andamentos td{padding:.5rem .7rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--pv-line);color:var(--pv-text)}
+.pv2-andamentos th{background:var(--pv-accent-soft);color:var(--pv-ink);font-weight:750}
+.pv2-andamentos tbody tr:last-child td{border-bottom:0}
+.pv2-andamentos td:first-child{white-space:nowrap}
+.pv2-andamentos-nota{display:inline-block;margin-left:.35rem;padding:.05rem .45rem;border-radius:999px;background:var(--pv-proc-bg);border:1px solid var(--pv-proc);color:var(--pv-proc-ink);font-size:.76rem;font-weight:750;white-space:nowrap}
+.pv2-acompanhar .pv2-tram-ramos{max-width:46rem}
+@media(max-width:560px){.pv2-andamentos table{min-width:0;font-size:.86rem}.pv2-andamentos th,.pv2-andamentos td{padding:.45rem .5rem}.pv2-andamentos td:first-child{white-space:normal}.pv2-andamentos-nota{display:block;width:fit-content;margin:.3rem 0 0}}
