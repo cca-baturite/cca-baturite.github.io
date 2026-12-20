@@ -1,0 +1,100 @@
+# Guia específico: Reajuste de Matrícula
+# Depois de mudar este arquivo ou o reajuste-matricula.html, gere de novo:
+#     python3 ferramentas/guias-especificos/gerar.py reajuste-matricula
+# A cada semestre: atualize periodo_letivo, [periodo].datas e atualizacao.
+
+arquivo = "sei-reajuste-matricula.html"
+nome = "Reajuste de Matrícula"
+titulo = "Reajuste de Matrícula pelo SEI"
+titulo_pagina = "Reajuste de Matrícula pelo SEI | Guias da CCA"
+descricao = "Passo a passo completo para solicitar o Reajuste de Matrícula pelo SEI, no celular ou no computador: formulário, processo, anexo, assinatura e acompanhamento."
+eyebrow = "Procedimento pelo SEI · Matrícula · Estudantes veteranos"
+lead = "Etapa excepcional para incluir ou excluir disciplinas depois do Pedido, do Ajuste e do Ajuste Extraordinário realizados no Q-Acadêmico."
+atualizacao = "dezembro de 2026"
+periodo_letivo = "2027.1"
+
+# ---- O que vai no SEI
+tipo_processo = "Aluno: Requerimento Geral"
+especificacao = "Reajuste de Matrícula"
+solicito = "Outro"                       # "Outro" ou o nome da opção marcada em Solicito
+solicito_texto = "Reajuste de Matrícula" # o que escrever ao lado de Outro
+modelo_requerimento = """
+Solicito Reajuste de Matrícula para o período letivo {{periodo_letivo}}.
+
+DISCIPLINAS PARA INCLUSÃO
+- [código, nome e turma]
+
+DISCIPLINAS PARA EXCLUSÃO
+- [código, nome e turma, ou "nenhuma"]
+
+JUSTIFICATIVA
+- [explique objetivamente a situação e a necessidade acadêmica]
+"""
+aviso_requerimento = '<div class="callout-warning"><strong>Não deixe o documento principal em branco.</strong> O formulário anexado reforça o pedido, mas não substitui o preenchimento e o salvamento do Requerimento Geral Discente.</div>'
+
+# Passos próprios (escritos em reajuste-matricula.html): antes e depois dos passos comuns
+passos_antes = ["formulario"]
+passos_depois = ["acompanhar"]
+
+# Itens a mais na conferência final (os comuns o gerador já põe)
+conferencia_extra = [
+  "O Formulário de Reajuste informa as disciplinas para incluir e para excluir e a justificativa, e está assinado.",
+  "Guardei o número do processo e o Recibo Eletrônico de Protocolo.",
+]
+
+[[anexos]]
+complemento = "Formulário de Reajuste"
+descricao = "<strong>Formulário de Reajuste</strong>, preenchido e assinado (passo {{passo:formulario}})."
+formato = "se o formulário foi preenchido e assinado eletronicamente, selecione <strong>Nato-digital</strong>. Se foi impresso, assinado à mão e convertido em PDF, selecione <strong>Digitalizado</strong> e, em Conferência, <strong>Cópia simples</strong>."
+
+# ---- Topo da página
+[periodo]
+titulo = "Período do Reajuste {{periodo_letivo}}"
+datas = "4 e 5 de fevereiro de 2027"
+texto = "O Reajuste deve ser protocolado no período definido pelo calendário acadêmico. Solicitações enviadas fora do prazo poderão não ser analisadas. As datas mudam a cada semestre: confira o calendário vigente e os avisos da CCA."
+
+[[botoes]]
+texto = "Baixar Formulário de Reajuste"
+url = "https://bit.ly/form_reajuste"
+principal = true
+
+[[botoes]]
+texto = "Acessar o SEI"
+
+[[resumo]]
+titulo = "Sistema"
+texto = "SEI para Usuários Externos"
+
+[[resumo]]
+titulo = "Análise"
+texto = "Coordenação de Curso"
+
+[[resumo]]
+titulo = "Execução, se deferido"
+texto = "Coordenadoria de Controle Acadêmico – CCA"
+
+# ---- Nomes das fases e títulos que mudam
+
+[titulos]
+anexar = "Anexe o Formulário de Reajuste"
+
+[fases.preparar]
+nome = "Prepare o Reajuste"
+resumo = "Confira o prazo, preencha o formulário e entre no SEI."
+
+[fases.abrir]
+nome = "Abra e preencha o processo"
+resumo = "Crie o processo no SEI e preencha o Requerimento Geral Discente."
+
+[fases.concluir]
+nome = "Anexe e conclua"
+resumo = "Anexe o formulário em PDF, peticione e assine."
+
+[fases.acompanhar]
+nome = "Acompanhe o resultado"
+resumo = "Consulte a tramitação e confirme a execução no Q-Acadêmico."
+
+# ---- Links antigos desta página (já enviados em e-mails): passo → ids extras
+[ancoras]
+"processo-novo" = ["abrir-processo"]
+"peticionar" = ["assinar"]

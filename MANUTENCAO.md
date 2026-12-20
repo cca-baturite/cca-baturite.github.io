@@ -16,10 +16,13 @@ Para saber em que páginas e passos cada captura aparece, rode `python3 ferramen
 detalhado e no resumo visual: mantendo o mesmo nome de arquivo, as duas páginas mudam juntas. Ao trocar uma
 captura, atualize `width`/`height` do `<img>` e revise o `alt` e a legenda.
 
+E também os **guias específicos** (como o Reajuste): eles usam as mesmas telas, escritas uma vez só em
+`ferramentas/guias-especificos/modelo/passos.html`. Ajuste o modelo e gere todas as páginas de novo com
+`python3 ferramentas/guias-especificos/gerar.py` (ver “Guias específicos: o gerador”).
+
 Se a mudança afetar cadastro ou senha, conferir também:
 - `guias/sei-cadastro-inicial.html`
 - `guias/sei-recuperacao-de-senha.html`
-- `guias/sei-reajuste-matricula.html` (usa as mesmas telas de peticionamento)
 - `guias/sei.html`, bloco `#problemas-de-acesso` (triagem de acesso — ver abaixo)
 
 ## Área do SEI (`guias/sei.html`) — novo visual piloto
@@ -209,9 +212,9 @@ O texto dos guias não foi reescrito: as classes antigas do conteúdo (`hero`, `
 ## Solicitações disponíveis e guias específicos (novo visual)
 
 `sei-solicitacoes-disponiveis.html` é o catálogo dos procedimentos. Cada procedimento terá um guia específico
-completo (uma página por procedimento, valendo para celular e computador), montado por um gerador a partir dos
-passos comuns; o primeiro será o Reajuste (em preparação, dez/2026 — até lá, `sei-reajuste-matricula.html` continua
-no visual antigo). O catálogo usa o casco do novo visual (`<body class="pv2 pv2-guia pv2-procedimento">`,
+completo (uma página por procedimento, valendo para celular e computador), montado pelo gerador a partir dos
+passos comuns (ver “Guias específicos: o gerador”, abaixo); o primeiro é o Reajuste (`sei-reajuste-matricula.html`,
+dez/2026). O catálogo usa o casco do novo visual (`<body class="pv2 pv2-guia pv2-procedimento">`,
 `guia-v2.css`, `guia.js`).
 
 - **“Você vai usar: Celular | Computador”** (`.pv2-aparelho`): a escolha fica guardada no aparelho
@@ -229,9 +232,38 @@ no visual antigo). O catálogo usa o casco do novo visual (`<body class="pv2 pv2
 - **Ao publicar um guia específico novo:** no cartão do catálogo, acrescente a etiqueta
   `<span class="pv2-etiqueta is-guia">Guia específico disponível</span>` e troque os dois botões “Como abrir no SEI…”
   por `<a class="button button-primary" href="(guia novo)">Abrir guia específico</a>`. Acrescente o guia ao `busca.json`.
-- **Guias específicos:** cada um terá o passo a passo completo do procedimento (sem mandar o aluno para o guia
+- **Guias específicos:** cada um tem o passo a passo completo do procedimento (sem mandar o aluno para o guia
   geral), com o texto e as imagens do aparelho escolhido em cada passo. Os passos comuns ficam escritos uma vez só
-  no gerador; ver a seção do gerador quando ele for publicado.
+  no gerador (seção seguinte).
+
+## Guias específicos: o gerador (`ferramentas/guias-especificos/`)
+
+As páginas dos guias específicos são **geradas**. Não edite `guias/sei-reajuste-matricula.html` (nem outra página
+gerada; elas trazem um aviso no começo do código): edite a fonte e gere de novo.
+
+- `modelo/passos.html`: os passos comuns (entrar, processo novo, tipo, especificação e cidade, nível de acesso,
+  requerimento, salvar, anexar, peticionar), com as telas dos dois aparelhos. O que é de um aparelho só fica em
+  `<div class="pv2-no-aparelho" data-aparelho="celular|computador">`. **Quando o SEI mudar uma tela, é aqui.**
+- `modelo/problemas.html`: os cartões comuns de “Algo deu errado?” (um aparelho só = `data-aparelho` no `<details>`).
+- `modelo/pagina.html`: o casco da página (cabeçalho, topo, passo a passo, índice, rodapé).
+- `procedimentos/<nome>.toml`: os dados do procedimento — nome, especificação, opção de “Solicito” (`"Outro"` +
+  `solicito_texto`, ou o nome da opção da lista), modelo de texto da especificação detalhada, anexos (complemento,
+  descrição, orientação de formato), período, botões do topo, nomes das fases, passos próprios e links antigos
+  (`[ancoras]`). **Sem `[[anexos]]`, o passo de anexar sai sozinho** e a numeração se ajusta.
+- `procedimentos/<nome>.html`: as partes próprias em HTML — `contexto` (antes dos passos), passos próprios
+  (`passo: chave | Título | fase`), `depois` (depois da conferência), `faq` e `contatos`.
+- Lacunas: `{{chave}}` (valor do .toml), `{{passo:chave}}` (número do passo), `{{#se cond}}…{{/se}}` e
+  `{{#se nao cond}}…{{/se}}` (condições: `anexos`, `um_anexo`, `varios_anexos`, `outro`). O gerador para com erro se
+  faltar um valor, se um passo citado não existir ou se um id se repetir.
+- Gerar: `python3 ferramentas/guias-especificos/gerar.py` (todas) ou `… gerar.py reajuste-matricula`. Precisa de
+  Python 3.11 ou mais novo, sem instalar nada. **Antes de publicar:** `python3 ferramentas/guias-especificos/gerar.py
+  --conferir` (diz se alguma página gerada ficou desatualizada) e `python3 ferramentas/conferir_links.py`.
+- Cada passo tem `#passo-N` e também `#<chave>` (ex.: `#requerimento`, `#anexar`); os nomes antigos de cada página
+  ficam em `[ancoras]` do .toml (no Reajuste: `#abrir-processo`, `#assinar`). As fases têm `#fase-1`…`#fase-4`.
+- **Novo procedimento:** copie `reajuste-matricula.toml` e `.html` com o nome novo, troque os dados e as partes
+  próprias, gere, confira a página e, no catálogo, marque “Guia específico disponível” (seção anterior).
+- Os guias gerais (`sei-abrir-solicitacao-*`) ainda são escritos à mão: ao mudar um passo comum, mude nos dois
+  lugares (ou, numa próxima etapa, passe os guias gerais também para o gerador).
 
 ## Quando o Q-Acadêmico mudar (emissão de documentos)
 
@@ -280,8 +312,9 @@ Confira se continuam 3 páginas e salve com o mesmo nome, para não quebrar os b
 
 - [ ] Atualizar/remover o destaque temporário do Reajuste na `guias/index.html`
       (bloco `.temporary-reajuste-highlight` — há comentário no CSS indicando o trecho).
-- [ ] Conferir as datas citadas em `guias/sei-reajuste-matricula.html` (no `#periodo` e o semestre dos dois
-      exemplos de texto: “turma 2027.1.X” e “período letivo 2027.1”).
+- [ ] Atualizar o Reajuste em `ferramentas/guias-especificos/procedimentos/reajuste-matricula.toml`
+      (`periodo_letivo`, `[periodo].datas` e `atualizacao`; os exemplos de texto usam `periodo_letivo`) e gerar
+      a página de novo.
 - [ ] Revisar os links dos formulários (bit.ly) — testar se ainda apontam para o destino certo.
 - [ ] Atualizar a linha "Última atualização: ..." no rodapé e nas notas das páginas alteradas.
 

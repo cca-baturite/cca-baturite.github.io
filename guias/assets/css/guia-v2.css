@@ -325,3 +325,22 @@ html[data-aparelho] .pv2-procedimento .info-pairs:has(>[data-aparelho]){grid-tem
 .pv2-guia .pv2-cartao-simples h3{margin:.2rem 0 .3rem;font-size:1.05rem}
 @media print{.pv2-aparelho,.pv2-categorias,.pv2-catalogo-intro .pv2-indice-busca{display:none!important}.pv2-pedido[hidden],.pv2-categoria[hidden]{display:block!important}}
 .pv2-catalogo-intro .pv2-indice-contagem:empty{display:none}
+
+/* ---------- Guias específicos gerados (body.pv2-especifico; ferramentas/guias-especificos/) ----------
+   Uma página por procedimento para os dois aparelhos: o que é de um aparelho fica em .pv2-no-aparelho
+   com data-aparelho. Com JavaScript aparece só o do aparelho escolhido; sem ele, os dois, com o rótulo. */
+.pv2-especifico .pv2-ap-rotulo{margin:1.1rem 0 .4rem;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--pv-muted)}
+html[data-aparelho] .pv2-especifico .pv2-ap-rotulo{display:none}
+.pv2-especifico [data-aparelho="celular"] figure img{max-width:min(100%,21rem)}
+.pv2-especifico .pv2-no-aparelho>figure:first-child,.pv2-especifico .pv2-no-aparelho>.pv2-ap-rotulo+figure{margin-top:.6rem}
+.pv2-especifico .pv2-passos-intro{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin:0 0 .4rem}
+.pv2-especifico .pv2-aparelho-sem-js{margin:0;color:var(--pv-muted);font-size:.95rem}
+html.js .pv2-especifico .pv2-aparelho-sem-js{display:none}
+.pv2-especifico .pv2-periodo{margin:1rem 0 .2rem;padding:.9rem 1.1rem;max-width:46rem;border:1px solid var(--pv-line-strong);border-left:5px solid var(--pv-accent);border-radius:var(--pv-radius-sm);background:var(--pv-surface);scroll-margin-top:1rem}
+.pv2-especifico .pv2-periodo p{margin:0;max-width:none}
+.pv2-especifico .pv2-periodo .pv2-periodo-titulo{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--pv-accent-ink)}
+.pv2-especifico .pv2-periodo .pv2-periodo-datas{margin:.15rem 0 .35rem;font-size:1.35rem;font-weight:780;line-height:1.25;color:var(--pv-ink)}
+.pv2-especifico .pv2-periodo p:last-child{color:var(--pv-muted);font-size:.93rem}
+.pv2-especifico .pv2-formato-anexo{max-width:46rem}
+.pv2-especifico .pv2-passo .hero-actions{margin:.8rem 0 1rem}
+.pv2-especifico .pv2-passo h4{margin-top:1.6rem}

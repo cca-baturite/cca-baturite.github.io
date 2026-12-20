@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- {{aviso_gerado}} -->
+<meta charset="utf-8"/>
+<meta name="color-scheme" content="light dark"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="{{descricao}}" name="description"/>
+<title>{{titulo_pagina}}</title>
+<link as="font" crossorigin href="assets/fonts/InterVariable.woff2" rel="preload" type="font/woff2"/>
+<link href="assets/brand/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="assets/brand/favicon-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="assets/brand/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="pt_BR" property="og:locale"/>
+<meta content="Guias da CCA | IFCE Campus Baturité" property="og:site_name"/>
+<meta content="{{titulo_pagina}}" property="og:title"/>
+<meta content="{{descricao}}" property="og:description"/>
+<meta content="https://cca-baturite.github.io/guias/{{arquivo}}" property="og:url"/>
+<meta content="https://cca-baturite.github.io/guias/assets/brand/og-image.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<script>
+/* Preferências guardadas neste aparelho (antes do CSS, para a página já abrir do jeito escolhido):
+   tema (auto/claro/escuro), tamanho do texto, nos guias, como mostrar os passos e, nas páginas com
+   "Você vai usar: Celular | Computador", o aparelho (padrão pela largura da tela). */
+(function(d,w){var h=d.documentElement;h.classList.add('js');
+function g(k){try{return w.localStorage.getItem('guias-cca:'+k);}catch(e){return null;}}
+function mq(q){return !!(w.matchMedia&&w.matchMedia(q).matches);}
+var t=g('tema');if(t!=='claro'&&t!=='escuro')t='auto';h.setAttribute('data-tema-pref',t);
+h.setAttribute('data-tema',t==='escuro'||(t==='auto'&&mq('(prefers-color-scheme: dark)'))?'escuro':'claro');
+var x=g('texto');if(x==='grande'||x==='muito-grande')h.setAttribute('data-texto',x);
+var m=g('passos-mostrar');if(m!=='tudo'&&m!=='partes')m=mq('(min-width: 960px)')?'tudo':'partes';h.setAttribute('data-passos',m);
+var a=g('aparelho');if(a!=='celular'&&a!=='computador')a=mq('(min-width: 960px)')?'computador':'celular';h.setAttribute('data-aparelho',a);
+})(document,window);
+</script>
+<link href="assets/css/sei-triagem.css" rel="stylesheet"/>
+<link href="assets/css/portal-v2.css" rel="stylesheet"/>
+<link href="assets/css/guia-v2.css" rel="stylesheet"/>
+</head>
+<body class="pv2 pv2-guia pv2-procedimento pv2-especifico">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header class="pv2-header"><div class="pv2-wrap pv2-header-in">
+<a aria-label="Página inicial dos Guias da CCA" class="pv2-brand" href="index.html"><img alt="" height="40" src="assets/brand/favicon-192.png" width="40"/><span><strong>Guias da CCA</strong><span>IFCE Campus Baturité</span></span></a>
+<nav aria-label="Navegação principal" class="pv2-nav"><a href="index.html">Início</a><a href="q-academico.html">Q-Acadêmico</a><a aria-current="location" href="sei.html">SEI</a><a href="suapedu.html">SuapEdu</a><a href="o-que-vem-por-ai.html">Em breve</a></nav>
+</div></header>
+<main class="pv2-wrap pv2-main" id="conteudo">
+<nav aria-label="Caminho da página" class="pv2-crumb"><ol><li><a href="index.html">Guias</a></li><li><a href="sei.html">SEI</a></li><li><a href="sei-solicitacoes-disponiveis.html">Solicitações disponíveis</a></li><li aria-current="page">{{nome}}</li></ol></nav>
+<section class="hero"><p class="eyebrow">{{eyebrow}}</p><h1>{{titulo}}</h1><p class="lead">{{lead}}</p>{{periodo_html}}<div class="hero-actions">{{botoes_html}}</div><p class="pv2-hero-links">Ainda não consegue entrar no SEI? <a href="sei.html#perguntas">Veja qual é a sua situação</a>.</p>{{resumo_html}}</section>
+
+<section class="article-section pv2-fases" id="fases-do-guia"><h2>Como o guia está organizado</h2><p>Os {{total_passos}} passos estão agrupados em {{total_fases}} fases. Siga na ordem.</p><ol class="pv2-fases-lista">{{fases_html}}</ol></section>
+{{contexto}}
+<div class="image-zoom-help"><span aria-hidden="true">🔍</span><div><strong>As imagens já estão ajustadas para leitura.</strong> Se precisar ver algum detalhe, toque ou clique na imagem para ampliá-la. Os nomes, números e dados das telas são fictícios.</div></div>
+<div aria-labelledby="t-passos" class="pv2-passos" id="passos" role="region"><div class="pv2-comece-topo"><h2 id="t-passos">Passo a passo</h2><div aria-labelledby="pv2-rot-mostrar" class="pv2-mostrar pv2-js-only" role="group"><span id="pv2-rot-mostrar">Mostrar:</span><span class="pv2-mostrar-botoes"><button data-modo="tudo" type="button">Tudo de uma vez</button><button data-modo="partes" type="button">Uma parte por vez</button></span></div></div><div class="pv2-passos-intro"><div aria-labelledby="pv2-rot-aparelho" class="pv2-aparelho pv2-js-only" role="group"><span id="pv2-rot-aparelho">Você vai usar:</span><span class="pv2-seg"><button data-aparelho-escolha="celular" type="button">Celular</button><button data-aparelho-escolha="computador" type="button">Computador</button></span></div><p class="pv2-aparelho-sem-js">Os passos mostram as telas do celular e do computador. Siga as do aparelho que você vai usar.</p></div>
+{{passos_html}}
+</div>{{conferencia_html}}
+{{depois}}
+<section class="article-section pv2-problemas" data-fim-texto="os problemas mais comuns" id="problemas"><p class="eyebrow">Problemas comuns</p><h2>Algo deu errado?</h2><p class="pv2-lead">Escolha o que aconteceu. Abra um item para ver o que fazer.</p><div class="sei-triage">{{problemas_html}}</div></section>
+{{faq}}
+<div class="pv2-cartao-final">{{contatos}}<p class="meta pv2-atualizacao">Última atualização: {{atualizacao}}.</p></div>
+
+<nav aria-labelledby="t-indice" class="pv2-block pv2-indice pv2-indice-guia" id="indice"><h2 id="t-indice">Índice desta página</h2><div class="pv2-indice-aberto"><div class="pv2-indice-grupos">{{indice_html}}</div></div></nav></main>
+<footer class="pv2-footer"><div class="pv2-wrap pv2-footer-in"><div><strong>Coordenadoria de Controle Acadêmico – CCA</strong><br/>IFCE Campus Baturité · <a href="mailto:cca.baturite@ifce.edu.br">cca.baturite@ifce.edu.br</a></div><div>Desenvolvido e mantido pela CCA.<br/>Estatísticas de acesso são utilizadas para aprimorar o conteúdo.</div></div></footer>
+<script src="assets/js/busca.js"></script>
+<script src="assets/js/acessibilidade.js"></script>
+<script src="assets/js/guia.js"></script>
+<script data-goatcounter="https://cca-baturite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
