@@ -34,7 +34,6 @@
 
 <!-- passo: tipo-processo | Escolha “{{tipo_processo}}” | abrir -->
 <p>Na lista de tipos de processo, escolha <strong>{{tipo_processo}}</strong>.</p>
-<div class="field-grid"><div class="field-card"><strong>Tipo de processo</strong>{{tipo_processo}}</div></div>
 <div class="pv2-no-aparelho" data-aparelho="celular"><p class="pv2-ap-rotulo">No celular</p>
 <figure><a aria-label="Ampliar imagem" class="image-zoom-trigger" href="assets/sei/media/sei-cel-03-tipo-processo.webp"><img alt="Lista de tipos de processo com Aluno: Requerimento Geral destacado." decoding="async" height="966" loading="lazy" src="assets/sei/media/sei-cel-03-tipo-processo.webp" width="540"/></a><figcaption>Selecione Aluno: Requerimento Geral.</figcaption></figure>
 </div>
@@ -44,7 +43,6 @@
 
 <!-- passo: especificacao | Preencha a especificação e a cidade | abrir -->
 <p>No campo <strong>Especificação</strong>, escreva <strong>{{especificacao}}</strong>. Em <strong>Cidade</strong>, selecione <strong>Baturité</strong>: é a cidade onde o campus fica, não a cidade onde você mora.</p>
-<div class="field-grid"><div class="field-card"><strong>Especificação</strong>{{especificacao}}</div><div class="field-card"><strong>Cidade</strong>Baturité</div></div>
 <p>Escreva só o nome do procedimento. Os detalhes do pedido vão depois, no Requerimento Geral Discente (passo {{passo:requerimento}}).</p>
 <div class="pv2-no-aparelho" data-aparelho="celular"><p class="pv2-ap-rotulo">No celular</p>
 <figure><a aria-label="Ampliar imagem" class="image-zoom-trigger" href="assets/sei/media/sei-cel-04-formulario.webp"><img alt="Formulário de Peticionamento com o campo Especificação vazio e destacado." decoding="async" height="726" loading="lazy" src="assets/sei/media/sei-cel-04-formulario.webp" width="540"/></a><figcaption>No campo Especificação, escreva {{especificacao}}.</figcaption></figure>
@@ -59,7 +57,6 @@
 
 <!-- passo: nivel-acesso | Defina o nível de acesso do documento principal | abrir -->
 <p>Na seção do documento principal, o nível de acesso vem antes do requerimento. Em <strong>Nível de Acesso</strong>, selecione <strong>Restrito</strong>. Em <strong>Hipótese Legal</strong>, selecione <strong>Informação Pessoal (Art. 31 da Lei nº 12.527/2011)</strong>.</p>
-<div class="field-grid"><div class="field-card"><strong>Nível de Acesso</strong>Restrito</div><div class="field-card"><strong>Hipótese Legal</strong>Informação Pessoal</div></div>
 <div class="pv2-no-aparelho" data-aparelho="celular"><p class="pv2-ap-rotulo">No celular</p>
 <figure><a aria-label="Ampliar imagem" class="image-zoom-trigger" href="assets/sei/media/sei-cel-05-nivel-vazio.webp"><img alt="Seção Documento Principal com o campo Nível de Acesso vazio e destacado, acima do Requerimento Geral Discente." decoding="async" height="646" loading="lazy" src="assets/sei/media/sei-cel-05-nivel-vazio.webp" width="540"/></a><figcaption>No documento principal, o Nível de Acesso aparece antes do requerimento.</figcaption></figure>
 <figure><a aria-label="Ampliar imagem" class="image-zoom-trigger" href="assets/sei/media/sei-cel-05-nivel-de-acesso.webp"><img alt="Lista Nível de Acesso aberta com Restrito destacado." decoding="async" height="568" loading="lazy" src="assets/sei/media/sei-cel-05-nivel-de-acesso.webp" width="540"/></a><figcaption>Selecione Restrito.</figcaption></figure>
@@ -97,14 +94,13 @@
 </div>
 <h4>Solicito</h4>
 {{#se outro}}<p>Em <strong>Solicito</strong>, marque <strong>Outro</strong> e escreva <strong>{{solicito_texto}}</strong>.</p>
-<div class="field-grid"><div class="field-card"><strong>Solicito</strong>Outro: {{solicito_texto}}</div></div>
 <div class="pv2-no-aparelho" data-aparelho="celular"><p class="pv2-ap-rotulo">No celular</p>
 <figure><a aria-label="Ampliar imagem" class="image-zoom-trigger" href="assets/sei/media/sei-cel-06-solicito-outro.webp"><img alt="Área Solicito com Outro marcado e o nome do procedimento escrito, destacado." decoding="async" height="290" loading="lazy" src="assets/sei/media/sei-cel-06-solicito-outro.webp" width="540"/></a><figcaption>Marque Outro e escreva {{solicito_texto}}.</figcaption></figure>
 </div>
 <div class="pv2-no-aparelho" data-aparelho="computador"><p class="pv2-ap-rotulo">No computador</p>
 <figure><a aria-label="Ampliar imagem" class="image-zoom-trigger" href="assets/sei/media/sei-pc-06-solicito-outro.webp"><img alt="Área Solicito com a opção Outro marcada e o nome do procedimento escrito, destacada." decoding="async" height="270" loading="lazy" src="assets/sei/media/sei-pc-06-solicito-outro.webp" width="910"/></a><figcaption>Marque Outro e escreva {{solicito_texto}}.</figcaption></figure>
 </div>{{/se}}{{#se nao outro}}<p>Em <strong>Solicito</strong>, marque <strong>{{solicito}}</strong>.</p>
-<div class="field-grid"><div class="field-card"><strong>Solicito</strong>{{solicito}}</div></div>{{/se}}
+{{/se}}
 <h4>Especificação detalhada da solicitação</h4>
 <p>No último campo, escreva o pedido com o que a análise precisa. Copie o modelo abaixo e troque o que está entre colchetes.</p>
 {{modelo_requerimento_html}}

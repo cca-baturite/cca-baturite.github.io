@@ -1,0 +1,338 @@
+{
+ "sei-pc-04-especificacao-cidade.webp": {
+  "largura": 860,
+  "altura": 295,
+  "campos": [
+   {
+    "valor": "especificacao",
+    "alinha": "esquerda",
+    "prefixo": "",
+    "x": 46,
+    "x1": 226,
+    "base": 111,
+    "fs": 17.25,
+    "fonte": "sans",
+    "peso": 400,
+    "cor": "#2c2e2d",
+    "fundo": "#ffffff",
+    "aparelho": "computador",
+    "nota": 1.0
+   }
+  ]
+ },
+ "sei-cel-04-especificacao-cidade.webp": {
+  "largura": 540,
+  "altura": 726,
+  "campos": [
+   {
+    "valor": "especificacao",
+    "alinha": "esquerda",
+    "prefixo": "",
+    "x": 57,
+    "x1": 238,
+    "base": 528,
+    "fs": 17.25,
+    "fonte": "sans",
+    "peso": 400,
+    "cor": "#1f2020",
+    "fundo": "#ffffff",
+    "aparelho": "celular",
+    "nota": 1.0
+   }
+  ]
+ },
+ "sei-pc-06-solicito-outro.webp": {
+  "largura": 910,
+  "altura": 270,
+  "campos": [
+   {
+    "valor": "solicito",
+    "alinha": "esquerda",
+    "prefixo": "",
+    "x": 562,
+    "x1": 759,
+    "base": 234,
+    "fs": 19.5,
+    "fonte": "serif",
+    "peso": 700,
+    "cor": "#c45e16",
+    "fundo": "#ffffff",
+    "aparelho": "computador",
+    "nota": 1.0
+   }
+  ]
+ },
+ "sei-pc-06-especificacao-detalhada.webp": {
+  "largura": 910,
+  "altura": 365,
+  "campos": [
+   {
+    "valor": "solicito",
+    "alinha": "esquerda",
+    "prefixo": "",
+    "x": 562,
+    "x1": 759,
+    "base": 234,
+    "fs": 19.5,
+    "fonte": "serif",
+    "peso": 700,
+    "cor": "#c45e16",
+    "fundo": "#ffffff",
+    "aparelho": "computador",
+    "nota": 0.999
+   }
+  ]
+ },
+ "sei-cel-06-solicito-outro.webp": {
+  "largura": 540,
+  "altura": 290,
+  "campos": [
+   {
+    "valor": "solicito",
+    "alinha": "esquerda",
+    "prefixo": "",
+    "x": 214,
+    "x1": 448,
+    "base": 245,
+    "fs": 22.75,
+    "fonte": "serif",
+    "peso": 700,
+    "cor": "#b05c1e",
+    "fundo": "#fefffe",
+    "aparelho": "celular",
+    "nota": 1.0
+   }
+  ]
+ },
+ "sei-pc-09-complemento.webp": {
+  "largura": 860,
+  "altura": 330,
+  "campos": [
+   {
+    "valor": "complemento",
+    "alinha": "esquerda",
+    "prefixo": "",
+    "x": 382,
+    "x1": 542,
+    "base": 110,
+    "fs": 17.25,
+    "fonte": "sans",
+    "peso": 400,
+    "cor": "#2c2e2d",
+    "fundo": "#ffffff",
+    "aparelho": "computador",
+    "nota": 0.99
+   }
+  ]
+ },
+ "sei-pc-09-nivel-hipotese-anexo.webp": {
+  "largura": 860,
+  "altura": 320,
+  "campos": [
+   {
+    "valor": "complemento",
+    "alinha": "esquerda",
+    "prefixo": "",
+    "x": 382,
+    "x1": 542,
+    "base": 107,
+    "fs": 17.25,
+    "fonte": "sans",
+    "peso": 400,
+    "cor": "#2c2e2d",
+    "fundo": "#ffffff",
+    "aparelho": "computador",
+    "nota": 0.99
+   }
+  ]
+ },
+ "sei-pc-09-conferencia.webp": {
+  "largura": 860,
+  "altura": 520,
+  "campos": [
+   {
+    "valor": "complemento",
+    "alinha": "esquerda",
+    "prefixo": "",
+    "x": 382,
+    "x1": 542,
+    "base": 107,
+    "fs": 17.25,
+    "fonte": "sans",
+    "peso": 400,
+    "cor": "#2c2e2d",
+    "fundo": "#ffffff",
+    "aparelho": "computador",
+    "nota": 0.99
+   }
+  ]
+ },
+ "sei-pc-09-campos-conferidos.webp": {
+  "largura": 860,
+  "altura": 440,
+  "campos": [
+   {
+    "valor": "complemento",
+    "alinha": "esquerda",
+    "prefixo": "",
+    "x": 382,
+    "x1": 542,
+    "base": 107,
+    "fs": 17.25,
+    "fonte": "sans",
+    "peso": 400,
+    "cor": "#2c2e2d",
+    "fundo": "#ffffff",
+    "aparelho": "computador",
+    "nota": 0.99
+   }
+  ]
+ },
+ "sei-pc-09-arquivo-adicionar.webp": {
+  "largura": 860,
+  "altura": 520,
+  "campos": [
+   {
+    "valor": "complemento",
+    "alinha": "esquerda",
+    "prefixo": "",
+    "x": 382,
+    "x1": 542,
+    "base": 107,
+    "fs": 17.25,
+    "fonte": "sans",
+    "peso": 400,
+    "cor": "#2c2e2d",
+    "fundo": "#ffffff",
+    "aparelho": "computador",
+    "nota": 0.99
+   }
+  ]
+ },
+ "sei-cel-09-complemento.webp": {
+  "largura": 540,
+  "altura": 460,
+  "campos": [
+   {
+    "valor": "complemento",
+    "alinha": "esquerda",
+    "prefixo": "",
+    "x": 76,
+    "x1": 238,
+    "base": 240,
+    "fs": 17.25,
+    "fonte": "sans",
+    "peso": 400,
+    "cor": "#1c1e1d",
+    "fundo": "#ffffff",
+    "aparelho": "celular",
+    "nota": 1.0
+   }
+  ]
+ },
+ "sei-cel-09-nivel-hipotese-anexo.webp": {
+  "largura": 540,
+  "altura": 460,
+  "campos": [
+   {
+    "valor": "complemento",
+    "alinha": "esquerda",
+    "prefixo": "",
+    "x": 76,
+    "x1": 238,
+    "base": 229,
+    "fs": 17.25,
+    "fonte": "sans",
+    "peso": 400,
+    "cor": "#1c1e1d",
+    "fundo": "#ffffff",
+    "aparelho": "celular",
+    "nota": 0.889
+   }
+  ]
+ },
+ "sei-cel-09-digitalizado-conferencia.webp": {
+  "largura": 540,
+  "altura": 640,
+  "campos": [
+   {
+    "valor": "complemento",
+    "alinha": "esquerda",
+    "prefixo": "",
+    "x": 76,
+    "x1": 238,
+    "base": 218,
+    "fs": 17.25,
+    "fonte": "sans",
+    "peso": 400,
+    "cor": "#1c1e1d",
+    "fundo": "#ffffff",
+    "aparelho": "celular",
+    "nota": 0.991
+   }
+  ]
+ },
+ "sei-cel-09-campos-conferidos.webp": {
+  "largura": 540,
+  "altura": 760,
+  "campos": [
+   {
+    "valor": "complemento",
+    "alinha": "esquerda",
+    "prefixo": "",
+    "x": 76,
+    "x1": 238,
+    "base": 212,
+    "fs": 17.25,
+    "fonte": "sans",
+    "peso": 400,
+    "cor": "#1c1e1d",
+    "fundo": "#ffffff",
+    "aparelho": "celular",
+    "nota": 0.888
+   }
+  ]
+ },
+ "sei-cel-09-arquivo-adicionar.webp": {
+  "largura": 540,
+  "altura": 728,
+  "campos": [
+   {
+    "valor": "complemento",
+    "alinha": "esquerda",
+    "prefixo": "",
+    "x": 76,
+    "x1": 238,
+    "base": 213,
+    "fs": 17.25,
+    "fonte": "sans",
+    "peso": 400,
+    "cor": "#1c1e1d",
+    "fundo": "#ffffff",
+    "aparelho": "celular",
+    "nota": 0.891
+   }
+  ]
+ },
+ "sei-pc-09-tabela-um-documento.webp": {
+  "largura": 1055,
+  "altura": 135,
+  "campos": [
+   {
+    "valor": "complemento",
+    "alinha": "centro",
+    "prefixo": "Anexo ",
+    "x": 486,
+    "x1": 702,
+    "base": 99,
+    "fs": 17.25,
+    "fonte": "sans",
+    "peso": 400,
+    "cor": "#060a00",
+    "fundo": "#fdfebf",
+    "aparelho": "computador",
+    "nota": 1.0
+   }
+  ]
+ }
+}

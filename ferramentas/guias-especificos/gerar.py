@@ -25,8 +25,13 @@ Sintaxe dos modelos
 - <!-- parte: nome -->                  começa uma parte do .html do procedimento.
 - <!-- problema: condição -->           (modelo/problemas.html) começa um cartão; "sempre" ou uma condição.
 Valores calculados: modelo_requerimento_html, campos_anexos, lista_anexos, anexo_unico, total_passos.
+Partes do .html do procedimento: destaque (logo depois do topo, ex.: "É esta a sua etapa?"), contexto, passos
+próprios, depois, faq, contatos.
+Telas com o valor escrito por cima: as capturas listadas em modelo/campos.json (gerado por medir_campos.py)
+recebem, sobre o texto neutro, a especificação, o "Outro" do Solicito e o complemento do anexo.
 """
 import html
+import json
 import re
 import sys
 import tomllib
@@ -128,11 +133,6 @@ def link(texto, url, classe='', externo=None):
     return f'<a{cls} href="{url}">{texto}</a>'
 
 
-def campos(pares):
-    return ('<div class="field-grid">' +
-            ''.join(f'<div class="field-card"><strong>{a}</strong>{b}</div>' for a, b in pares) + '</div>')
-
-
 def caixa_copia(texto, rotulo='Copiar modelo'):
     return (f'<div class="copy-box"><pre>{esc(texto)}</pre><div class="copy-actions">'
             f'<button class="copy-button" data-copy="{esc(texto)}" type="button">{rotulo}</button></div></div>')
@@ -151,14 +151,78 @@ def calculados(p):
     ctx['modelo_requerimento_html'] = caixa_copia(modelo) if modelo else ''
     ctx['lista_anexos'] = ('<ul class="checklist">' + ''.join(f'<li>{a["descricao"]}</li>' for a in anexos) + '</ul>') if anexos else ''
     ctx['anexo_unico'] = anexos[0]['complemento'] if len(anexos) == 1 else ''
-    blocos_anexo = []
-    for a in anexos:
-        bloco = campos([('Complemento do Tipo de Documento', a['complemento'])])
-        if a.get('formato'):
-            bloco += f'<p class="pv2-formato-anexo"><strong>Formato:</strong> {a["formato"]}</p>'
-        blocos_anexo.append(bloco)
-    ctx['campos_anexos'] = ''.join(blocos_anexo)
+    ctx['campos_anexos'] = ''.join(
+        f'<p class="pv2-formato-anexo"><strong>Formato {"do " + a["complemento"] if len(anexos) > 1 else "do arquivo"}:</strong> '
+        f'{a["formato"]}</p>' for a in anexos if a.get('formato'))
     return ctx
+
+
+# ---------------------------------------------------------------- telas com o valor escrito por cima
+ICONES = {
+    'pessoas': '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.4.2 4 1.8 4.5 4.3"/>',
+    'calendario': '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>',
+    'documento': '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 15.5h6"/>',
+    'analise': '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>',
+}
+
+
+def icone(nome):
+    return ('<svg aria-hidden="true" class="pv2-icone" fill="none" stroke="currentColor" stroke-linecap="round" '
+            f'stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">{ICONES[nome]}</svg>')
+
+
+def telas_vivas(trecho, ctx):
+    """Nas capturas medidas em modelo/campos.json, escreve por cima do texto neutro ("Nome do procedimento",
+    "Nome do documento") o valor deste procedimento. A imagem continua a mesma para todos os guias."""
+    medidas = json.loads((PASTA / 'modelo' / 'campos.json').read_text(encoding='utf-8'))
+    valores = {'especificacao': ctx.get('especificacao', ''),
+               'solicito': ctx['solicito_texto'] if ctx['outro'] else '',
+               'complemento': ctx['anexo_unico']}
+
+    def troca(m):
+        img = m.group(0)
+        nome = re.search(r'src="assets/sei/media/([^"]+)"', img).group(1)
+        med = medidas.get(nome)
+        if not med:
+            return img
+        W, H = med['largura'], med['altura']
+        spans = []
+        for c in med['campos']:
+            valor = valores.get(c['valor'], '')
+            if not valor:
+                continue
+            fs, base = c['fs'], c['base']
+            subida = 0.835 if c['fonte'] == 'serif' else 0.845  # da linha de base ao topo da caixa (line-height 1)
+            if c['alinha'] == 'centro':
+                esquerda, largura = (c['x'] + c['x1']) / 2, c['x1'] - c['x'] + 0.3 * fs
+            else:
+                esquerda, largura = c['x'] - 0.06 * fs, c['x1'] - c['x'] + 0.2 * fs
+            classes = ['pv2-campo', f'pv2-campo-{c["fonte"]}', f'pv2-campo-{c["aparelho"]}']
+            if c['alinha'] == 'centro':
+                classes.append('pv2-campo-centro')
+            estilo = (f'--x:{esquerda / W * 100:.3f}%;--y:{(base - subida * fs) / H * 100:.3f}%;'
+                      f'--w:{largura / W * 100:.3f}%;--fs:{fs / W * 100:.4f}cqw;--cor:{c["cor"]};--fundo:{c["fundo"]}')
+            spans.append(f'<span aria-hidden="true" class="{" ".join(classes)}" style="{estilo}">'
+                         f'{esc(c["prefixo"] + valor)}</span>')
+            if len(valor) > 45:
+                print(f'aviso: "{valor}" é longo e pode passar da borda do campo em {nome}')
+        if not spans:
+            return img
+        return f'<span class="pv2-tela-viva" style="--larg:{W}px">{img}{"".join(spans)}</span>'
+    return re.sub(r'<img [^>]*src="assets/sei/media/[^"]+"[^>]*/>', troca, trecho)
+
+
+def ficha_html(itens, ctx):
+    if not itens:
+        return ''
+    partes = []
+    for f in itens:
+        ident = f' id="{f["id"]}"' if f.get('id') else ''
+        nota = f'<span class="pv2-ficha-nota">{preenche(f["nota"], ctx)}</span>' if f.get('nota') else ''
+        partes.append(f'<div class="pv2-ficha-item"{ident}><dt>{icone(f.get("icone", "documento"))}'
+                      f'{preenche(f["titulo"], ctx)}</dt><dd>{preenche(f["texto"], ctx)}{nota}</dd></div>')
+    return '<dl class="pv2-ficha">' + ''.join(partes) + '</dl>'
+
 
 
 # ---------------------------------------------------------------- página
@@ -250,27 +314,22 @@ def gera(nome):
     cartoes += [preenche(corpo, ctx, numeros) for arg, corpo in proprio['problema'] if arg == 'sempre' or condicao(arg, ctx)]
 
     partes = {k: preenche(v, ctx, numeros) for k, v in proprio['parte'].items()}
+    html_passos = [telas_vivas(h, ctx) for h in html_passos]
+    cartoes = [telas_vivas(c, ctx) for c in cartoes]
 
     # ----- topo
     botoes = ''.join(link(preenche(b['texto'], ctx), b.get('url', SEI_URL),
                           'button button-primary' if b.get('principal') else 'button button-secondary')
                      for b in p.get('botoes', []))
-    per = p.get('periodo')
-    periodo = ''
-    if per:
-        periodo = (f'<div class="pv2-periodo" id="periodo"><p class="pv2-periodo-titulo">{preenche(per["titulo"], ctx)}</p>'
-                   f'<p class="pv2-periodo-datas">{per["datas"]}</p><p>{preenche(per.get("texto", ""), ctx)}</p></div>')
-    resumo = ''
-    if p.get('resumo'):
-        resumo = '<div class="quick-grid">' + ''.join(
-            f'<div class="quick-item"><strong>{r["titulo"]}</strong><span>{r["texto"]}</span></div>' for r in p['resumo']) + '</div>'
+    ficha = ficha_html(p.get('ficha', []), ctx)
 
     # ----- índice
     def secoes(trecho):
         return re.findall(r'<section[^>]*\bid="([^"]+)"[^>]*>\s*(?:<p class="eyebrow">[^<]*</p>)?\s*<h2[^>]*>(.*?)</h2>', trecho, re.S)
     def li(href, texto, extra=''):
         return f'<li{extra}><a href="#{href}">{re.sub(r"<[^>]+>", "", texto)}</a></li>'
-    comece = ([li('periodo', preenche(per['titulo'], ctx))] if per else [])
+    comece = [li(f['id'], preenche(f['titulo'], ctx)) for f in p.get('ficha', []) if f.get('id')]
+    comece += [li(i, t) for i, t in secoes(partes.get('destaque', ''))]
     comece += [li(i, t) for i, t in secoes(partes.get('contexto', ''))]
     comece += [li(f'fase-{i}', f'Fase {i}: {nome_fase[f][0]}') for i, f in enumerate(fases_usadas, start=1)]
     lista_passos = [li(f'passo-{i}', f'Passo {i}: {t}') for i, (_k, t, _f, _c) in enumerate(passos, start=1)]
@@ -288,13 +347,13 @@ def gera(nome):
 
     pagina_ctx = dict(ctx)
     pagina_ctx.update(
-        periodo_html=periodo, botoes_html=botoes, resumo_html=resumo, fases_html=fases_html,
-        contexto=partes.get('contexto', ''), passos_html='\n'.join(html_passos), conferencia_html=conferencia,
+        ficha_html=ficha, botoes_html=botoes, fases_html=fases_html, icone_procedimento=icone('documento'),
+        destaque=partes.get('destaque', ''), contexto=partes.get('contexto', ''), passos_html='\n'.join(html_passos), conferencia_html=conferencia,
         depois=partes.get('depois', ''), problemas_html='\n'.join(cartoes), faq=partes.get('faq', ''),
         contatos=partes.get('contatos', ''), indice_html=indice, total_fases=len(fases_usadas),
         aviso_gerado='Página gerada por ferramentas/guias-especificos/gerar.py a partir de procedimentos/' + nome +
                      '.toml e .html e do modelo comum. Não edite aqui: edite a fonte e gere de novo.')
-    for chave in ('titulo', 'titulo_pagina', 'descricao', 'eyebrow', 'lead', 'atualizacao', 'arquivo', 'nome'):
+    for chave in ('titulo', 'titulo_pagina', 'descricao', 'lead', 'atualizacao', 'arquivo', 'nome'):
         if chave not in pagina_ctx:
             raise Erro(f'falta {chave!r} em {dados_toml.name}')
     modelo = (PASTA / 'modelo' / 'pagina.html').read_text(encoding='utf-8')

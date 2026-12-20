@@ -260,6 +260,23 @@ gerada; elas trazem um aviso no começo do código): edite a fonte e gere de nov
   --conferir` (diz se alguma página gerada ficou desatualizada) e `python3 ferramentas/conferir_links.py`.
 - Cada passo tem `#passo-N` e também `#<chave>` (ex.: `#requerimento`, `#anexar`); os nomes antigos de cada página
   ficam em `[ancoras]` do .toml (no Reajuste: `#abrir-processo`, `#assinar`). As fases têm `#fase-1`…`#fase-4`.
+- **Topo da página de procedimento:** aba “Procedimento acadêmico” sobre um cartão com título, `lead`, ficha e
+  botões. A ficha vem de `[[ficha]]` no .toml (`icone`: pessoas, calendario, documento ou analise; `titulo`,
+  `texto`, `nota` opcional, `id` opcional — no Reajuste, `#periodo` fica no item do prazo). Logo abaixo entra a parte
+  `destaque` do .html, com a dúvida principal do procedimento (no Reajuste, “É esta a sua etapa?”, `#entenda`).
+- **Cor dos procedimentos:** verde-petróleo (`--pv-proc*` em `guia-v2.css`, com valores para o tema escuro) significa
+  “procedimento acadêmico”. Aparece só na aba, na ficha, em “É esta a sua etapa?”, nas fases e, no catálogo, no selo
+  “Guia específico disponível” e na borda do cartão. Botões e links continuam no azul do site.
+- **Texto por cima das telas:** as capturas comuns mostram valores neutros (“Nome do procedimento”, “Nome do
+  documento”). Nas imagens listadas em `modelo/campos.json`, o gerador escreve por cima, na mesma posição, letra e cor,
+  a especificação, o “Outro” do Solicito e o complemento do anexo (só quando há um anexo). A imagem é a mesma em todos
+  os guias; a janela ampliada mostra o texto junto. `campos.json` é gerado por
+  `python3 ferramentas/guias-especificos/medir_campos.py` (precisa de numpy, Pillow e opencv-python): **rode de novo
+  quando trocar uma dessas capturas**, gere as páginas e confira as telas. Ficam com o valor neutro: as tabelas de
+  anexos do celular (texto quebrado em três linhas), a tela do celular com a lista de Conferência aberta e o texto de
+  exemplo da Especificação detalhada. Atenção: num procedimento que marca uma opção da lista em Solicito (não
+  “Outro”), a tela da Especificação detalhada do computador ainda mostra “(X) Outro”; capture uma tela própria antes de
+  publicar um guia assim.
 - **Novo procedimento:** copie `reajuste-matricula.toml` e `.html` com o nome novo, troque os dados e as partes
   próprias, gere, confira a página e, no catálogo, marque “Guia específico disponível” (seção anterior).
 - Os guias gerais (`sei-abrir-solicitacao-*`) ainda são escritos à mão: ao mudar um passo comum, mude nos dois

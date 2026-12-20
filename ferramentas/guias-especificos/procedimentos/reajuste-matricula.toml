@@ -1,14 +1,13 @@
 # Guia específico: Reajuste de Matrícula
 # Depois de mudar este arquivo ou o reajuste-matricula.html, gere de novo:
 #     python3 ferramentas/guias-especificos/gerar.py reajuste-matricula
-# A cada semestre: atualize periodo_letivo, [periodo].datas e atualizacao.
+# A cada semestre: atualize periodo_letivo, o texto do prazo na [[ficha]] e atualizacao.
 
 arquivo = "sei-reajuste-matricula.html"
 nome = "Reajuste de Matrícula"
-titulo = "Reajuste de Matrícula pelo SEI"
+titulo = "Reajuste de Matrícula"
 titulo_pagina = "Reajuste de Matrícula pelo SEI | Guias da CCA"
 descricao = "Passo a passo completo para solicitar o Reajuste de Matrícula pelo SEI, no celular ou no computador: formulário, processo, anexo, assinatura e acompanhamento."
-eyebrow = "Procedimento pelo SEI · Matrícula · Estudantes veteranos"
 lead = "Etapa excepcional para incluir ou excluir disciplinas depois do Pedido, do Ajuste e do Ajuste Extraordinário realizados no Q-Acadêmico."
 atualizacao = "dezembro de 2026"
 periodo_letivo = "2027.1"
@@ -47,11 +46,29 @@ complemento = "Formulário de Reajuste"
 descricao = "<strong>Formulário de Reajuste</strong>, preenchido e assinado (passo {{passo:formulario}})."
 formato = "se o formulário foi preenchido e assinado eletronicamente, selecione <strong>Nato-digital</strong>. Se foi impresso, assinado à mão e convertido em PDF, selecione <strong>Digitalizado</strong> e, em Conferência, <strong>Cópia simples</strong>."
 
-# ---- Topo da página
-[periodo]
-titulo = "Período do Reajuste {{periodo_letivo}}"
-datas = "4 e 5 de fevereiro de 2027"
-texto = "O Reajuste deve ser protocolado no período definido pelo calendário acadêmico. Solicitações enviadas fora do prazo poderão não ser analisadas. As datas mudam a cada semestre: confira o calendário vigente e os avisos da CCA."
+# ---- Topo da página: ficha (ícones: pessoas, calendario, documento, analise) e botões
+[[ficha]]
+icone = "pessoas"
+titulo = "Quem pode solicitar"
+texto = "Estudantes veteranos"
+
+[[ficha]]
+id = "periodo"   # link antigo da página (#periodo)
+icone = "calendario"
+titulo = "Prazo para {{periodo_letivo}}"
+texto = "4 e 5 de fevereiro de 2027"
+nota = "Fora do prazo, o pedido pode não ser analisado. As datas mudam a cada semestre."
+
+[[ficha]]
+icone = "documento"
+titulo = "Documento obrigatório"
+texto = "Formulário de Reajuste, preenchido e assinado, em PDF"
+
+[[ficha]]
+icone = "analise"
+titulo = "Quem analisa"
+texto = "Coordenação de Curso"
+nota = "A CCA executa só o que for deferido."
 
 [[botoes]]
 texto = "Baixar Formulário de Reajuste"
@@ -60,18 +77,6 @@ principal = true
 
 [[botoes]]
 texto = "Acessar o SEI"
-
-[[resumo]]
-titulo = "Sistema"
-texto = "SEI para Usuários Externos"
-
-[[resumo]]
-titulo = "Análise"
-texto = "Coordenação de Curso"
-
-[[resumo]]
-titulo = "Execução, se deferido"
-texto = "Coordenadoria de Controle Acadêmico – CCA"
 
 # ---- Nomes das fases e títulos que mudam
 

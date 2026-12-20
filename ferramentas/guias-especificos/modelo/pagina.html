@@ -47,7 +47,8 @@ var a=g('aparelho');if(a!=='celular'&&a!=='computador')a=mq('(min-width: 960px)'
 </div></header>
 <main class="pv2-wrap pv2-main" id="conteudo">
 <nav aria-label="Caminho da página" class="pv2-crumb"><ol><li><a href="index.html">Guias</a></li><li><a href="sei.html">SEI</a></li><li><a href="sei-solicitacoes-disponiveis.html">Solicitações disponíveis</a></li><li aria-current="page">{{nome}}</li></ol></nav>
-<section class="hero"><p class="eyebrow">{{eyebrow}}</p><h1>{{titulo}}</h1><p class="lead">{{lead}}</p>{{periodo_html}}<div class="hero-actions">{{botoes_html}}</div><p class="pv2-hero-links">Ainda não consegue entrar no SEI? <a href="sei.html#perguntas">Veja qual é a sua situação</a>.</p>{{resumo_html}}</section>
+<section aria-labelledby="t-procedimento" class="hero pv2-proc-capa"><p class="pv2-proc-aba">{{icone_procedimento}}<span>Procedimento acadêmico</span></p><div class="pv2-proc-cartao"><h1 id="t-procedimento">{{titulo}}</h1><p class="lead">{{lead}}</p>{{ficha_html}}<div class="hero-actions">{{botoes_html}}</div><p class="pv2-hero-links">Ainda não consegue entrar no SEI? <a href="sei.html#perguntas">Veja qual é a sua situação</a>.</p></div></section>
+{{destaque}}
 
 <section class="article-section pv2-fases" id="fases-do-guia"><h2>Como o guia está organizado</h2><p>Os {{total_passos}} passos estão agrupados em {{total_fases}} fases. Siga na ordem.</p><ol class="pv2-fases-lista">{{fases_html}}</ol></section>
 {{contexto}}

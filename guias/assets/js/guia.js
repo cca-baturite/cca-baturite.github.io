@@ -11,7 +11,8 @@
    - "Celular | Computador" e "Guia detalhado | Resumo visual" (.pv2-versoes): quem está num passo
      (endereço com #passo-N ou um nome antigo) vai para o mesmo passo na outra versão.
    - Imagens que ampliam: o link da imagem abre uma janela com a imagem e a legenda; "Fechar", Esc ou um
-     toque fora da imagem fecham.
+     toque fora da imagem fecham. Nas telas com o valor do procedimento escrito por cima (.pv2-tela-viva),
+     a janela amplia a imagem junto com o texto.
    - "Algo deu errado?": cada problema é um cartão que abre e fecha (um aberto por vez). Ao abrir, o endereço
      da página passa a apontar para ele; um link com o id do problema (ex.: #duplicado) abre o cartão certo.
      Na impressão, todos saem abertos.
@@ -149,11 +150,22 @@
       '<div class="pv2-lightbox-area"><img alt=""/></div>';
     D.body.appendChild(janela);
     const img = janela.querySelector('img'), legenda = janela.querySelector('.pv2-lightbox-legenda'), fechar = janela.querySelector('.pv2-lightbox-fechar');
+    const area = janela.querySelector('.pv2-lightbox-area');
+    /* Tela com o valor do procedimento escrito por cima (.pv2-tela-viva, guias específicos): amplia o conjunto. */
+    const limpaViva = () => area.querySelectorAll('.pv2-tela-viva').forEach(n => n.remove());
     gatilhos.forEach(a => a.addEventListener('click', e => {
       if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       const mini = a.querySelector('img'), fig = a.closest('figure'), cap = fig ? fig.querySelector('figcaption') : null;
-      img.src = a.getAttribute('href');
+      const viva = a.querySelector('.pv2-tela-viva');
+      limpaViva();
+      img.hidden = !!viva;
+      if (viva) {
+        const copia = viva.cloneNode(true), ci = copia.querySelector('img');
+        ci.removeAttribute('loading');
+        ci.alt = mini ? mini.alt : '';
+        area.appendChild(copia);
+      } else img.src = a.getAttribute('href');
       img.alt = mini ? mini.alt : '';
       legenda.textContent = cap ? cap.textContent : (mini && mini.alt ? mini.alt : 'Imagem ampliada');
       janela.showModal();
@@ -161,7 +173,7 @@
     }));
     fechar.addEventListener('click', () => janela.close());
     janela.addEventListener('click', e => { if (e.target === janela) janela.close(); });
-    janela.addEventListener('close', () => img.removeAttribute('src'));
+    janela.addEventListener('close', () => { img.removeAttribute('src'); limpaViva(); });
   }
 
   /* ---------- Aparelho: "Você vai usar: Celular | Computador" ---------- */
