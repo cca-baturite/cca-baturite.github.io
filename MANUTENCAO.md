@@ -394,6 +394,8 @@ deixa claro que a CCA só o lança ao final do período letivo. Se essa prática
       "Mais procurados" (os dois têm `data-temporary-period-link="renovacao-integrado-..."`) no início
       do prazo e removê-los quando o prazo terminar. Os botões "Renovação de Matrícula (Integrado)"
       do card da home e do topo do hub do Q-Acadêmico são permanentes.
+      Se os dois já tiverem sido removidos, copie o HTML da versão anterior da página (retirados depois de
+      20/12/2026; o modelo está em `git show f4bcf45:guias/index.html`). O CSS deles foi mantido.
 - [ ] As entradas da busca e o card do hub do Q-Acadêmico não têm datas: não precisam de ajuste.
 
 ## Botão "Pedido de Matrícula" em construção
